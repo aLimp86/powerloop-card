@@ -1885,6 +1885,7 @@ this._mf = false; this._fl = null; clearTimeout(this._mt);
    ------------------------------------------------------------------ */
 const clone = o => JSON.parse(JSON.stringify(o || {}));
 const isEmpty = v => v === '' || v === undefined || v === null || (typeof v === 'number' && isNaN(v));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const ENT = { entity: {} };
 const ENT_SENSOR = { entity: { domain: ['sensor'] } };
@@ -2046,6 +2047,11 @@ const EDITOR_CSS = `:host{display:block}
 .impbtn ha-icon{--mdc-icon-size:16px}
 .impmsg{font-size:11.5px;line-height:1.45;color:var(--secondary-text-color);min-height:0}
 .impmsg.ok{color:var(--success-color,#4caf50)}
+.implist{margin-top:6px;display:flex;flex-direction:column;gap:2px;color:var(--secondary-text-color)}
+.implist>div{display:flex;gap:8px;align-items:baseline;font-size:11px}
+.implist span{flex:0 0 40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.implist code{flex:1;min-width:0;font-size:10.5px;font-family:var(--code-font-family,monospace);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.impnote{margin-top:6px;font-size:11px;line-height:1.45;color:var(--warning-color,#ffa726)}
 `;
 
 class PowerLoopCardEditor extends HTMLElement {
@@ -2211,39 +2217,65 @@ class PowerLoopCardEditor extends HTMLElement {
     }
 
     const src = (prefs && prefs.energy_sources) || [];
-    const solar = src.filter(s => s.type === 'solar').map(s => s.stat_energy_from).filter(Boolean);
-    const grid = src.find(s => s.type === 'grid') || {};
-    const batt = src.find(s => s.type === 'battery') || {};
-    const gf = (grid.flow_from && grid.flow_from[0]) || grid;
-    const gt = (grid.flow_to && grid.flow_to[0]) || grid;
-    const importPrice = gf.entity_energy_price;
-    const exportPrice = (grid.flow_to && grid.flow_to[0])
-      ? grid.flow_to[0].entity_energy_price
-      : (grid.entity_energy_price_export !== undefined ? grid.entity_energy_price_export : gt.entity_energy_price);
+    const pick = (v) => (Array.isArray(v) ? v.map(x => x && (x.stat_energy_from || x.stat_energy_to || x.entity_energy_price)) : [])
+      .filter(Boolean);
+    const solar = [...new Set(pick(src.filter(s => s.type === 'solar')))];
+    const grids = src.filter(s => s.type === 'grid');
+    const batts = src.filter(s => s.type === 'battery');
+
+    const flows = (list, dir) => {
+      const out = [];
+      list.forEach(s => (s['flow_' + dir] || []).forEach(f => out.push(f)));
+      return out;
+    };
+    const gfAll = grids.filter(g => g.stat_energy_from).concat(flows(grids, 'from').filter(f => f.stat_energy_from));
+    const gtAll = grids.filter(g => g.stat_energy_to).concat(flows(grids, 'to').filter(f => f.stat_energy_to));
+    const gf = gfAll[0] || {};
+    const gt = gtAll[0] || {};
+    const topGrid = grids[0] || {};
+
+    const gtFlowAll = flows(grids, 'to');
+    const importPrice = gf.entity_energy_price || topGrid.entity_energy_price;
+    const exportPrice = (gtFlowAll.find(f => f.entity_energy_price) || {}).entity_energy_price
+      || topGrid.entity_energy_price_export
+      || null;
+    const fixedPrice = !importPrice && topGrid.number_energy_price !== null && topGrid.number_energy_price !== undefined
+      ? topGrid.number_energy_price : null;
+
+    const battCharge = (batts.find(b => b.stat_energy_to) || {}).stat_energy_to;
+    const battDischarge = (batts.find(b => b.stat_energy_from) || {}).stat_energy_from;
 
     const wanted = [
-      ['price', importPrice],
-      ['feed_in_price', exportPrice],
-      ['pv_total_entities', solar.length ? solar.slice() : null],
-      ['year.pv', solar.length ? solar.slice() : null],
-      ['year.buy', gf.stat_energy_from],
-      ['year.sell', gt.stat_energy_to],
-      ['year.charge', batt.stat_energy_to],
-      ['year.discharge', batt.stat_energy_from]
+      ['price', importPrice, 'Strompreis'],
+      ['feed_in_price', exportPrice, 'Einspeisevergütung'],
+      ['pv_total_entities', solar.length ? solar.slice() : null, 'PV-Gesamterzeugung'],
+      ['year.pv', solar.length ? solar.slice() : null, 'Jahr · PV'],
+      ['year.buy', gf.stat_energy_from, 'Jahr · Netzbezug'],
+      ['year.sell', gt.stat_energy_to, 'Jahr · Einspeisung'],
+      ['year.charge', battCharge, 'Jahr · Batterieladung'],
+      ['year.discharge', battDischarge, 'Jahr · Batterieentladung']
     ];
 
     const c = clone(this._config);
-    let filled = 0, kept = 0;
-    wanted.forEach(([path, val]) => {
+    const done = [];
+    let kept = 0;
+    wanted.forEach(([path, val, label]) => {
       if (isEmpty(val)) return;
-      if (this._setDeep(c, path, val)) filled++;
+      if (this._setDeep(c, path, val)) done.push({ label, val });
       else kept++;
     });
 
-    if (!filled) {
-      this._imp = kept
-        ? 'Alle passenden Werte sind bereits gesetzt – nichts überschrieben. Du kannst jede Entität weiterhin frei ändern.'
-        : 'Im Energie-Dashboard sind keine passenden Quellen hinterlegt.';
+    const notes = [];
+    if (fixedPrice !== null) notes.push('Fester Strompreis im Energie-Dashboard (' + String(fixedPrice).replace('.', ',') + ' €/kWh) – dafür braucht die Karte eine Entität, z. B. einen Helfer.');
+    if (gfAll.length > 1) notes.push('Mehrere Netzbezugs-Zähler gefunden – der erste wurde übernommen.');
+    if (gtAll.length > 1) notes.push('Mehrere Einspeise-Zähler gefunden – der erste wurde übernommen.');
+    if (batts.length > 1) notes.push('Mehrere Batterien gefunden – die erste wurde übernommen.');
+
+    if (!done.length) {
+      this._imp = (kept
+        ? 'Alle passenden Werte sind bereits gesetzt – nichts überschrieben.'
+        : 'Im Energie-Dashboard sind keine passenden Quellen hinterlegt.')
+        + (notes.length ? '<div class="impnote">' + notes.map(esc).join('<br>') + '</div>' : '');
       this._impOk = false;
       this._build();
       return;
@@ -2251,9 +2283,14 @@ class PowerLoopCardEditor extends HTMLElement {
 
     this._config = c;
     this._impOk = true;
-    this._imp = filled + (filled === 1 ? ' Wert aus dem Energie-Dashboard übernommen' : ' Werte aus dem Energie-Dashboard übernommen')
+    const html = '<b>' + done.length + (done.length === 1 ? ' Wert übernommen' : ' Werte übernommen') + '</b>'
       + (kept ? ', ' + kept + ' vorhandene unverändert' : '')
-      + '. Jede Entität bleibt frei änderbar.';
+      + '. Jedes Feld bleibt frei änderbar.'
+      + '<div class="implist">' + done.map(d =>
+        '<div><span>' + esc(d.label) + '</span><code>' + esc(Array.isArray(d.val) ? d.val.join(', ') : d.val) + '</code></div>'
+      ).join('') + '</div>'
+      + (notes.length ? '<div class="impnote">' + notes.map(esc).join('<br>') + '</div>' : '');
+    this._imp = html;
     this._emit();
     this._build();
   }

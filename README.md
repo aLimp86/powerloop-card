@@ -26,7 +26,7 @@ Sechs Ansichten, ein Code: Live-Ring, Verlaufsgrafen, Kostenbilanz, Jahresvergle
 ### HACS (empfohlen)
 
 1. HACS → **Frontend** → Menü oben rechts → **Benutzerdefinierte Repositories**.
-2. URL dieses Repositories eintragen, Kategorie **Dashboard**.
+2. URL eintragen: `https://github.com/aLimp86/powerloop-card`, Kategorie **Dashboard**.
 3. „PowerLoop Card“ installieren und Home Assistant neu laden (Browser-Cache leeren).
 
 ### Manuell
