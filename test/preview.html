@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PowerLoop Card – Test</title>
+<style>
+:root{
+  --primary-text-color:#e9e9ec; --secondary-text-color:#a3a3ad; --divider-color:#3a3b45;
+  --card-background-color:#23242b; --ha-card-background:#23242b; --primary-color:#ffa726;
+  --ha-card-border-radius:20px; --ha-card-box-shadow:none; --error-color:#ef5350;
+  color-scheme: dark;
+}
+body{margin:0;padding:16px;background:#111216;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--primary-text-color)}
+h1{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8b8b96;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1500px}
+.item{min-width:0}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f6f7a;margin:0 0 6px 2px}
+#editor{max-width:640px;background:var(--card-background-color);border-radius:14px;padding:8px 14px;margin-top:24px}
+</style>
+</head>
+<body>
+<h1>PowerLoop Card – lokaler Test</h1>
+<div class="grid" id="grid"></div>
+<div id="editor"></div>
+
+<script>
+/* minimal ha-card replacement for the bare test page */
+if (!customElements.get('ha-card')) {
+  customElements.define('ha-card', class extends HTMLElement {
+    constructor(){ super(); this.attachShadow({mode:'open'}).innerHTML =
+      '<style>:host{display:block;background:var(--ha-card-background,#23242b);border-radius:var(--ha-card-border-radius,20px);color:var(--primary-text-color);overflow:hidden}</style><slot></slot>'; }
+  });
+}
+</script>
+<script src="../dist/powerloop-card.js"></script>
+<script>
+const S = (v, u, extra) => ({ state: String(v), attributes: Object.assign({ unit_of_measurement: u }, extra || {}), last_changed: new Date().toISOString() });
+const hass = {
+  locale: { language: 'de' },
+  states: {
+    'sensor.pv': S(4260, 'W'),
+    'sensor.load': S(1240, 'W'),
+    'sensor.grid_import': S(0, 'W'),
+    'sensor.grid_export': S(3020, 'W'),
+    'sensor.battery': S(-140, 'W'),
+    'sensor.soc': S(78, '%'),
+    'sun.sun': { state: 'above_horizon', attributes: { elevation: 32 }, last_changed: new Date().toISOString() },
+    'input_number.price': S(0.32, '€/kWh'),
+    'input_number.feed': S(0.079, '€/kWh'),
+    'sensor.day.pv': S(18.4, 'kWh'), 'sensor.day.load': S(9.1, 'kWh'),
+    'sensor.day.grid': S(1.2, 'kWh'), 'sensor.day.feed': S(9.7, 'kWh'),
+    'sensor.day.bdis': S(4.2, 'kWh'),
+    'sensor.mon.pv': S(312, 'kWh'), 'sensor.mon.load': S(268, 'kWh'),
+    'sensor.mon.grid': S(41, 'kWh'), 'sensor.mon.feed': S(126, 'kWh'),
+    'sensor.mon.bchg': S(96, 'kWh'), 'sensor.mon.bdis': S(88, 'kWh'),
+    'sensor.aut': S(72, '%'), 'sensor.self': S(58, '%'),
+    'sensor.dev1': S(620, 'W'), 'sensor.dev2': S(85, 'W'), 'sensor.dev3': S(12, 'W'),
+    'sensor.str1': S(1710, 'W'), 'sensor.str2': S(1490, 'W'), 'sensor.str3': S(1060, 'W'),
+    'sensor.cap': S(10.2, 'kWp'), 'sensor.bcap': S(8.8, 'kWh'),
+  },
+  callWS: async () => ({}),
+  localize: k => k,
+  language: 'de',
+};
+
+const base = {
+  pv: 'sensor.pv', load: 'sensor.load', grid_import: 'sensor.grid_import', grid_export: 'sensor.grid_export',
+  battery: 'sensor.battery', soc: 'sensor.soc', sun: 'sun.sun', max_power: 6000,
+  price: 'input_number.price', feed_in_price: 'input_number.feed',
+  day: { pv: 'sensor.day.pv', load: 'sensor.day.load', grid: 'sensor.day.grid', feed: 'sensor.day.feed', batt_discharge: 'sensor.day.bdis' },
+  month: { pv: 'sensor.mon.pv', load: 'sensor.mon.load', grid: 'sensor.mon.grid', feed: 'sensor.mon.feed', batt_charge: 'sensor.mon.bchg', batt_discharge: 'sensor.mon.bdis' },
+  year: { pv: ['sensor.str1', 'sensor.str2', 'sensor.str3'], buy: 'sensor.mon.grid', sell: 'sensor.mon.feed', charge: 'sensor.mon.bchg', discharge: 'sensor.mon.bdis' },
+  autarky: 'sensor.aut', self_consumption: 'sensor.self',
+  battery_capacity: 8.8, pv_strings: [{ name: 'String 1', entity: 'sensor.str1' }, { name: 'String 2', entity: 'sensor.str2' }, { name: 'String 3', entity: 'sensor.str3' }],
+  devices: [{ name: 'Wärmepumpe', entity: 'sensor.dev1', icon: 'mdi:heat-pump' }, { name: 'Lüftung', entity: 'sensor.dev2', icon: 'mdi:radiator' }, { name: 'Trockner', entity: 'sensor.dev3', icon: 'mdi:tumble-dryer' }],
+  title: 'Photovoltaik', subtitle: 'Testanlage',
+  cost_saved_now: 'sensor.day.feed', cost_saved_day: 'sensor.day.pv', cost_saved_month: 'sensor.mon.pv', cost_saved_year: 'sensor.mon.load', cost_saved_total: 'sensor.mon.pv',
+  feed_in_now: 'sensor.day.pv', feed_in_day: 'sensor.day.feed', feed_in_month: 'sensor.mon.feed', feed_in_year: 'sensor.mon.load', feed_in_total: 'sensor.mon.feed',
+  commissioned: '2023-09-25', cost: 16681.65, pv_capacity_entity: 'sensor.cap', battery_capacity_entity: 'sensor.bcap',
+  strings: 3, pv_total_entities: ['sensor.str1', 'sensor.str2', 'sensor.str3'],
+};
+
+const sections = ['ring', 'details', 'money', 'year', 'tech', 'cons'];
+const grid = document.getElementById('grid');
+sections.forEach(sec => {
+  const item = document.createElement('div');
+  item.className = 'item';
+  item.innerHTML = '<div class="tag">' + sec + '</div>';
+  const el = document.createElement('powerloop-card');
+  el.setConfig(Object.assign({}, base, { section: sec }));
+  el.hass = hass;
+  item.appendChild(el);
+  grid.appendChild(item);
+});
+
+/* invalid config placeholder */
+const bad = document.createElement('powerloop-card');
+bad.setConfig({});
+bad.hass = hass;
+document.getElementById('grid').appendChild(bad);
+
+/* editor */
+const ed = document.createElement('powerloop-card-editor');
+ed.hass = hass;
+ed.setConfig(Object.assign({}, base));
+ed.addEventListener('config-changed', e => console.log('config-changed', JSON.stringify(e.detail.config).slice(0, 120)));
+document.getElementById('editor').appendChild(ed);
+</script>
+</body>
+</html>

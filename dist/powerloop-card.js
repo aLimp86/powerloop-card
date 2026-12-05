@@ -1,0 +1,2333 @@
+/*!
+ * PowerLoop Card v1.0.0
+ * Animated energy ring for Home Assistant (PV · battery · grid)
+ * MIT License · https://github.com/aLimp86/powerloop-card
+ */
+(() => {
+const VERSION = '1.0.0';
+const SRC = [{ n: 'PV', c: [255, 167, 38] }, { n: 'Batt', c: [38, 198, 162] }, { n: 'Netz', c: [77, 141, 255] }];
+let YC = null, YCP = null;
+const ICON = {
+pv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.6h16l-2.4-8.6H6.4L4 16.6Z"/><path d="M9.6 8v8.6M14.4 8v8.6M4.9 12.3h14.2"/></svg>',
+gr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 7.6 20.8M12 3.2l4.4 17.6"/><path d="M8.4 9.5h7.2M6.9 14.7h10.2M4.4 20.8h15.2"/></svg>',
+ba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="7.4" width="17" height="9.2" rx="2.3"/><path d="M21.6 10.4v3.2"/><rect x="4.6" y="9.4" width="12.8" height="5.2" rx="1.1" fill="currentColor" stroke="none" opacity=".3"/><rect class="baf" x="4.6" y="9.4" width="12.8" height="5.2" rx="1.1" fill="currentColor" stroke="none"/></svg>',
+bo: '<svg class="bolt" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.4 2 5.7 13.5h4.8L8.9 22 16.6 10.4h-4.9L13.4 2Z"/></svg>',
+eu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.9 5.6a6.6 6.6 0 1 0 0 12.8"/><path d="M4.2 10h8.6M4.2 13.6h8.6"/></svg>',
+ch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 20.2V10.6M9.4 20.2V4.2M14.6 20.2v-6.8M19.8 20.2V7.4"/></svg>',
+sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/></svg>'
+};
+const fr = x => x - Math.floor(x);
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const MET = [
+{ k: 'pv', n: 'Erzeugung', s: 'PV', c: '#ffa726', good: 1 },
+{ k: 'load', n: 'Verbrauch', s: 'Verbrauch', c: '#42a5f5', good: 0 },
+{ k: 'buy', n: 'Netzbezug', s: 'Bezug', c: '#4d8dff', good: -1 },
+{ k: 'sell', n: 'Einspeisung', s: 'Einspeisung', c: '#66bb6a', good: 1 }
+];
+const CSS = `:host{display:block}
+ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-border-radius,20px);padding:4px;color:var(--primary-text-color)}
+:host(.ring) ha-card{padding:0}
+:host(.ring) .hdr{padding:0 4px}
+.hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ttlcard .r{align-self:flex-start}
+.ttlcard .sun{padding-top:3px}
+.ttl{display:flex;align-items:center;gap:8px;padding:4px 2px;min-width:0}
+.ttl .ic{display:flex;align-items:center;color:#ffa726}
+.ttl svg{width:15px;height:15px;flex:none;color:inherit}
+.ttl span{font-size:11px;letter-spacing:.14em;color:var(--secondary-text-color);white-space:nowrap;text-transform:uppercase}
+.ttl b{font-size:14px;font-weight:600;color:var(--primary-text-color);white-space:nowrap}.r{margin-left:auto}.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.segwrap{display:flex;justify-content:center;margin:14px 0 2px}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22)}
+.seg button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary-text-color);transition:background .22s,color .22s,box-shadow .22s}
+.seg button:hover{color:var(--primary-text-color)}
+.seg button.on{color:#ffa726;background:rgba(255,167,38,.18);box-shadow:inset 0 0 0 1px rgba(255,167,38,.5)}
+.sun{display:flex;align-items:center;gap:8px;padding:4px 2px}
+.sun svg{width:15px;height:15px;flex:none;color:#ffa726}
+.sun span{font-size:11px;letter-spacing:.14em;color:var(--secondary-text-color);white-space:nowrap}
+.sun b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--primary-text-color)}
+.cnt{max-width:1400px;margin:0 auto;container-type:inline-size;container-name:card;overflow:hidden}
+.cnt small{margin-left:.26em}
+.rw{position:relative;margin:6px auto 4px;width:100%;aspect-ratio:1/.78;max-height:860px}canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.ctr{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.big{font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.lbl{margin-top:.32em;letter-spacing:.2em;color:var(--secondary-text-color)}
+.ctr .big,.ctr .lbl{position:relative;z-index:1}
+.ov{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;will-change:transform;transition:opacity .38s ease;line-height:1}
+.ov .ic{display:flex;align-items:center;justify-content:center}
+.ov svg{display:block;width:18px;height:18px;flex:none}
+.ov b{display:block;font-weight:600;font-size:15px;line-height:1.05;letter-spacing:.01em}
+.ov small{display:inline-block;font-size:11px;font-weight:400;color:var(--secondary-text-color,#8d97ab);vertical-align:baseline}
+.ov.pv{color:#ffa726}.ov.gr{color:#4d8dff}.ov.ba{color:#26a69a}
+.ov.fade{opacity:0;transition:opacity .42s ease}
+.ov.off,.ov.z{opacity:0}
+#bbt{position:absolute;left:100%;top:-1px;display:flex;opacity:0;pointer-events:none;transition:opacity .5s ease}
+#bbt svg{width:11px;height:11px}
+.ov .ic{position:relative}
+.hero{position:relative;box-sizing:border-box;padding:14px 20px 18px;border-radius:var(--ha-card-border-radius,20px);background:var(--ha-card-background,var(--card-background-color,#1c1c1c));border:none;box-shadow:inset 0 0 26px -16px var(--ring-glow,transparent);transition:box-shadow .6s ease}.hero::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--ring-bg,none);-webkit-mask-image:radial-gradient(circle at 50% var(--ring-cy,50%),rgba(0,0,0,.15) 0%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.075) 100%);mask-image:radial-gradient(circle at 50% var(--ring-cy,50%),rgba(0,0,0,.15) 0%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.075) 100%);pointer-events:none;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--ring-grad,rgba(128,128,128,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.ktop.nolive>div:nth-child(2),.ktop.nolive>div:nth-child(3){opacity:0}
+.ktop.nolive>div:nth-child(2){max-height:0;padding-top:0}
+.ktc{text-align:center}
+.ktc .kbs{margin:3px auto 0;font-size:11px;color:#a78bfa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}
+.kbot .tl{min-height:0}
+.kbolt svg{width:1.15em;height:1.15em;color:#26a69a;vertical-align:-.16em;margin-left:.35em}
+.ktop .tl{min-height:0}
+.kbv{margin-top:6px;font-size:24px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kbv small{font-size:14px;font-weight:400;color:var(--secondary-text-color,#8d97ab)}
+@container card (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@container card (max-width:520px){.ttl{flex-direction:column;align-items:flex-start;gap:1px}.ttl .ic{display:none}.ttl span{font-size:9.5px;letter-spacing:.12em}.ttl b{font-size:13px}.hdr{gap:6px}.ttlcard .sun{gap:6px}.ttlcard .sun span{font-size:9.5px;letter-spacing:.1em}.ttlcard .sun b{font-size:13px}.ktop{grid-template-columns:1fr 1fr;gap:6px 10px}.ktop>div:nth-child(1){grid-column:1;grid-row:1}.ktop>div:nth-child(3){grid-column:2;grid-row:1}.ktop>div:nth-child(2){grid-column:1 / span 2;grid-row:2;padding-top:4px}.ktc .kbs{font-size:10px}.kbot{grid-template-columns:1fr 1fr;gap:6px 10px}.ktop{padding:2px 2px 0}.kbot{padding:9px 2px 4px}.ktop .tl,.kbot .tl{font-size:9.5px;letter-spacing:.05em;min-height:2.2em}.kbv{font-size:19px}.seg button{padding:6px 10px;font-size:11px;letter-spacing:.12em}.segwrap{margin:10px 0 0}.sun span{font-size:10px;letter-spacing:.08em}.sun b{font-size:13px}.ov b{font-size:12.5px}.ov small{font-size:9.5px}.ov svg{width:15px;height:15px}}.tl{font-size:12px;letter-spacing:.16em;color:var(--secondary-text-color);min-height:2.9em}
+.yr{padding:16px 18px;border-radius:16px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.2)}
+.st{min-width:0}.st .l{font-size:12px;letter-spacing:.12em;color:var(--secondary-text-color)}.st .v{margin-top:4px;font-size:24px;font-weight:600;white-space:nowrap}.st .v small{font-size:13px;font-weight:400;color:var(--secondary-text-color)}.st .d{margin-top:3px;font-size:14px;min-height:18px}
+.ybars{display:flex;gap:6px;height:clamp(96px,15vw,150px);margin-top:16px;align-items:stretch}.mg{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}.mb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.mb i{display:block;flex:1;max-width:14px;border-radius:4px 4px 0 0;transition:height .8s ease;height:0}.mb i.p{background:rgba(128,150,190,.5)}.mg span{margin-top:6px;font-size:12px;color:var(--secondary-text-color)}.mg.cur span{color:var(--primary-text-color);font-weight:700}
+.ylg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:12px;letter-spacing:.02em;color:var(--secondary-text-color)}.ylg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.yr{border-radius:24px;padding:8px 19px 10px;border:1px solid transparent;transition:background .3s ease,border-color .3s ease}
+.yr.pv{background:linear-gradient(160deg,rgba(255,167,38,.13),rgba(255,167,38,.03));border-color:rgba(255,167,38,.24)}
+.yr.load{background:linear-gradient(160deg,rgba(66,165,245,.13),rgba(66,165,245,.03));border-color:rgba(66,165,245,.24)}
+.yr.buy{background:linear-gradient(160deg,rgba(77,141,255,.13),rgba(77,141,255,.03));border-color:rgba(77,141,255,.24)}
+.yr.sell{background:linear-gradient(160deg,rgba(102,187,106,.13),rgba(102,187,106,.03));border-color:rgba(102,187,106,.24)}
+#mp button.on[data-m="pv"]{color:#ffa726;background:rgba(255,167,38,.18);box-shadow:inset 0 0 0 1px rgba(255,167,38,.5)}
+#mp button.on[data-m="load"]{color:#42a5f5;background:rgba(66,165,245,.18);box-shadow:inset 0 0 0 1px rgba(66,165,245,.5)}
+#mp button.on[data-m="buy"]{color:#4d8dff;background:rgba(77,141,255,.18);box-shadow:inset 0 0 0 1px rgba(77,141,255,.5)}
+#mp button.on[data-m="sell"]{color:#66bb6a;background:rgba(102,187,106,.18);box-shadow:inset 0 0 0 1px rgba(102,187,106,.5)}
+.ycatseg{margin:12px 0 0}
+.segcats{max-width:100%}
+.segcats button{display:inline-flex;align-items:center;gap:6px;padding:7px 8px;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
+.segcats button i{width:6px;height:6px;border-radius:2px;display:inline-block;flex:0 0 auto}
+.ycap{margin:0 0 11px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary-text-color);opacity:.85}
+.ygrp{margin-top:11px}
+.ygrp .kst{height:46px;min-height:0}
+.ygrp .kst .krow{min-height:24px}
+.ygrp .kst .v{font-size:22px;line-height:1.15}
+.ygrp .kst .v small{font-size:11px}
+.ygrp .kst .cmp{min-height:16px;margin-top:1px}
+.ydiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0}
+.yr .ybars{height:108px;margin-top:10px}
+.yr .ylg{margin-top:8px}
+.ysegwrap{display:flex;justify-content:center;margin:11px 0 2px}
+@container card (min-width:381px){.yr .ybars{height:122px}}
+.panels{display:grid;gap:12px;margin-top:0}
+.pan.money{min-width:0}
+.pan.money .kst,.pan.money .krow,.pan.money .cmp,.pan.money .kstats{min-width:0}
+.pan.money .krow .l{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pan.money .cmp>div{min-width:0;overflow:hidden}
+.pan.money .cmp .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container card (max-width:400px){.pan.money .krow .l{font-size:9.5px;letter-spacing:.06em}.pan.money .kst .v{font-size:18px}.pan.money .kgt{font-size:8.5px;letter-spacing:.1em}}
+@container card (max-width:340px){.pan.money .seg button{padding:5px 6px;font-size:10px;letter-spacing:.06em}.pan.money .seg{gap:2px}.pan.money .segwrap{overflow:hidden}.ptabwrap .seg button{padding:5px 6px;font-size:10px;letter-spacing:.04em}.ptabwrap .seg{gap:2px}.ptabwrap .segwrap{overflow:hidden}}
+.psegwrap{display:flex;justify-content:center;margin:10px 0 6px}
+@container card (min-width:821px){.ptab .brow{grid-template-columns:240px 1fr;gap:24px}}
+.ptab{display:grid;min-height:466px}
+@container card (min-width:381px){.ptab{min-height:480px}}
+.ptab>.pan{grid-area:1/1;visibility:hidden;pointer-events:none}
+.ptab>.pan.act{visibility:visible;pointer-events:auto}
+.pan.ba .ctl{margin-top:auto}
+.tcard{border-radius:24px;padding:8px 15px 14px;border:1px solid rgba(128,128,128,.22);background:linear-gradient(160deg,rgba(128,128,128,.1),rgba(128,128,128,.03))}
+.tsegwrap{display:flex;justify-content:center;margin:10px 0 6px}
+.ttab{display:grid;min-height:466px}
+@container card (min-width:381px){.ttab{min-height:480px}}
+.ttab>.pan{grid-area:1/1;visibility:hidden;pointer-events:none;padding:4px 2px 0;background:transparent;border-color:transparent}
+.ttab>.pan.act{visibility:visible;pointer-events:auto}
+.tcard .kst{height:44px;min-height:0}
+.tcard .kst .krow{min-height:28px}
+.tcard .kst .l{font-size:10.5px;letter-spacing:.1em}
+.tcard .kst .v{font-size:22px;line-height:1.2}
+.tcard .kst .v small{font-size:11px;margin-left:.22em}
+.tcard .kst .v.txt{font-size:11.5px;font-weight:600;white-space:nowrap}
+.tcard .kgt{margin:0 0 11px}
+.tcard .kgt:first-child{margin-top:0}
+.tcard .kdiv{margin:12px 0}
+#pseg button.on[data-p="nz"]{color:#4d8dff;background:rgba(77,141,255,.16);box-shadow:inset 0 0 0 1px rgba(77,141,255,.42)}
+#pseg button.on[data-p="ba"]{color:#26a69a;background:rgba(38,166,154,.16);box-shadow:inset 0 0 0 1px rgba(38,166,154,.42)}
+.pan{padding:16px 18px;border-radius:18px;border:1px solid rgba(128,128,128,.18);background:linear-gradient(160deg,rgba(128,128,128,.055),rgba(128,128,128,.055)),var(--ha-card-background,var(--card-background-color,#1c1c1c))}
+.pan.ba{background:linear-gradient(160deg,rgba(38,198,162,.13),rgba(38,198,162,.03)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:rgba(38,198,162,.26)}
+.pan.money{background:linear-gradient(160deg,rgba(167,139,250,.15),rgba(167,139,250,.03));border-color:rgba(167,139,250,.30)}
+.ksegwrap{display:flex;justify-content:center;margin:12px 0 0}
+.ksegbot{display:flex;justify-content:center;margin:18px 0 2px}
+.kstats{margin-top:14px}
+.kgt{margin:0 0 8px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary-text-color);opacity:.85}
+:host(.cons){height:100%}
+.cpanel{height:560px;box-sizing:border-box;border-radius:24px;padding:10px 16px 14px;border:1px solid rgba(232,121,249,.30);background:linear-gradient(160deg,rgba(232,121,249,.15),rgba(232,121,249,.03))}
+.clist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:0;min-width:0;scrollbar-width:thin;overscroll-behavior:contain}
+:host(.cons) .cnt{display:flex;flex-direction:column;height:100%}
+:host(.cons) .cpanel{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
+:host(.cons) .clist{flex:1 1 auto}
+.clist .crow{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:33px;border-bottom:1px solid rgba(128,128,128,.12);cursor:pointer;border-radius:8px;padding:4px 6px;margin:0;transition:background .18s}.clist .crow:hover{background:rgba(128,128,128,.08)}
+.clist .crow.sel{background:rgba(232,121,249,.10)}
+.clist .crow.sel .l{color:var(--primary-text-color)}
+.clist .crow.sel .cb b{background:linear-gradient(90deg,rgba(232,121,249,1),rgba(232,121,249,.45))}
+.clist .crow:last-child{border-bottom:none}
+.clist .crow .l{font-size:11.5px;letter-spacing:.08em;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clist .crow .v{font-size:17px;font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.clist .crow .cb{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:rgba(232,121,249,.10);overflow:hidden}.clist .crow .cb b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(232,121,249,.85),rgba(232,121,249,.30))}.cpanel .kgt{color:#e879f9;opacity:.9}
+
+.kdiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0 12px}
+.kst{min-height:66px}
+.kst+.kst{margin-top:2px}
+.kst .krow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:29px}
+.kst .l{font-size:11px;letter-spacing:.12em;color:var(--secondary-text-color);white-space:nowrap}
+.kst .v{font-size:22px;font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.kst .v small{font-size:12px;font-weight:400;color:var(--secondary-text-color);margin-left:.26em}
+.kwrap{margin-top:22px;padding-top:14px;border-top:1px solid rgba(128,128,128,.2)}
+.khead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.klab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap}
+.kleg{display:flex;align-items:center;gap:5px;font-size:9.5px;letter-spacing:.04em;color:var(--secondary-text-color);white-space:nowrap}
+.kleg i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.kleg i.up{background:#66bb6a}.kleg i.dn{background:#ef5350;margin-left:8px}
+.kchart{position:relative;height:118px}
+.klv{display:none;flex-direction:column;justify-content:center;gap:13px;height:100%}
+.klvbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,.10);opacity:.38}
+.klvbar i{display:block;height:100%;transition:width .4s ease}
+.klvleg{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:11px;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;opacity:.62}
+.klvleg span{white-space:nowrap}
+.klvleg b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.klvemp{font-size:11.5px;color:var(--secondary-text-color);letter-spacing:.04em;opacity:.62}
+.kchart canvas{display:block;width:100%;height:100%}
+@container card (max-width:380px){.kchart{height:104px}.kleg{display:none}.kst .v{font-size:21px}.kst .l{font-size:10.5px}.ygrp .kst .v,.tcard .kst .v{font-size:21px}.stats6 .v,.stats4 .v{font-size:21px}}
+#kseg button.on{color:#a78bfa;background:rgba(167,139,250,.18);box-shadow:inset 0 0 0 1px rgba(167,139,250,.5)}
+#kseg button.on:hover{color:#b9a3ff}
+.kbal{font-size:20px}
+.kbalwrap{display:flex;flex-direction:column;align-items:flex-end}
+.cmp{margin-top:2px;font-size:10.5px;line-height:1.5;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:1px 12px}
+.cmp>div{white-space:nowrap}
+.cmp b{font-weight:600;font-size:11.5px}
+.cmp b.up{color:#66bb6a}.cmp b.dn{color:#ef5350}.cmp b.eq{color:var(--secondary-text-color)}
+.cmp small,.kcmp small{font-size:10px;margin-left:2px;font-weight:400;color:var(--secondary-text-color)}
+.cmp .lb{margin-left:5px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.kcmp{margin-top:3px;font-size:10.5px;line-height:1.4;color:var(--secondary-text-color);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kcmp b{font-weight:600}
+.kcmp b.up{color:#66bb6a}.kcmp b.dn{color:#ef5350}.kcmp b.eq{color:var(--secondary-text-color)}
+.kcmp .lb{margin-left:4px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+@container card (max-width:760px){.kbalwrap{align-items:flex-start}.kcmp{text-align:left}}
+.ylab{font-size:12px;letter-spacing:.03em;color:var(--secondary-text-color);font-weight:700}
+.ptabwrap{border-radius:24px;padding:8px 14px 14px 13px;border:1px solid transparent;transition:background .3s ease,border-color .3s ease}
+.ptabwrap.pv{background:linear-gradient(160deg,rgba(255,167,38,.14),rgba(255,167,38,.03));border-color:rgba(255,167,38,.26)}
+.ptabwrap.nz{background:linear-gradient(160deg,rgba(77,141,255,.14),rgba(77,141,255,.03));border-color:rgba(77,141,255,.26)}
+.ptabwrap.ba{background:linear-gradient(160deg,rgba(38,198,162,.13),rgba(38,198,162,.03));border-color:rgba(38,198,162,.26)}
+.ptabwrap.all{background:linear-gradient(160deg,rgba(128,128,128,.16),rgba(128,128,128,.04));border-color:rgba(128,128,128,.30)}
+.alllist{display:grid;margin-top:12px}
+.allrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 14px;padding:10px 2px;border-bottom:1px solid rgba(128,128,128,.14)}
+.allrow:last-child{border-bottom:none}
+.allrow .l{font-size:12px;letter-spacing:.14em;color:var(--secondary-text-color)}
+.allrow .v{font-size:24px;font-weight:600;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.allrow .v small{font-size:13px;font-weight:400;color:var(--secondary-text-color)}
+.allrow .s{font-size:12px;letter-spacing:.1em;color:var(--secondary-text-color);text-align:right}
+@container card (max-width:380px){.allrow{grid-template-columns:1fr auto;grid-template-areas:"l v" "s s";row-gap:2px}.allrow .l{grid-area:l}.allrow .v{grid-area:v;text-align:right}.allrow .s{grid-area:s;text-align:left;letter-spacing:.06em}}
+.chartbox{position:relative;width:100%;height:102px;margin-top:12px}
+.allk{margin-top:14px}
+.cat{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:7px;vertical-align:1px}
+.cat.pv{background:#ffa726}.cat.nz{background:#4d8dff}.cat.ba{background:#26a69a}
+.cat.s1{background:#ffb74d}.cat.s2{background:#ffa726}.cat.s3{background:#ef6c00}
+.cmpx{margin-top:2px;font-size:10.5px;color:var(--secondary-text-color);letter-spacing:.02em}
+.ptab>.pan{position:relative}
+.pvtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
+.ptab>.pan .pvtop .big2{font-size:34px;line-height:1.05}
+.pvtop .bsub{margin:0;font-size:12px;text-align:right;white-space:nowrap}
+.ptab>.pan:not(.all) .kst{min-height:42px}
+.ptab>.pan:not(.all) .krow{min-height:26px}
+.ptab>.pan:not(.all) .kst .v{font-size:20px}
+.ptab>.pan:not(.all) .allk{margin-top:12px}
+.ptab>.pan:not(.all) .allk+.allk{border-top:1px solid rgba(128,128,128,.16);margin-top:10px;padding-top:7px}
+.ptab>.pan:not(.all) .kgt{margin:0 0 4px}
+.ptab>.pan:not(.all) .chartbox{position:absolute;left:0;right:0;bottom:0;height:170px;margin:0;opacity:.8;pointer-events:none;z-index:0;
+-webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);
+mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.ptab>.pan:not(.all) .ph,.ptab>.pan:not(.all) .pvtop,.ptab>.pan:not(.all) .allk,.ptab>.pan:not(.all) .ctl{position:relative;z-index:1}
+.ptab>.pan.ba .chartbox{opacity:.5;
+-webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,transparent 100%);
+mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,transparent 100%)}
+.ptab>.pan.all .chartbox{position:absolute;left:0;right:0;bottom:0;height:150px;margin:0;opacity:.75;pointer-events:none;z-index:0;
+-webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);
+mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.ptab>.pan.all .ph,.ptab>.pan.all .allk{position:relative;z-index:1}
+.chartbox canvas{display:block;width:100%;height:100%}
+.hleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12px;color:var(--secondary-text-color)}
+.hleg span{display:inline-flex;align-items:center;gap:6px}
+.hleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ptabwrap .ptab>.pan{background:transparent;border-color:transparent;padding:10px 4px 0}
+.ptabwrap,.ptabwrap.pv,.ptabwrap.nz,.ptabwrap.ba,.ptabwrap.all,.yr,.yr.pv,.yr.load,.yr.buy,.yr.sell,.cpanel,.tcard,.pan.money{background-color:var(--ha-card-background,var(--card-background-color,#1c1c1c))}
+.pan.pv{background:linear-gradient(160deg,rgba(255,167,38,.14),rgba(255,167,38,.03)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:rgba(255,167,38,.26)}
+.pan.nz{background:linear-gradient(160deg,rgba(77,141,255,.14),rgba(77,141,255,.03)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:rgba(77,141,255,.26)}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pt{font-size:12px;letter-spacing:.16em;color:var(--secondary-text-color)}
+.pn{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pn small{font-size:.72em;font-weight:400;color:var(--secondary-text-color)}
+.big2{font-size:38px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.big2 small{font-size:.44em;font-weight:400;color:var(--secondary-text-color)}
+.bar{margin-top:10px;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden;position:relative}
+.bar b{position:absolute;top:0;bottom:0;width:2px;background:rgba(10,14,20,.55);display:none}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .5s ease,background .5s ease}
+.bsub{margin-top:8px;font-size:14px;color:var(--secondary-text-color)}
+.bsub2{margin-top:3px;font-size:13px;color:var(--secondary-text-color);font-variant-numeric:tabular-nums}
+@container card (max-width:380px){.stats6 .v,.stats4 .v{font-size:21px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(128,128,128,.2)}
+.cl{font-size:12px;letter-spacing:.14em;color:var(--secondary-text-color);margin-bottom:4px}
+.mp2{display:flex;flex-wrap:wrap;gap:8px}
+.mp2 button{all:unset;cursor:pointer;padding:6px 13px;border-radius:999px;font-size:14px;font-family:inherit;color:var(--secondary-text-color);background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);transition:background .2s,color .2s,border-color .2s}
+.mp2 button:hover{background:rgba(128,128,128,.18)}
+.pan.ba .mp2 button.on{color:#26a69a;background:rgba(38,198,162,.18);border-color:rgba(38,198,162,.55)}
+.tiles:not(.two) .ts{min-height:2.6em}.bsub{min-height:2.7em}.bsub2{min-height:2.7em}
+.kc{position:absolute;pointer-events:none;z-index:2;transition:opacity .38s ease}
+.kc .tl{min-height:0;white-space:normal;line-height:1.25}
+.kc .kbs{margin-top:3px}
+.side{position:absolute;top:50%;transform:translateY(-50%);width:46px;pointer-events:none;z-index:2}
+.side.lf{left:0;text-align:left}
+.side.rt{right:0;text-align:right}
+.side .tl{font-size:7.5px;letter-spacing:.06em;line-height:1.2;min-height:0;color:var(--secondary-text-color);white-space:nowrap}
+.side .kbv{margin-top:2px;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap}
+.side .kbv small{font-size:9px;font-weight:400;color:var(--secondary-text-color);margin-left:.15em}
+.side .tri{font-size:8.5px;margin-left:2px;vertical-align:1px;line-height:1}
+.side .tri.up{color:#66bb6a}
+.side .tri.down{color:#ef5350}
+.rw.nolive .kc.k5,.rw.nolive .kc.k3{opacity:0}
+.rw.nolive .kc.k5{transition:opacity .5s ease}
+.rw:not(.nolive) .kc.k5{transition:opacity .42s ease .44s}
+.rw.nolive .ov b{font-size:13px}
+.rw.nolive .ov small{font-size:10px}
+.segbot{margin:6px 0 0}
+.kc.k4,.kc.k3,.kc.k1,.kc.k2{display:none}
+.kc.k5{min-height:56px}
+.kc.k5 .tl{font-size:10.5px;letter-spacing:.11em;line-height:1.2}
+.kc.k5 .kbv{margin-top:3px;font-size:21px;line-height:1.1}
+.kc.k5 .kbs{margin-top:2px;font-size:10.5px}
+.arcs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wmx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}.rw.wp #cv{display:none}.rw.wp .ctr{display:none}.rw.wp .ov{visibility:hidden}
+.ag{transition:opacity .38s ease}
+.agt{fill:none;stroke:rgba(128,128,128,.24);stroke-width:5;stroke-linecap:round}
+.agf{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .9s ease,stroke .5s ease}
+.agw{fill:none;stroke-linecap:round;opacity:0;pointer-events:none;stroke-dasharray:100 100;stroke-dashoffset:100}
+.agwo{stroke:#26a69a;stroke-width:5;--po:1}
+.agwi{stroke:#a8f7ec;stroke-width:5;--po:1}
+.agb{fill:#ffc44d;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.ag.chg .agb{opacity:1}
+@media (prefers-reduced-motion:reduce){.ag.chg .agw{animation:none}.ag.chg .agwi{opacity:.5}}
+.agl{font-size:10px;letter-spacing:.14em;fill:var(--secondary-text-color,#8d97ab)}.agv{font-size:15px;font-weight:600}
+.agtm{font-size:11px;letter-spacing:.06em;font-weight:600;fill:#26a69a;opacity:.92}
+.kchart canvas{opacity:.30}
+.kleg{opacity:.72}
+.ybars .mb i{opacity:.32}
+.ybars .mb i.p{opacity:.55}
+.ylg{opacity:.72}
+.yr .mg span{opacity:.7}
+@container card (max-width:520px){.rw{aspect-ratio:1/.92}.agl{font-size:8.5px;letter-spacing:.1em}.agv{font-size:12.5px}.agtm{font-size:9.5px;letter-spacing:.02em}.kc .tl{font-size:9.5px;letter-spacing:.05em}.kc .kbv{font-size:19px}}.cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid rgba(232,121,249,.18);background:none;position:relative;display:flex;flex-direction:column;flex:0 0 auto;min-width:0}
+.chdr{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;min-width:0}
+.chdr .cl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary-text-color);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chdr .cv{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crng{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.12);flex:none}
+.crng button{all:unset;cursor:pointer;padding:3px 8px;border-radius:999px;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;transition:background .2s,color .2s}
+.crng button.on{color:#e879f9;background:rgba(232,121,249,.16);box-shadow:inset 0 0 0 1px rgba(232,121,249,.30)}
+.cplot{position:relative;height:116px;flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,rgba(232,121,249,.06),rgba(128,128,128,.015));border:1px solid rgba(128,128,128,.08);overflow:hidden;min-width:0}
+.cplot svg{display:block;width:100%;height:100%}
+.cplot .gl{stroke:rgba(128,128,128,.14);stroke-width:1}
+.cplot .ax{fill:var(--secondary-text-color);font-size:8.5px;font-family:ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cplot .zero{stroke:rgba(128,128,128,.26);stroke-width:1;stroke-dasharray:4 4}
+.ctip{position:absolute;min-width:96px;padding:6px 8px;border-radius:10px;background:rgba(24,24,28,.92);border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 24px rgba(0,0,0,.35);font-size:9px;color:#f2f2f4;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none;z-index:4}
+.ctip.on{opacity:1;transform:none}
+.ctip .tt{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:3px}
+.ctip .tr{display:flex;align-items:center;gap:5px;line-height:1.45;white-space:nowrap}
+.ctip .tr b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.cempty{display:flex;align-items:center;justify-content:center;height:100%;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--secondary-text-color);opacity:.7}
+.clst .crow{cursor:pointer}
+.clst .crow.sel{background:rgba(232,121,249,.10)}
+.clst .crow:hover{background:rgba(128,128,128,.08)}
+.clst .crow.sel:hover{background:rgba(232,121,249,.14)}
+`;
+class PowerLoopCard extends HTMLElement {
+setConfig(c) {
+c = c || {};
+if (c.section) this._sec = c.section;
+if (!this._sec) this._sec = 'ring';
+this._c = c; this._mode = 'live'; this._ym = 'pv'; this._built = false; this._badBuilt = false; this._ids = null; this._sg = null; this._tr = { from: [0, 0, 0], t0: null };
+const sec = this._sec;
+this._invalid = !(sec === 'tech' || sec === 'cons' || (!!c.load && sec !== 'none'));
+if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+if (this._invalid) this._renderInvalid();
+else if (this._h) this.hass = this._h;
+}
+set hass(h) {
+this._h = h;
+if (!this._c) return;
+if (this._invalid) { if (!this._badBuilt) this._renderInvalid(); return; }
+if (!this._built) this._build();
+if (!this._ids) this._ids = [...new Set(JSON.stringify(this._c).match(/[a-z_]+\.[a-z0-9_]+/g) || [])];
+const sg = this._ids.map(i => { const s = h.states[i]; return s ? s.state : ''; }).join('~');
+if (sg !== this._sg) { this._sg = sg; const s0 = this._sec || 'ring'; if (s0 === 'tech') this._tui(); else if (s0 === 'cons') { this._cui(); this._consDraw(); } else if (s0 !== 'year') { this._read(); this._ui(); } }
+if (!this._run && (this._sec || 'ring') === 'ring') this._start();
+if ((this._sec || 'ring') === 'ring' && this._mode === 'day' && (!this._d24 || Date.now() - this._d24.at > 240000)) this._cmpDay();
+if ((this._sec || 'ring') === 'year' && this._c.year && (!this._yl || Date.now() - this._yl > 3600e3)) this._year();
+if ((this._sec || 'ring') === 'details') this._h24();
+}
+_loc() { return (this._c && this._c.locale) || 'de-DE'; }
+_renderInvalid() {
+this._badBuilt = true;
+const sec = this._sec || 'ring';
+const nm = { ring: 'Übersicht', details: 'Details', money: 'Kosten', year: 'Jahresvergleich', tech: 'Anlage', cons: 'Verbraucher' }[sec] || sec;
+this.shadowRoot.innerHTML = '<style>' + CSS + '</style><ha-card><div class="cnt"><div class="hdr"><div class="ttl"><i class="ic">' + ICON.pv + '</i>'
+ + '<span>PowerLoop</span><b>' + nm + '</b></div></div>'
+ + '<div style="padding:18px;display:flex;flex-direction:column;gap:6px">'
+ + '<div style="font-size:13px;font-weight:600">Noch keine Entitäten zugewiesen</div>'
+ + '<div style="font-size:12px;line-height:1.55;color:var(--secondary-text-color)">Öffne den Karten-Editor und wähle mindestens <b>PV-Erzeugung</b> und <b>Hausverbrauch</b>. Alle weiteren Werte sind optional.</div>'
+ + '</div></div></ha-card>';
+}
+static getStubConfig(hass) {
+const ids = hass && hass.states ? Object.keys(hass.states) : [];
+const pick = pats => {
+for (const p of pats) { const re = new RegExp(p, 'i'); const hit = ids.find(id => re.test(id) && !/energy|kwh|total_increasing/i.test(id)); if (hit) return hit; }
+return '';
+};
+return {
+type: 'custom:powerloop-card',
+pv: pick(['pv.*(power|leistung)', 'solar.*(power|leistung)', 'photovoltaic.*power', 'erzeugung.*(power|leistung)']),
+load: pick(['(load|verbrauch).*(power|leistung)', 'house.*power', 'home.*power', 'total.*power']),
+max_power: 6000
+};
+}
+static getConfigElement() { return document.createElement('powerloop-card-editor'); }
+getConfigElement() { return document.createElement('powerloop-card-editor'); }
+getCardSize() { const s = this._sec || 'ring'; return s === 'details' ? 12 : 10; }
+connectedCallback() { if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) this._reObserve(); }
+disconnectedCallback() { this._run = false; cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); }
+_reObserve() {
+const R = this.shadowRoot; if (!R) return;
+const rw = R.getElementById('rw');
+if (rw && this._ro) this._ro.observe(rw);
+if (rw && this._io) this._io.observe(rw);
+if (this._cro) R.querySelectorAll('.chartbox').forEach(b => this._cro.observe(b));
+if (this._kro) { const kc = R.querySelector('.kchart'); if (kc) this._kro.observe(kc); }
+}
+_start() {
+this._run = true; cancelAnimationFrame(this._raf);
+let last = 0;
+const f = ts => { if (!this._run) return; if (this._vis !== false && ts - last > 33) { last = ts; this._draw(ts / 1000); } this._raf = requestAnimationFrame(f); };
+this._raf = requestAnimationFrame(f);
+}
+_f(v, d) { return v.toLocaleString(this._loc(), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+_pw(v) { return v >= 1000 ? this._f(v / 1000, 1) + '<small>kW</small>' : this._f(v, 0) + '<small>W</small>'; }
+_en(v, yr) { return Math.abs(v) >= 1000 ? this._f(v / 1000, yr ? 2 : 0) + '<small>MWh</small>' : this._f(v, 0) + '<small>kWh</small>'; }
+_rgba(c, a) {
+return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
+}
+_edge(wIn) {
+if ((this._sec || 'ring') !== 'ring') return;
+const R = this.shadowRoot, el = R && R.querySelector('.hero'); if (!el) return;
+const tg = wIn || this._tgt || [0, 0, 0];
+const s = tg[0] + tg[1] + tg[2];
+let k = 0; for (let i = 1; i < 3; i++) if (tg[i] > tg[k]) k = i;
+const w = s > 0.001 ? tg.map(x => x / s) : [0, 0, 0];
+const cyv = (this._cyPct || 50).toFixed(2) + '%';
+if (this._cyCss !== cyv) { this._cyCss = cyv; el.style.setProperty('--ring-cy', cyv); }
+const key = w.map(x => Math.round(x * 200)).join('|');
+if (this._rcKey === key) return; this._rcKey = key;
+const stops = [], bstops = [];
+const segs = [];
+let acc = 0;
+for (let i = 0; i < 3; i++) {
+const a = acc, b = acc + w[i]; acc = b;
+if (w[i] < 0.004) continue;
+segs.push({ a: a * 360, b: b * 360, c: SRC[i].c });
+}
+if (!segs.length) {
+el.style.setProperty('--ring-grad', 'rgba(128,128,128,.22)');
+el.style.setProperty('--ring-bg', 'none');
+el.style.setProperty('--ring-glow', 'rgba(128,128,128,0)');
+return;
+}
+const F = 10;
+segs.forEach(g => {
+const e = Math.min(F, (g.b - g.a) / 3);
+const sa = (g.a + e).toFixed(1) + 'deg ' + (g.b - e).toFixed(1) + 'deg';
+stops.push(this._rgba(g.c, 0.55) + ' ' + sa);
+bstops.push(this._rgba(g.c, 1) + ' ' + sa);
+});
+stops.push(this._rgba(segs[0].c, 0.55) + ' 360deg');
+bstops.push(this._rgba(segs[0].c, 1) + ' 360deg');
+el.style.setProperty('--ring-grad', 'conic-gradient(at 50% var(--ring-cy,50%),' + stops.join(',') + ')');
+el.style.setProperty('--ring-bg', 'conic-gradient(at 50% var(--ring-cy,50%),' + bstops.join(',') + ')');
+el.style.setProperty('--ring-glow', this._rgba(SRC[k].c, 0.30));
+}
+_k5zone() {
+const R = this.shadowRoot; if (!R) return null;
+const k5 = R.querySelector('.kc.k5'), rw = R.getElementById('rw');
+if (!k5 || !rw) return null;
+const b = k5.getBoundingClientRect(), r = rw.getBoundingClientRect(), P = 0;
+return { l: b.left - r.left - P, t: b.top - r.top - P, r: b.right - r.left + P, b: b.bottom - r.top + P, live: 1 };
+}
+_build() {
+this._built = true; const c = this._c, sec = this._sec || 'ring'; this.classList.toggle('cons', sec === 'cons'); this.classList.toggle('ring', sec === 'ring');
+const hico = sec === 'cons' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.7 12 3.6l8.4 7.1"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5h4v5"/></svg>' : sec === 'money' ? ICON.eu : sec === 'year' ? ICON.ch : ICON.pv;
+const hcol = sec === 'cons' ? '#e879f9' : sec === 'money' ? '#a78bfa' : sec === 'year' ? 'var(--secondary-text-color)' : '#ffa726';
+const htl = c.title || (sec === 'cons' ? 'Verbraucher' : sec === 'money' ? 'Kostenbilanz' : sec === 'year' ? 'Jahresvergleich' : sec === 'tech' ? 'Anlage' : 'Details');
+const hsb = c.subtitle || '';
+const hrt = sec === 'cons' ? '<div class="pn kbal" id="chdr"></div>' : sec === 'money' ? '<div class="pn kbal" id="kbal"></div>' : (sec === 'year' ? '<span class="ylab" id="yl"></span>' : (sec === 'tech' ? '<div class="pn kbal" id="thdr"></div>' : (sec === 'details' ? '<div class="pn kbal" id="dhdr"></div>' : '')));
+const HDR2 = '<div class="hdr"><div class="ttl"><i class="ic" style="color:' + hcol + '">' + hico + '</i><span>' + htl + '</span>' + (hsb ? '<b>' + hsb + '</b>' : '') + '</div><div class="r">' + hrt + '</div></div>';
+const HDR = '<div class="hdr">' + (c.title ? '<div class="ttl"><i class="ic">' + ICON.pv + '</i><span>' + c.title + '</span>' + (c.subtitle ? '<b>' + c.subtitle + '</b>' : '') + '</div>' : '') + '<div class="r"><div class="sun" id="sun">' + ICON.sun + '<span></span><b></b></div></div></div>';
+const RING = '<div class="hero"><div class="rw" id="rw"><canvas id="cv"></canvas><svg class="arcs" id="arcs"></svg><div class="ctr"><div class="big" id="big"></div><div class="lbl" id="lbl"></div></div><div class="ov pv off" id="li1"><i class="ic">' + ICON.pv + '</i><b id="lv1"></b></div><div class="ov gr off" id="li2"><i class="ic">' + ICON.gr + '</i><b id="lv2"></b></div><div class="ov ba off" id="li3"><i class="ic">' + ICON.ba + '<span id="bbt">' + ICON.bo + '</span></i><b id="lv3"></b></div>' +
+'<div class="kc k4"><div class="tl" id="k4l">PV</div><div class="kbv" id="k4"></div></div>' +
+'<div class="kc k3"><div class="tl" id="k3l">BATTERIE</div><div class="kbv" id="k3"></div></div>' +
+'<div class="kc k1"><div class="tl" id="k1l">AUTARKIE HEUTE</div><div class="kbv" id="k1"></div></div>' +
+'<div class="kc k2"><div class="tl" id="k2l">SELBSTVERBRAUCH HEUTE</div><div class="kbv" id="k2"></div></div>' +
+'<div class="kc k5 ktc"><div class="tl" id="k5l">HAUPTVERBRAUCHER</div><div class="kbv" id="k5"></div><div class="kbs" id="k5s"></div></div>' +
+'<div class="side lf"><div class="tl">GESPART</div><div class="kbv" id="sdL"></div></div>' +
+'<div class="side rt"><div class="tl" id="sdRl">KOSTEN</div><div class="kbv" id="sdR"></div></div>' +
+'</div>' +
+(c.show_periods === false ? '' : '<div class="segwrap segbot"><div class="seg" id="mseg"><button data-m="live" class="on">Live</button><button data-m="day">Tag</button><button data-m="month">Monat</button><button data-m="year">Jahr</button></div></div>') +
+'</div>';
+const DET = '<div class="ptabwrap pv" id="ptw"><div class="segwrap psegwrap"><div class="seg" id="pseg"><button data-p="all" class="on">Alle</button><button data-p="pv">Photovoltaik</button><button data-p="nz">Netz</button><button data-p="ba">Batterie</button></div></div>' +
+'<div class="ptab">' +
+'<div class="pan all act" data-p="all">' +
+'<div class="ph"><div class="pt">ALLE WERTE</div><div class="pn" id="allSt"></div></div>' +
+'<div class="allk">' +
+'<div class="kst"><div class="krow"><span class="l"><i class="cat pv"></i>PHOTOVOLTAIK</span><span class="v" id="a1"></span></div><div class="cmpx" id="a1s"></div></div>' +
+'<div class="kst"><div class="krow"><span class="l"><i class="cat nz"></i>NETZ</span><span class="v" id="a3"></span></div><div class="cmpx" id="a3s"></div></div>' +
+'<div class="kst"><div class="krow"><span class="l"><i class="cat ba"></i><span id="a5l">BATTERIE</span></span><span class="v" id="a5"></span></div><div class="cmpx" id="a5s"></div></div>' +
+'<div class="kdiv"></div>' +
+'<div class="kst"><div class="krow"><span class="l">HAUSVERBRAUCH</span><span class="v" id="a7"></span></div></div>' +
+'</div>' +
+'<div class="chartbox"><canvas id="h24"></canvas></div>' +
+'</div>' +
+'<div class="pan pv" data-p="pv">' +
+'<div class="ph"><div class="pt">PHOTOVOLTAIK</div><div class="pn" id="pvSt"></div></div>' +
+'<div class="pvtop"><div class="big2" id="pvBig"></div><div class="bsub" id="pvSub"></div></div>' +
+'<div class="allk"><div class="kgt">ERTRAG</div>' +
+'<div class="kst"><div class="krow"><span class="l">ERTRAG HEUTE</span><span class="v" id="pvD"></span></div></div>' +
+'</div>' +
+'<div class="allk"><div class="kgt">STRINGS</div>' +
+'<div class="kst" id="psw1"><div class="krow"><span class="l"><i class="cat s1"></i><span id="ps1l">STRING 1</span></span><span class="v" id="ps1"></span></div></div>' +
+'<div class="kst" id="psw2"><div class="krow"><span class="l"><i class="cat s2"></i><span id="ps2l">STRING 2</span></span><span class="v" id="ps2"></span></div></div>' +
+'<div class="kst" id="psw3"><div class="krow"><span class="l"><i class="cat s3"></i><span id="ps3l">STRING 3</span></span><span class="v" id="ps3"></span></div></div>' +
+'</div>' +
+'<div class="chartbox pvc"><canvas id="h24s"></canvas></div>' +
+'</div>' +
+'<div class="pan nz" data-p="nz">' +
+'<div class="ph"><div class="pt">NETZ</div><div class="pn" id="nzSt"></div></div>' +
+'<div class="pvtop"><div class="big2" id="nzBig"></div><div class="bsub" id="nzSub"></div></div>' +
+'<div class="allk"><div class="kgt">HEUTE</div>' +
+'<div class="kst"><div class="krow"><span class="l">BEZUG</span><span class="v" id="nzD"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">EINSPEISUNG</span><span class="v" id="nzF"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">KOSTEN</span><span class="v" id="nzC"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">ERL\u00d6S</span><span class="v" id="nzE"></span></div></div>' +
+'</div>' +
+'<div class="chartbox"><canvas id="h24n"></canvas></div>' +
+'</div>' +
+'<div class="pan ba" data-p="ba">' +
+'<div class="ph"><div class="pt">BATTERIE</div><div class="pn" id="bst"></div></div>' +
+'<div class="pvtop"><div class="big2" id="bsoc2"></div><div class="bsub" id="bcapv"></div></div>' +
+'<div class="allk"><div class="kgt">HEUTE</div>' +
+'<div class="kst"><div class="krow"><span class="l">GELADEN</span><span class="v" id="bchg"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">ENTLADEN</span><span class="v" id="bdis"></span></div></div>' +
+'</div>' +
+'<div class="allk"><div class="kgt">SPEICHER</div>' +
+'<div class="kst"><div class="krow"><span class="l">GESPEICHERT</span><span class="v" id="bstored"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">LEISTUNG</span><span class="v" id="bpow"></span></div></div>' +
+'</div>' +
+'<div class="ctl">' +
+'<div class="cg"><div class="cl">LADEMODUS</div><div class="mp2" id="alg"></div></div>' +
+'<div class="cg"><div class="cl">BACKUP-MODUS</div><div class="mp2" id="bkp"></div></div>' +
+'</div>' +
+'</div>' +
+'</div></div>';
+const TEC = '<div class="tcard"><div class="segwrap tsegwrap"><div class="seg" id="tseg">' +
+'<button data-t="base" class="on">Anlage</button><button data-t="tech">Technik</button><button data-t="cost">Kosten</button>' +
+'</div></div>' +
+'<div class="ttab">' +
+'<div class="pan base act" data-t="base">' +
+'<div class="kgt">KENNDATEN</div>' +
+'<div class="kst"><div class="krow"><span class="l">INBETRIEBNAHME</span><span class="v" id="tbIbn"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">BETRIEBSDAUER</span><span class="v" id="tbAge"></span></div></div>' +
+'<div class="kdiv"></div>' +
+'<div class="kgt">LEISTUNGSDATEN</div>' +
+'<div class="kst"><div class="krow"><span class="l">PV-GR\u00d6SSE</span><span class="v" id="tbKwp"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">SPEICHER</span><span class="v" id="tbCap"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">WECHSELRICHTER</span><span class="v" id="tbInv"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">STRINGS</span><span class="v" id="tbStr"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">GESAMTERTRAG</span><span class="v" id="tbTot"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">ERTRAG PRO JAHR</span><span class="v" id="tbAvg"></span></div></div>' +
+'</div>' +
+'<div class="pan tech" data-t="tech">' +
+'<div class="kgt">GER\u00c4TE</div>' +
+'<div class="kst"><div class="krow"><span class="l">MODELL</span><span class="v txt" id="ttModel"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">SERIENNUMMER</span><span class="v txt" id="ttSerial"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">SPEICHERTYP</span><span class="v txt" id="ttType"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">EINSPEISEBEGRENZUNG</span><span class="v" id="ttLimit"></span></div></div>' +
+'<div class="kdiv"></div>' +
+'<div class="kgt">SOFTWARE</div>' +
+'<div class="kst"><div class="krow"><span class="l">PMS</span><span class="v txt" id="ttPms"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">BUILD</span><span class="v txt" id="ttBuild"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">PCS</span><span class="v txt" id="ttPcs"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">BMS</span><span class="v txt" id="ttBms"></span></div></div>' +
+'</div>' +
+'<div class="pan cost" data-t="cost">' +
+'<div class="kgt">INVESTITION UND TARIFE</div>' +
+'<div class="kst"><div class="krow"><span class="l">ANSCHAFFUNG</span><span class="v" id="tbCost"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">STROMPREIS</span><span class="v" id="tbPr"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">EINSPEISESATZ</span><span class="v" id="tbFv"></span></div></div>' +
+'<div class="kdiv"></div>' +
+'<div class="kgt">ERTR\u00c4GE UND PROGNOSE</div>' +
+'<div class="kst"><div class="krow"><span class="l">STROMKOSTEN GESPART</span><span class="v" id="tkSaved"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">EINSPEISEVERG\u00dcTUNG</span><span class="v" id="tkFeed"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">ERTRAG PRO JAHR</span><span class="v" id="tkRate"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">RESTBETRAG</span><span class="v" id="tkRest"></span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">AMORTISATION</span><span class="v" id="tkAmort"></span></div></div>' +
+'</div>' +
+'</div></div>';
+const MON = '<div class="panels">' +
+'<div class="pan money">' +
+'<div class="kstats">' +
+'<div class="kgt">EINSPARUNG UND EINSPEISUNG</div>' +
+'<div class="kst"><div class="krow"><span class="l">STROMKOSTEN GESPART</span><span class="v" id="kSav"></span></div><div class="cmp" id="cSav"></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">EINSPEISEVERG\u00dcTUNG</span><span class="v" id="kFee"></span></div><div class="cmp" id="cFee"></div></div>' +
+'<div class="kdiv"></div>' +
+'<div class="kgt">KOSTEN</div>' +
+'<div class="kst"><div class="krow"><span class="l">NETZKOSTEN</span><span class="v" id="kCst"></span></div><div class="cmp" id="cCst"></div></div>' +
+'</div>' +
+'<div class="kwrap"><div class="khead"><span class="klab" id="kcalb"></span><span class="kleg"><i class="up"></i>Überschuss<i class="dn"></i>Defizit</span></div><div class="kchart"><canvas id="kcv"></canvas><div class="klv" id="klv"></div></div></div>' +
+'<div class="segwrap ksegbot"><div class="seg" id="kseg">' +
+'<button data-k="live" class="on">Live</button><button data-k="day">Tag</button><button data-k="month">Monat</button><button data-k="year">Jahr</button><button data-k="gesamt">Gesamt</button>' +
+'</div></div>' +
+'</div>' +
+'</div>';
+const YR = (c.year ? '<div class="yr"><div class="segwrap ycatseg"><div class="seg segcats" id="mp"></div></div><div class="ygrp" id="ys"></div><div class="ybars" id="yb"></div><div class="ylg" id="ylg"></div><div class="segwrap ysegwrap"><div class="seg" id="cyp"></div></div></div>' : '');
+this.shadowRoot.innerHTML = '<style>' + CSS + '</style><ha-card><div class="cnt">' + (sec === 'ring' ? HDR + RING : sec === 'details' ? HDR2 + DET : sec === 'tech' ? HDR2 + TEC : sec === 'money' ? HDR2 + MON : sec === 'cons' ? HDR2 + '<div class="cpanel"><div class="kgt">GERÄTE</div><div class="clist" id="csL"></div><div class="cchart" id="cc"><div class="chdr"><span class="cl" id="ccn">Verbrauch</span><span class="cv" id="ccv">–</span><div class="crng"><button data-r="24h" class="on">24 h</button><button data-r="7d">7 T</button></div></div><div class="cplot" id="ccp"><svg id="ccs" preserveAspectRatio="none"></svg><div class="ctip" id="cct"></div></div></div></div>' : HDR2 + YR) + '</div></ha-card>';
+const R = this.shadowRoot; this._cv = R.getElementById('cv');
+R.querySelectorAll('#mseg button').forEach(b => b.addEventListener('click', () => {
+if (this._mode === b.dataset.m) return;
+this._tr = { from: (this._tgt || [0, 0, 0]).slice(), t0: null };
+this._mode = b.dataset.m;
+R.querySelectorAll('#mseg button').forEach(x => x.classList.toggle('on', x === b));
+if (this._mode === 'year' && !this._Y) this._year();
+this._modeFade(); this._read(); this._ui(); this._mfHold();
+if (this._mode === 'day') this._cmpDay();
+}));
+R.querySelectorAll('#kseg button').forEach(b => b.addEventListener('click', () => {
+this._km = b.dataset.k;
+R.querySelectorAll('#kseg button').forEach(x => x.classList.toggle('on', x === b));
+if (this._km === 'year' && !this._Y && !this._yg) { this._yg = 1; this._year(); }
+this._ui();
+}));
+R.querySelectorAll('#pseg button').forEach(b => b.addEventListener('click', () => {
+this._ptab = b.dataset.p;
+R.querySelectorAll('#pseg button').forEach(x => x.classList.toggle('on', x === b));
+R.querySelectorAll('.ptab>.pan').forEach(p => p.classList.toggle('act', p.dataset.p === this._ptab));
+const ptwEl = R.getElementById('ptw'); if (ptwEl) ptwEl.className = 'ptabwrap ' + this._ptab;
+if (this._ptab === 'all') this._drawChart();
+this._ui();
+}));
+R.querySelectorAll('#tseg button').forEach(b => b.addEventListener('click', () => {
+R.querySelectorAll('#tseg button').forEach(x => x.classList.toggle('on', x === b));
+R.querySelectorAll('.ttab>.pan').forEach(p => p.classList.toggle('act', p.dataset.t === b.dataset.t));
+}));
+if (c.year && sec === 'year') {
+R.getElementById('mp').innerHTML = MET.map(m => '<button data-m="' + m.k + '">' + m.s + '</button>').join('');
+R.querySelectorAll('#mp button').forEach(b => b.addEventListener('click', () => { this._ym = b.dataset.m; this._yui(); }));
+}
+if (sec === 'money') {
+this._kro = new ResizeObserver(() => this._kdraw());
+const kc = R.querySelector('.kchart'); if (kc) this._kro.observe(kc);
+}
+this._ro = new ResizeObserver(en => {
+const aw = Math.floor(en[0].contentRect.width); if (aw < 140) return;
+const R = this.shadowRoot;
+const W = Math.min(1400, aw), H = Math.max(100, Math.floor(en[0].contentRect.height)); if (this._g && this._g.W === W && this._g.H === H && this._g.cv === this._cv) return;
+const nar = W <= 520;
+const k5el = R.querySelector('.kc.k5');
+const band = nar ? 0 : ((k5el && getComputedStyle(k5el).display !== 'none') ? (k5el.offsetHeight || 56) + 12 : 0);
+const Rh = nar ? Math.min(H * 0.375, W * 0.22) : Math.min(H * 0.42, H / 2 - band), SH = Rh / 0.485, cx = W / 2, cy = H / 2;
+this._nar = nar; this._ovt = []; this._ovm = {}; this._ap = null; this._off = [0, 0, 0]; this._sp = [];
+this._S = SH; this._W = W; this._H = H; this._dpr = window.devicePixelRatio || 1;
+this._g = { W, H, cx, cy, Rh, SH, band, pad: H * 0.5 - Rh, cv: this._cv };
+const heroEl = R.querySelector('.hero'), cb = this._cv ? this._cv.getBoundingClientRect() : null;
+const hb = heroEl ? heroEl.getBoundingClientRect() : null;
+this._cyPct = (hb && cb && hb.height) ? ((cb.top + cb.height / 2) - hb.top) / hb.height * 100 : 50;
+this._rcKey = null;
+this._cv.width = Math.round(W * this._dpr); this._cv.height = Math.round(H * this._dpr);
+const put = (el, x, y, w, h) => { if (!el) return; el.style.transform = 'none'; el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; el.style.width = Math.round(w) + 'px'; el.style.height = Math.round(h) + 'px'; };
+put(R.querySelector('.ctr'), cx - SH / 2, cy - SH / 2, SH, SH);
+const Rs = Rh + (nar ? 10 : 18);
+this._satFn = () => {
+const sat = (cls, deg, tx, ty, al, up) => {
+const e = R.querySelector('.kc.' + cls); if (!e) return;
+const a = deg * Math.PI / 180, x = cx + Math.cos(a) * Rs; let y = cy + Math.sin(a) * Rs;
+if (up) y = Math.max((e.offsetHeight || 50) - 6, y);
+if (cls === 'k5') y -= 12;
+e.style.maxWidth = Math.round(tx === -50 ? W * 0.46 : Math.max(60, (tx < 0 ? x : W - x) - 4)) + 'px';
+e.style.left = Math.round(x) + 'px'; e.style.top = Math.round(y) + 'px';
+e.style.transform = 'translate(' + tx + '%,' + ty + '%)'; e.style.textAlign = al;
+};
+sat('k5', -90, -50, -100, 'center', true);
+};
+this._g.k5w = (k5el && k5el.offsetWidth) || 130;
+this._satFn();
+const rwR = (R.getElementById('rw') || k5el || R).getBoundingClientRect();
+this._sz = [...R.querySelectorAll('.side')].map(e => { const b = e.getBoundingClientRect(); const l = b.left - rwR.left, r = b.right - rwR.left, lf = (l + r) / 2 < W / 2; const pin = lf ? 4 : 14, pout = 4, pv = lf ? 3 : 7; return { l: l - (lf ? pout : pin), t: b.top - rwR.top - pv, r: r + (lf ? pin : pout), b: b.bottom - rwR.top + pv }; });
+if (k5el) { const z = this._k5zone(); if (z) { this._sz.push(z); this._k5t = k5el.textContent; } }
+this._arcGeo(W, H, cx, cy, Rh, nar);
+const fs = (id, v) => { const e = R.getElementById(id); if (e) e.style.fontSize = Math.max(9, Math.round(v)) + 'px'; };
+fs('big', SH * 0.20); fs('lbl', Math.max(10, SH * 0.05)); fs('leg', SH * 0.0335);
+this._draw(performance.now() / 1000);
+});
+const rwEl = R.getElementById('rw'); if (rwEl) this._ro.observe(rwEl);
+this._io = new IntersectionObserver(en => { this._vis = en[0].isIntersecting; }, { rootMargin: '150px' }); if (rwEl) this._io.observe(rwEl);
+if (sec === 'details') {
+const boxes = R.querySelectorAll('.chartbox');
+if (boxes.length) { this._cro = new ResizeObserver(() => { this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt(); }); boxes.forEach(b => this._cro.observe(b)); }
+this._h24();
+this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt();
+}
+this._ch = {};
+if (sec === 'year' && !this._Y) { const ysE = R.getElementById('ys'); if (ysE) ysE.innerHTML = '<div class="st" style="grid-column:1/-1"><div class="l">JAHRESVERGLEICH</div><div class="v" style="font-size:15px;font-weight:500;color:var(--secondary-text-color)">Daten werden geladen \u2026</div></div>'; }
+if (this._d) this._ui();
+}
+_read() {
+const c = this._c, n = e => { const s = e && this._h.states[e]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
+const d = c.day || {}, m = c.month || {};
+const pv = n(c.pv), L = n(c.load), B = n(c.grid_import), E = n(c.grid_export), bp = n(c.battery);
+const C = Math.max(0, -bp), D = Math.max(0, bp);
+const tw = x => x < 20 ? 0 : x, tk = x => x < 0.05 ? 0 : x;
+const live = [tw(Math.max(0, pv - E - C)), tw(D), tw(B)];
+const Lc = live[0] + live[1] + live[2];
+const Ld = n(d.load), Dd = n(d.batt_discharge), Bd = n(d.grid), Fd = n(d.feed);
+const day = [tk(Math.max(0, n(d.pv) - Fd - n(c.battery_charge))), tk(Dd), tk(Bd)];
+const mPv = n(m.pv), mG = n(m.grid), mF = n(m.feed), mL = n(m.load), mChg = n(m.batt_charge), mDis = n(m.batt_discharge);
+const month = [tk(Math.max(0, mPv - mF - mChg)), tk(mDis), tk(mG)];
+const Yv = this._Y, ytd = k => (Yv && Yv[k] ? Yv[k].ytd : 0);
+const yPv = ytd('pv'), yBuy = ytd('buy'), ySell = ytd('sell'), yLoad = ytd('load'), yChg = Yv ? (Yv.__chg || 0) : 0, yDis = Yv ? (Yv.__dis || 0) : 0;
+const year = [tk(Math.max(0, yPv - ySell - yChg)), tk(yDis), tk(yBuy)];
+this._d = { pv, L, Lc, B, E, C, D, live, day, month, year, Ld, Dd, Bd, Fd, price: n(c.price) || 0.29, fv: n(c.feed_in_price) || 0.08, aut: n(c.autarky), self: n(c.self_consumption), mL, mG, mF, mPv, mChg, mDis, yPv, yBuy, ySell, yChg, yLoad, yDis, soc: n(c.soc), pvDay: n(d.pv),
+bChg: n(c.battery_charge), bDis: n(c.battery_discharge), bbs: n(c.backup_soc), bsf: n(c.safety_soc),
+svTot: n(c.cost_saved_total), svNow: n(c.cost_saved_now), svDay: n(c.cost_saved_day), svMon: n(c.cost_saved_month), svYear: n(c.cost_saved_year),
+feTot: n(c.feed_in_total), feNow: n(c.feed_in_now), feDay: n(c.feed_in_day), feMon: n(c.feed_in_month), feYear: n(c.feed_in_year),
+bStat: (this._h.states[c.battery_status] || {}).state || '', pvCap: n(c.pv_capacity_entity), bCap: n(c.battery_capacity_entity), invCap: n(c.inverter_power_entity),
+algSt: this._h.states[c.charge_mode] || {}, bkpSt: this._h.states[c.backup_mode] || {}, win: (this._h.states[c.winter_mode] || {}).state || '',
+str: (c.pv_strings || []).map(s => n(s.entity)) };
+const src = { live, day, month, year }, arr = src[this._mode] || day, tot = arr.reduce((a, b) => a + b, 0);
+this._tot = tot; this._tgt = tot > 0 ? arr.map(x => x / tot) : [0, 0, 0];
+const pt = this._pt;
+if (pt) for (let i = 0; i < 3; i++) if (Math.abs(this._tgt[i] - pt[i]) > 0.12) this._fov(i);
+this._pt = this._tgt.slice();
+this._inten = Math.min(1, Math.max(0, (L - 500) / 3500));
+}
+_ui() {
+const sec0 = this._sec || 'ring'; if (sec0 === 'year') return;
+if (this._d) this._edge();
+const R = this.shadowRoot, c = this._c, d = this._d, f = (v, k) => this._f(v, k), mode = this._mode, live = mode === 'live';
+const ch = this._ch || (this._ch = {}); const set = (id, t) => { if (ch[id] === t) return; ch[id] = t; const e = R.getElementById(id); if (e) e.innerHTML = t; };
+const evu = v => Math.abs(v) >= 1000 ? { n: f(v / 1000, mode === 'year' ? 2 : 0), u: 'MWH' } : { n: f(v, 0), u: 'KWH' };
+if (live) { set('big', d.Lc >= 1000 ? f(d.Lc / 1000, 1) : f(d.Lc, 0)); set('lbl', d.Lc >= 1000 ? 'KILOWATT' : 'WATT'); }
+else {
+const sg = a => a[0] + a[1] + a[2];
+const q = evu(mode === 'month' ? sg(d.month) : (mode === 'year' ? sg(d.year) : sg(d.day)));
+set('big', q.n); set('lbl', q.u);
+}
+const pvUse = Math.max(0, d.pv - d.E - d.C), gIn = Math.max(0, d.B);
+const dim = (id, on) => { const e = R.getElementById(id); if (e) e.classList.toggle('off', !on); };
+const L3 = mode === 'month' ? [Math.max(0, d.mPv - d.mF - d.mChg), d.mG, d.mDis]
+: mode === 'year' ? [Math.max(0, d.yPv - d.ySell - d.yChg), d.yBuy, d.yDis]
+: [Math.max(0, d.pvDay - d.Fd - d.bChg), d.Bd, d.Dd];
+const lr = (a, t) => { const fl = a.map(v => Math.floor(v)), o = fl.slice();
+const ord = a.map((v, i) => [v - fl[i], i]).sort((p, q) => q[0] - p[0]);
+for (let i = 0; i < t - fl[0] - fl[1] - fl[2] && i < 3; i++) o[ord[i][1]]++;
+return o; };
+const s3 = L3[0] + L3[1] + L3[2], M3 = L3.map(v => v / 1000);
+const LVk = lr(L3, Math.round(s3)), LVm = lr(M3, Math.round(s3 / 1000)), LVm2 = lr(M3.map(v => v * 100), Math.round(s3 / 10));
+const isYr = mode === 'year';
+const allM = L3.every(v => Math.abs(v) >= 1000), anyM = L3.some(v => Math.abs(v) >= 1000);
+const lv = i => isYr ? f(LVm2[i] / 100, 2) + '<small>MWh</small>'
+: (allM ? f(LVm[i], 0) + '<small>MWh</small>'
+: (anyM && Math.abs(L3[i]) >= 1000 ? f(M3[i], 0) + '<small>MWh</small>' : f(LVk[i], 0) + '<small>kWh</small>'));
+if (live) {
+set('lv1', this._pw(pvUse)); dim('li1', pvUse >= 20);
+set('lv2', this._pw(gIn)); dim('li2', gIn >= 20);
+} else {
+set('lv1', lv(0)); dim('li1', L3[0] >= 0.05);
+set('lv2', lv(1)); dim('li2', L3[1] >= 0.05);
+}
+const socV = Math.min(100, Math.max(0, d.soc || 0));
+const chg = live && d.C > 40, dis = live && d.D > 40;
+const bbt = R.getElementById('bbt'); if (bbt) bbt.style.opacity = chg ? '1' : '0';
+set('k3', f(socV, 0) + '<small>%</small>');
+const k3e = R.getElementById('k3'); if (k3e) k3e.style.color = '#26a69a';
+set('k3l', 'BATTERIE' + (chg ? '<span class="kbolt">' + ICON.bo + '</span>' : ''));
+const bEl = R.getElementById('li3');
+if (bEl) bEl.classList.toggle('on', dis);
+this._bShow = live ? (this._bOn ? d.D > 25 : d.D > 60) : (L3[2] >= 0.05);
+if (live) this._bOn = this._bShow;
+this._bm = chg ? 1 : (dis ? -1 : 0); this._bsoc = socV;
+if (live) { const bpw = chg ? d.C : Math.max(0, d.D); set('lv3', this._pw(bpw)); dim('li3', this._bShow); }
+else { set('lv3', lv(2)); dim('li3', this._bShow); }
+set('allSt', 'JETZT');
+set('a1', this._pw(Math.max(0, d.pv))); set('a1s', d.pv > 20 ? 'Erzeugt' : 'Ruht');
+const nIn = Math.max(0, d.B), nOut = Math.max(0, d.E);
+set('a3', this._pw(nIn > 20 ? nIn : (nOut > 20 ? nOut : 0)));
+set('a3s', nIn > 20 ? 'Bezug' : (nOut > 20 ? 'Einspeisung' : 'Ausgeglichen'));
+const bAct = d.C > 40 ? d.C : (d.D > 40 ? d.D : 0);
+set('a5l', 'BATTERIE (' + f(socV, 0) + '%)');
+set('a5', this._pw(bAct)); set('a5s', d.C > 40 ? 'Lädt' : (d.D > 40 ? 'Entlädt' : 'Ruht'));
+set('a7', this._pw(d.Lc));
+const grd = v => v < 40 ? '#ef5350' : v < 70 ? '#ffa726' : '#26a69a';
+const kq = (id, v) => {
+set(id, f(v, 0) + '<small>%</small>');
+const e = R.getElementById(id); if (e) e.style.color = grd(v);
+};
+const per = live ? 'JETZT' : (mode === 'month' ? 'MONAT' : (mode === 'year' ? 'JAHR' : 'HEUTE'));
+const ptwS = R.getElementById('ptw'); if (ptwS) ptwS.className = 'ptabwrap ' + (this._ptab || 'all');
+const ktEl = R.querySelector('.rw'); if (ktEl) ktEl.classList.toggle('nolive', !live);
+set('k1l', 'AUTARKIE ' + per); set('k2l', 'SELBSTVERBRAUCH ' + per);
+const pvE = live ? Math.max(0, d.pv) : (mode === 'month' ? d.mPv : (mode === 'year' ? d.yPv : d.pvDay));
+set('k4l', live ? 'PV' : 'PV ' + per);
+set('k4', live ? this._pw(pvE) : (mode === 'year' ? f(pvE / 1000, 2) + '<small>MWh</small>' : (pvE >= 1000 ? f(pvE / 1000, 0) + '<small>MWh</small>' : f(pvE, 0) + '<small>kWh</small>')));
+const k4e = R.getElementById('k4'); if (k4e) k4e.style.color = '#ffa726';
+let aut = d.aut, slf = d.self;
+if (live) {
+aut = d.Lc > 30 ? Math.min(100, Math.max(0, (d.Lc - Math.max(0, d.B)) / d.Lc * 100)) : 0;
+slf = d.pv > 20 ? Math.min(100, Math.max(0, (d.pv - Math.max(0, d.E)) / d.pv * 100)) : 0;
+}
+else if (mode === 'month') { const sM = d.month[0] + d.month[1] + d.month[2]; aut = sM > 0 ? Math.max(0, (sM - d.mG) / sM * 100) : 0; slf = d.mPv > 0 ? Math.max(0, (d.mPv - d.mF) / d.mPv * 100) : 0; }
+else if (mode === 'year') { const sY = d.year[0] + d.year[1] + d.year[2]; aut = sY > 0 ? Math.max(0, (sY - d.yBuy) / sY * 100) : 0; slf = d.yPv > 0 ? Math.max(0, (d.yPv - d.ySell) / d.yPv * 100) : 0; }
+kq('k1', aut); kq('k2', slf); this._kp = { aut, slf };
+let top = null, tv = 0; (c.devices || []).forEach(x => { const s = this._h.states[x.entity], v = s ? parseFloat(s.state) : NaN; if (!isNaN(v) && v > tv) { tv = v; top = x; } });
+const k5n = top && tv > 5 ? (top.name || 'Sonstiges') : ''; if (this._k5n !== k5n) { this._k5n = k5n; this._k5d = true; }
+set('k5', top && tv > 5 ? this._pw(tv) : '\u2013'); set('k5s', top && tv > 5 ? (top.name || 'Sonstiges') : '&nbsp;');
+const k5e = R.getElementById('k5'); if (k5e) k5e.style.color = '#a78bfa';
+const sdSv = live ? d.svNow : (mode === 'month' ? d.svMon : (mode === 'year' ? d.svYear : d.svDay));
+const sdCost = live ? Math.max(0, d.B) / 1000 * d.price : (mode === 'month' ? d.mG * d.price : (mode === 'year' ? d.yBuy * d.price : d.Bd * d.price));
+const sdFee = live ? Math.max(0, d.E) / 1000 * d.fv : (mode === 'month' ? d.feMon : (mode === 'year' ? d.feYear : d.feDay));
+const sdU = live ? '\u20ac/h' : '\u20ac';
+const sdF = v => (Math.abs(v) >= 100 ? f(v, 0) : f(v, 2)) + '<small>' + sdU + '</small>';
+const sdFeedWins = sdFee > sdCost;
+const tri = (dir, good) => dir === 0 ? '' : '<span class="tri ' + (dir > 0 ? 'up' : 'down') + '" style="color:' + (good ? '#66bb6a' : '#ef5350') + '">' + (dir > 0 ? '▲' : '▼') + '</span>';
+let sdDir = 0, sdCDir = 0;
+if (mode === 'day' && this._d24) {
+if (isFinite(this._d24.saved)) { const dd = (sdSv || 0) - this._d24.saved; if (Math.abs(dd) > 0.01) sdDir = dd > 0 ? 1 : -1; }
+if (!sdFeedWins && isFinite(this._d24.cost)) { const dc = sdCost - this._d24.cost; if (Math.abs(dc) > 0.01) sdCDir = dc > 0 ? 1 : -1; }
+}
+set('sdL', sdF(sdSv || 0) + tri(sdDir, sdDir > 0));
+set('sdRl', sdFeedWins ? 'VERG\u00dcTUNG' : 'NETZKOSTEN');
+set('sdR', sdF(sdFeedWins ? sdFee : sdCost) + (sdFeedWins ? '' : tri(sdCDir, sdCDir < 0)));
+const sdLe = R.getElementById('sdL'); if (sdLe) sdLe.style.color = sdSv > 0.004 ? '#66bb6a' : '';
+const sdRe = R.getElementById('sdR'); if (sdRe) sdRe.style.color = sdFeedWins ? (sdFee > 0.004 ? '#66bb6a' : '') : (sdCost > 0.004 ? '#ef5350' : '');
+const maxP = Math.max(1, c.max_power || 6000);
+const pvP = Math.max(0, d.pv), nzI = Math.max(0, d.B), nzE = Math.max(0, d.E), nzV = Math.max(nzI, nzE);
+set('pvBig', this._pw(pvP)); set('pvSt', pvP >= 20 ? 'Erzeugt' : 'Ruht');
+const pvCap = d.pvCap || 0;
+set('pvSub', pvCap > 0 ? 'von ' + f(pvCap / 1000, 1) + ' kWp' : '');
+set('pvD', this._en(d.pvDay)); 
+const strs = c.pv_strings || [];
+for (let i = 0; i < 3; i++) {
+const w = R.getElementById('psw' + (i + 1)); if (!w) continue;
+if (i >= strs.length) { w.style.display = 'none'; continue; }
+w.style.display = '';
+set('ps' + (i + 1) + 'l', (strs[i].name || ('String ' + (i + 1))).toUpperCase());
+set('ps' + (i + 1), this._pw(Math.max(0, d.str[i] || 0)));
+}
+const nzDir = nzI > 20 ? 'Bezug' : (nzE > 20 ? 'Einspeisung' : 'Ausgeglichen');
+set('nzBig', this._pw(nzV)); set('nzSt', nzDir); set('nzSub', 'von ' + f(maxP / 1000, 1) + ' kW');
+set('nzD', this._en(d.Bd, 1));
+set('nzF', this._en(d.Fd, 1));
+set('nzC', f(d.Bd * d.price, 2) + '<small>\u20ac</small>');
+set('nzE', f(d.feDay, 2) + '<small>\u20ac</small>');
+const bsoc = Math.min(100, Math.max(0, d.soc || 0));
+set('bst', (d.bStat || '\u2013').replace(/(\d)\.(\d)/g, '$1,$2'));
+set('bsoc2', f(bsoc, 0) + '<small>%</small>');
+const capWh = d.bCap > 0 ? d.bCap : (+c.battery_capacity || 0) * 1000, capK = capWh / 1000;
+const etaC = this._etaClock(this._battEta(bsoc, d.C > 40 ? d.C : (d.D > 40 ? -d.D : 0)));
+set('bcapv', etaC ? 'bis ' + etaC : (capWh > 0 ? 'von ' + f(capK, 1) + ' kWh' : ''));
+set('bstored', capWh > 0 ? f(capK * bsoc / 100, 1) + '<small>kWh</small>' : '\u2013');
+set('bpow', this._pw(d.C > 40 ? d.C : (d.D > 40 ? d.D : 0)));
+set('bchg', this._en(d.bChg)); set('bdis', this._en(d.bDis));
+const dah = this._ptab || 'all';
+const dh = R.getElementById('dhdr');
+if (dh) {
+if (dah === 'ba') dh.innerHTML = f(bsoc, 0) + '<small>%</small>';
+else { const pw = dah === 'pv' ? Math.max(0, d.pv) : (dah === 'nz' ? Math.max(0, d.B, d.E) : d.Lc); dh.innerHTML = this._pw(pw); }
+}
+const ao = d.algSt && d.algSt.attributes ? d.algSt.attributes.options : null;
+const bo = d.bkpSt && d.bkpSt.attributes ? d.bkpSt.attributes.options : null;
+this._pills('alg', c.charge_mode, ao, d.algSt && d.algSt.state || '', { battery_care: 'Pflege', fast_charge: 'Schnell', weather_forecast: 'Prognose' });
+this._pills('bkp', c.backup_mode, bo, d.bkpSt && d.bkpSt.state || '', { on: 'Ein', simple: 'Einfach', off: 'Aus' });
+if (sec0 === 'money') this._uiMoney(R, set, f, d);
+if (sec0 === 'ring') { if (this._k5d) { this._k5d = false; if (this._satFn) this._satFn(); } this._arcs(); }
+this._uiSun(R);
+}
+_uiMoney(R, set, f, d) {
+const eur = (v, u) => f(v, 2) + '<small>' + u + '</small>';
+const km = this._km || 'live', ku = km === 'live' ? '\u20ac/h' : '\u20ac';
+R.querySelectorAll('#kseg button').forEach(x => x.classList.toggle('on', x.dataset.k === km));
+let gcost, ksv, kfe;
+if (km === 'gesamt') {
+const Q = this._Y; let tb = null;
+if (Q && Q.buy) { tb = Q.buy.ytd || 0; Object.keys(Q.buy.yr).forEach(yy => { const Z = Q.buy.yr[yy] || {}; tb += (Z.ytd || 0) + (Z.rem || 0); }); }
+ksv = d.svTot; kfe = d.feTot;
+if (tb === null) { if (!this._yg) { this._yg = 1; this._year(); } gcost = null; } else gcost = tb * d.price;
+} else {
+gcost = (km === 'live' ? Math.max(0, d.B) / 1000 : (km === 'day' ? d.Bd : (km === 'month' ? d.mG : d.yBuy))) * d.price;
+ksv = km === 'live' ? d.svNow : (km === 'day' ? d.svDay : (km === 'month' ? d.svMon : d.svYear));
+kfe = km === 'live' ? d.feNow : (km === 'day' ? d.feDay : (km === 'month' ? d.feMon : d.feYear));
+}
+const kbal = gcost === null ? null : ksv + kfe - gcost;
+set('kSav', eur(ksv, ku)); set('kFee', eur(kfe, ku));
+set('kCst', gcost === null ? '\u2013' : eur(gcost, ku));
+set('kbal', kbal === null ? '\u2013' : (kbal >= 0 ? '+' : '\u2212') + f(Math.abs(kbal), 2) + '<small>' + ku + '</small>');
+const kbe = R.getElementById('kbal'); if (kbe) kbe.style.color = kbal === null ? 'var(--secondary-text-color)' : (kbal >= 0 ? '#66bb6a' : '#ef5350');
+this._cmpNow = { km, sav: ksv, fee: kfe, grd: gcost, bal: kbal };
+this._cmpRender();
+this._cmpFetch(km);
+const kcalb = R.getElementById('kcalb');
+if (kcalb) kcalb.textContent = ({ live: 'Jetzt \u00b7 Aufteilung der Last', day: 'Bilanz \u00b7 pro Stunde', month: 'Bilanz \u00b7 pro Tag', year: 'Bilanz \u00b7 pro Monat', gesamt: 'Bilanz \u00b7 pro Jahr' })[km] || 'Bilanz';
+this._kcLoad(km);
+}
+_uiSun(R) {
+const c = this._c; if (!c || !R) return;
+const sun = this._h.states[c.sun || 'sun.sun'], ssp = R.querySelector('#sun span');
+if (sun && ssp) {
+const up = sun.state === 'above_horizon', iso = up ? sun.attributes.next_setting : sun.attributes.next_rising;
+const tm = iso ? new Date(iso).toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' }) : '';
+R.querySelector('#sun span').textContent = up ? 'SONNENUNTERGANG' : 'SONNENAUFGANG';
+R.querySelector('#sun b').textContent = tm;
+const si = R.querySelector('#sun svg'); if (si) si.style.color = up ? '#ffa726' : '#8795b0';
+}
+}
+async _cmpDay() {
+if (this._dayBusy) return;
+const c = this._c, h = this._h;
+if (!h || !c || this._mode !== 'day') return;
+if (this._d24 && Date.now() - this._d24.at < 180000) return;
+this._dayBusy = true;
+const at = Date.now() - 24 * 3600e3, price = (this._d && this._d.price) || 0.29;
+const out = { at: Date.now(), saved: NaN, cost: NaN };
+try {
+const ids = [c.cost_saved_day, c.day && c.day.grid].filter(Boolean);
+if (ids.length) {
+const res = await this._valsAt(ids, [at]);
+const o = (res && res[0] && res[0].v) || {};
+if (c.cost_saved_day && o[c.cost_saved_day] !== undefined) out.saved = o[c.cost_saved_day];
+if (c.day && c.day.grid && o[c.day.grid] !== undefined) out.cost = o[c.day.grid] * price;
+}
+} catch (e) { }
+this._d24 = out; this._ui();
+this._dayBusy = false;
+}
+async _valsAt(ids, stamps) {
+const h = this._h;
+return Promise.all(stamps.map(async s => {
+const ts = +s, o = { at: ts, v: {} };
+const from = new Date(ts - 6 * 3600e3), to = new Date(ts);
+try {
+const r = await h.callWS({ type: 'history/history_during_period', start_time: from.toISOString(), end_time: to.toISOString(), entity_ids: ids, minimal_response: true, no_attributes: true });
+ids.forEach(id => {
+const arr = r && r[id]; if (!arr || !arr.length) return;
+for (let k = arr.length - 1; k >= 0; k--) {
+const lu = arr[k].lu ? arr[k].lu * 1000 : 0;
+if (lu <= ts + 60000) { const v = parseFloat(arr[k].s); if (isFinite(v)) { o.v[id] = v; break; } }
+}
+if (o.v[id] === undefined) { const v = parseFloat(arr[arr.length - 1].s); if (isFinite(v)) o.v[id] = v; }
+});
+} catch (e) { }
+const miss = ids.filter(id => o.v[id] === undefined);
+if (miss.length) {
+try {
+const r2 = await h.callWS({ type: 'recorder/statistics_during_period', start_time: from.toISOString(), end_time: to.toISOString(), statistic_ids: miss, period: 'hour', types: ['state'] });
+miss.forEach(id => {
+const arr = r2 && r2[id]; if (!arr || !arr.length) return;
+for (let k = arr.length - 1; k >= 0; k--) {
+if ((arr[k].start || 0) <= ts) { const v = parseFloat(arr[k].state); if (isFinite(v)) { o.v[id] = v; break; } }
+}
+});
+} catch (e) { }
+}
+return o;
+}));
+}
+async _cmpFetch(km) {
+const c = this._c, h = this._h; if (!c || !h) return;
+if (km === 'gesamt') return;
+if (km === 'year' && !this._Y && !this._yg) { this._yg = 1; this._year(); }
+const now = new Date(), key = km + '|' + now.toISOString().slice(0, 13) + '|' + (this._Y ? 'Y' : '-');
+if (this._cmpK === key || this._cmpP) return;
+const svE = km === 'live' ? c.cost_saved_now : km === 'day' ? c.cost_saved_day : km === 'month' ? c.cost_saved_month : km === 'year' ? c.cost_saved_year : c.cost_saved_total;
+const feE = km === 'live' ? c.feed_in_now : km === 'day' ? c.feed_in_day : km === 'month' ? c.feed_in_month : km === 'year' ? c.feed_in_year : c.feed_in_total;
+const grE = km === 'live' ? c.grid_import : km === 'day' ? (c.day && c.day.grid) : km === 'month' ? (c.month && c.month.grid) : (c.year && c.year.buy);
+if (!svE || !feE) return;
+this._cmpK = key; this._cmpP = true;
+const price = (this._d && this._d.price) || 0.29;
+const back = (k, n) => { const x = new Date(now); if (k === 'day') x.setDate(x.getDate() - (n || 1)); else if (k === 'month') x.setMonth(x.getMonth() - (n || 1)); else x.setFullYear(x.getFullYear() - (n || 1)); return x; };
+const pTs = (km === 'live' || km === 'day') ? back('day') : km === 'month' ? back('month') : back('year');
+const yTs = km === 'year' ? back('year', 2) : back('year');
+const ids = [svE, feE]; if (grE) ids.push(grE);
+try {
+const rs = await this._valsAt(ids, [pTs, yTs]), P = rs[0] || { v: {} }, Q = rs[1] || { v: {} };
+const val = (o, id) => (o && o.v && o.v[id] !== undefined ? o.v[id] : null);
+const pack = (s, f, g) => ({ sav: s, fee: f, grd: g, bal: (s !== null && f !== null && g !== null) ? s + f - g : null });
+let gp = null, gy = null;
+if (km === 'year') {
+const yy = now.getFullYear();
+const ytd = n => { const W = this._Y; if (!W || !W.buy || !W.buy.yr) return null; const Z = W.buy.yr[n]; return Z ? (Z.ytd || 0) : null; };
+const a = ytd(yy - 1), b = ytd(yy - 2);
+gp = a === null ? null : a * price; gy = b === null ? null : b * price;
+} else {
+const gv = o => { if (!grE) return null; const g = val(o, grE); if (g === null) return null; return km === 'live' ? Math.max(0, g) / 1000 * price : g * price; };
+gp = gv(P); gy = gv(Q);
+}
+this._cmpC = { km: km, prev: pack(val(P, svE), val(P, feE), gp), y1: pack(val(Q, svE), val(Q, feE), gy) };
+this._ui();
+} catch (e) { this._cmpK = null; }
+this._cmpP = false;
+}
+_cmpRender() {
+const R = this.shadowRoot, N = this._cmpNow, C = this._cmpC;
+if (!R || !N) return;
+const km = N.km, f = (v, d) => this._f(v, d);
+if (km === 'gesamt') {
+const D = this._kcD, n = D && D.sav ? D.sav.length : 0;
+const avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
+const row = (id, arr) => {
+const e = R.getElementById(id); if (!e) return;
+if (!n) { e.innerHTML = ''; return; }
+e.innerHTML = '<div><b class="eq">\u00d8 ' + f(avg(arr), 0) + '</b><small>\u20ac/JAHR</small><span class="lb">' + n + (n === 1 ? ' JAHR' : ' JAHRE') + '</span></div>';
+};
+row('cSav', D && D.sav || []); row('cFee', D && D.fee || []); row('cCst', D && D.grd || []);
+return;
+}
+const lab = ({ live: 'GESTERN', day: 'GESTERN', month: 'VORMONAT', year: 'VORJAHR', gesamt: 'VORJAHR' })[km] || 'VORHER';
+const lab2 = km === 'year' ? 'VOR 2 JAHREN' : 'LETZTES JAHR';
+const un = km === 'live' ? '\u20AC/h' : '\u20AC';
+const line = (cur, prev, high, label) => {
+if (cur === null || cur === undefined || prev === null || prev === undefined || !isFinite(cur) || !isFinite(prev)) return '';
+const dl = cur - prev, flat = Math.abs(dl) < 0.005;
+const good = flat ? 0 : ((dl > 0) === !!high ? 1 : -1);
+const cls = good > 0 ? 'up' : good < 0 ? 'dn' : 'eq';
+return '<div><b class="' + cls + '">' + (flat ? '\u2013' : (dl > 0 ? '\u25B2' : '\u25BC')) + ' ' + f(Math.abs(dl), 2) + '</b><small>' + un + '</small><span class="lb">' + label + '</span></div>';
+};
+const put = (id, cur, k, high) => {
+const e = R.getElementById(id); if (!e) return;
+if (!C || C.km !== km) { e.innerHTML = ''; return; }
+e.innerHTML = line(cur, C.prev[k], high, lab) + (km === 'gesamt' ? '' : line(cur, C.y1[k], high, lab2));
+};
+put('cSav', N.sav, 'sav', true);
+put('cFee', N.fee, 'fee', true);
+put('cCst', N.grd, 'grd', false);
+}
+_kLive(show) {
+const R = this.shadowRoot; if (!R) return;
+const cv = R.getElementById('kcv'), lv = R.getElementById('klv'), lg = R.querySelector('.kleg');
+if (cv) cv.style.display = show ? 'none' : '';
+if (lv) lv.style.display = show ? 'flex' : 'none';
+if (lg) lg.style.display = show ? 'none' : '';
+if (!show || !lv) return;
+const d = this._d; if (!d) return;
+const a = d.live || [0, 0, 0], t = a[0] + a[1] + a[2];
+if (!(t > 1)) { lv.innerHTML = '<div class="klvemp">Momentan keine Last</div>'; return; }
+const cols = ['#ffa726', '#26a69a', '#4d8dff'], names = ['PV', 'Batterie', 'Netz'];
+const pc = a.map(x => Math.round(x / t * 100));
+lv.innerHTML = '<div class="klvbar">' + a.map((x, i) => '<i style="width:' + (x / t * 100) + '%;background:' + cols[i] + '"></i>').join('') + '</div>' +
+'<div class="klvleg">' + a.map((x, i) => '<span><b style="background:' + cols[i] + '"></b>' + names[i] + ' ' + pc[i] + '%</span>').join('') + '</div>';
+}
+async _kcLoad(km) {
+const c = this._c, h = this._h;
+if (km === 'live') { this._kLive(true); return; }
+this._kLive(false);
+if (!c || !h) return;
+const key = 'k' + km + '|' + Math.floor(Date.now() / 36e5);
+if (this._kcK === key) { this._kdraw(); return; }
+if (this._kcQ === key) return;
+this._kcQ = key;
+const svE = c.cost_saved_day, feE = c.feed_in_day;
+const grE = km === 'month' ? (c.month && c.month.grid) : (km === 'year' || km === 'gesamt') ? (c.year && c.year.buy) : (c.day && c.day.grid);
+if (!svE || !feE || !grE) { this._kcQ = null; return; }
+const price = (this._d && this._d.price) || parseFloat((h.states[c.price] || {}).state) || 0.29;
+const now = new Date();
+let per = 'hour', from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+if (km === 'live') from = new Date(+now - 24 * 36e5);
+else if (km === 'month') { per = 'day'; from = new Date(now.getFullYear(), now.getMonth(), 1); }
+else if (km === 'year') { per = 'month'; from = new Date(now.getFullYear(), 0, 1); }
+else if (km === 'gesamt') { per = 'month'; from = new Date((c.year && c.year.start_year) || 2023, 0, 1); }
+if (this._kcKm !== km) { this._kcKm = km; this._kcD = null; this._kdraw(); }
+try {
+const r = await h.callWS({ type: 'recorder/statistics_during_period', start_time: from.toISOString(), end_time: now.toISOString(), statistic_ids: [svE, feE, grE], period: per, types: ['change'] });
+const rows = {};
+[svE, feE, grE].forEach(id => (r[id] || []).forEach(x => {
+const k = km === 'gesamt' ? new Date(x.start).getFullYear() : +x.start;
+const o = rows[k] || (rows[k] = {});
+o[id] = (o[id] || 0) + (x.change || 0);
+}));
+const at = t => { const o = rows[t]; if (!o) return 0; return (o[svE] || 0) + (o[feE] || 0) - (o[grE] || 0) * price; };
+const v = [], lb = [], yv = {};
+if (km === 'live' || km === 'day') {
+const a = km === 'live' ? Math.floor((+now - 24 * 36e5) / 36e5) * 36e5 : +new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const b = Math.floor(+now / 36e5) * 36e5;
+for (let t = a; t <= b; t += 36e5) { v.push(at(t)); lb.push(new Date(t).getHours()); }
+} else if (km === 'month') {
+for (let d = 1; d <= now.getDate(); d++) { v.push(at(+new Date(now.getFullYear(), now.getMonth(), d))); lb.push(d); }
+} else if (km === 'year') {
+for (let m = 0; m <= now.getMonth(); m++) { v.push(at(+new Date(now.getFullYear(), m, 1))); lb.push('JFMAMJJASOND'.charAt(m)); }
+} else {
+let ys = from.getFullYear(), fs = null;
+Object.keys(rows).forEach(k => { const o = rows[k]; if (o && (o[svE] || o[feE])) { const y = +k; if (fs === null || y < fs) fs = y; } });
+if (fs !== null && fs > ys) ys = fs;
+for (let y = ys; y <= now.getFullYear(); y++) { v.push(at(y)); lb.push(String(y).slice(2)); }
+yv.sav = []; yv.fee = []; yv.grd = [];
+for (let y = ys; y <= now.getFullYear(); y++) { const o = rows[y] || {}; yv.sav.push(o[svE] || 0); yv.fee.push(o[feE] || 0); yv.grd.push((o[grE] || 0) * price); }
+}
+if (this._km !== km) { this._kcQ = null; return; }
+this._kcK = key;
+this._kcD = { km: km, v: v, lb: lb, price: price, sav: yv.sav, fee: yv.fee, grd: yv.grd };
+this._cmpRender();
+this._kdraw();
+} catch (e) { }
+this._kcQ = null;
+}
+_kdraw() {
+const R = this.shadowRoot; if (!R) return;
+const cv = R.getElementById('kcv'); if (!cv) return;
+const box = cv.parentElement; if (!box) return;
+const w = Math.floor(box.clientWidth), hh = Math.floor(box.clientHeight);
+if (!w || !hh) return;
+const dpr = window.devicePixelRatio || 1;
+const cw = Math.round(w * dpr), ch = Math.round(hh * dpr);
+if (cv.width !== cw) cv.width = cw;
+if (cv.height !== ch) cv.height = ch;
+const g = cv.getContext('2d'); if (!g) return;
+g.setTransform(dpr, 0, 0, dpr, 0, 0);
+g.clearRect(0, 0, w, hh);
+const D = this._kcD; if (!D || !D.v || !D.v.length) return;
+const cs = getComputedStyle(this);
+const sec = (cs.getPropertyValue('--secondary-text-color') || '').trim() || '#8a8a8a';
+const padT = 5, padB = 12, ph = hh - padT - padB;
+let mx = 0, mn = 0;
+for (let i = 0; i < D.v.length; i++) { if (D.v[i] > mx) mx = D.v[i]; if (D.v[i] < mn) mn = D.v[i]; }
+const flat0 = mx === 0 && mn === 0, span = (mx - mn) || 1;
+const zy = flat0 ? padT + ph / 2 : padT + (mx / span) * ph;
+g.strokeStyle = 'rgba(128,128,128,.32)'; g.lineWidth = 1;
+g.beginPath(); g.moveTo(0, Math.round(zy) + 0.5); g.lineTo(w, Math.round(zy) + 0.5); g.stroke();
+const n = D.v.length;
+const gap = n > 20 ? 1.5 : n > 12 ? 2 : 3;
+let bw = Math.max(1, (w - gap * (n - 1)) / n);
+if (bw > 44) bw = 44;
+const ox = Math.max(0, (w - (n * bw + gap * (n - 1))) / 2);
+for (let i = 0; i < n; i++) {
+const x = D.v[i]; if (!isFinite(x) || Math.abs(x) < 0.005) continue;
+const hgt = Math.max(1, Math.abs(x) / span * ph);
+const px = ox + i * (bw + gap);
+g.fillStyle = x >= 0 ? 'rgba(102,187,106,.85)' : 'rgba(239,83,80,.85)';
+g.beginPath();
+if (x >= 0) g.rect(px, zy - hgt, bw, hgt); else g.rect(px, zy, bw, hgt);
+g.fill();
+}
+g.fillStyle = sec; g.font = '9px ' + cs.fontFamily; g.textAlign = 'center'; g.textBaseline = 'top';
+const step = Math.max(1, Math.ceil(n / Math.max(3, Math.floor(w / 26))));
+for (let i = 0; i < n; i++) {
+if (i % step) continue;
+const px = ox + i * (bw + gap) + bw / 2;
+g.fillText(String(D.lb[i]), Math.min(w - 7, Math.max(7, px)), hh - padB + 2);
+}
+}
+_cui() {
+const R = this.shadowRoot, c = this._c, h = this._h;
+if (!R || !c || !h) return;
+const el = R.getElementById('csL'); if (!el) return;
+if (!el._clickBound) { el._clickBound = 1; el.addEventListener('click', e => { const row = e.target && e.target.closest ? e.target.closest('[data-entity]') : null; if (!row) return; e.stopPropagation(); this._selCons = row.dataset.entity; this._consHide(); this._consLockScroll(); el.querySelectorAll('.crow').forEach(r => r.classList.toggle('sel', r.dataset.entity === this._selCons)); this._consLoad(this._selCons, true); }); }
+const cc = R.getElementById('cc'); if (cc && !cc._bound) { cc._bound = 1; cc.addEventListener('click', e => { const b = e.target && e.target.closest ? e.target.closest('button[data-r]') : null; if (!b) return; this._crange = b.dataset.r; this._consHide(); this._consLockScroll(); cc.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); this._consLoad(this._selCons, true); }); }
+const ccp = R.getElementById('ccp'); if (ccp && !ccp._bound) { ccp._bound = 1; ccp.addEventListener('pointermove', e => this._consHover(e)); ccp.addEventListener('pointerleave', () => this._consHide()); ccp.addEventListener('pointercancel', () => this._consHide()); }
+const rows = (c.devices || []).map(d => {
+const st = d.entity ? h.states[d.entity] : null;
+const v = st ? parseFloat(st.state) : NaN;
+const u = (st && st.attributes && st.attributes.unit_of_measurement) || 'W';
+return { n: d.name || d.entity || '', v: isFinite(v) ? v : 0, u: u, entity: d.entity };
+}).filter(x => x.v > 0.5).sort((a, b) => b.v - a.v);
+const orderSig = rows.map(x => (x.entity || '') + '|' + x.n).join('||');
+if (this._corder !== orderSig) {
+this._corder = orderSig;
+const mx0 = rows.length ? rows[0].v : 1;
+el.innerHTML = rows.length ? rows.map(x => '<div class="crow" data-entity="' + (x.entity || '') + '" title="Verlauf anzeigen"><span class="l">' + x.n + '</span><span class="v">' + this._f(x.v, 0) + '<small>' + x.u + '</small></span><i class="cb"><b style="width:' + Math.max(4, Math.round(x.v / mx0 * 100)) + '%"></b></i></div>').join('') : '<div class="crow"><span class="l">Keine Verbraucher aktiv</span><span class="v">0<small>W</small></span></div>';
+}
+const mx = rows.length ? rows[0].v : 1;
+const nodes = {};
+el.querySelectorAll('.crow').forEach(r => { if (r.dataset.entity) nodes[r.dataset.entity] = r; });
+rows.forEach(x => {
+const row = nodes[x.entity]; if (!row) return;
+const vHtml = this._f(x.v, 0) + '<small>' + x.u + '</small>';
+const vEl = row.querySelector('.v');
+if (vEl && vEl.innerHTML !== vHtml) vEl.innerHTML = vHtml;
+const bar = row.querySelector('.cb b');
+const w = Math.max(4, Math.round(x.v / mx * 100)) + '%';
+if (bar && bar.style.width !== w) bar.style.width = w;
+});
+const tot = rows.reduce((a, x) => a + x.v, 0);
+const hd = R.getElementById('chdr');
+if (hd) hd.innerHTML = tot >= 1000 ? this._f(tot / 1000, 1) + '<small>kW</small>' : this._f(tot, 0) + '<small>W</small>';
+if (this._sec === 'cons') { if (!this._selCons && rows.length) this._selCons = rows[0].entity; if (el) el.querySelectorAll('.crow').forEach(r => r.classList.toggle('sel', r.dataset.entity === this._selCons)); if (this._selCons) this._consLoad(this._selCons, false); this._consDraw(); }
+}
+
+  _consDraw() {
+    const R = this.shadowRoot; if (!R || this._sec !== 'cons') return;
+    const svg = R.getElementById('ccs'), plot = R.getElementById('ccp');
+    if (!svg || !plot) return;
+    const nameEl = R.getElementById('ccn'), valEl = R.getElementById('ccv');
+    const dev = this._selCons;
+    if (!dev) {
+      svg.innerHTML = '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">Verbraucher wählen</text>';
+      if (nameEl) nameEl.textContent = 'Verbrauch';
+      if (valEl) valEl.textContent = '\u2013';
+      this._cP = null; return;
+    }
+    const cfg = this._c, devCfg = (cfg.devices || []).find(x => x.entity === dev);
+    if (nameEl) nameEl.textContent = devCfg ? devCfg.name : dev;
+    const pts = ((this._cdata && this._cdata[dev]) || []).map(x => [this._consTs(x), parseFloat(x.s !== undefined ? x.s : x.state)]).filter(p => p[0] && Number.isFinite(p[1])).sort((a, b) => a[0] - b[0]);
+    const _n = id => { const st = this._h && this._h.states[id]; const v = st ? parseFloat(st.state) : NaN; return Number.isFinite(v) ? v : null; };
+    const live = _n(dev);
+    if (live !== null) { if (!pts.length || pts[pts.length - 1][1] !== live) pts.push([Date.now(), live]); else pts.push([Date.now(), pts[pts.length - 1][1]]); }
+    const rect = plot.getBoundingClientRect();
+    const W = Math.round(rect.width), H = Math.round(rect.height);
+    if (W < 60 || H < 40) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const L = 10, Rr = 10, T = 8, B = 18, w = W - L - Rr, h = H - T - B;
+    const t1 = Date.now(), t0 = t1 - (this._crange === '7d' ? 7 : 1) * 864e5;
+    let mx = 1;
+    for (let i = 0; i < pts.length; i++) if (pts[i][1] > mx) mx = pts[i][1];
+    const X = t => L + Math.max(0, Math.min(1, (t - t0) / (t1 - t0))) * w;
+    const Y = v => T + (mx - v) / (mx - 0) * h;
+    const lab = this._crange === '7d'
+      ? t => new Date(t).toLocaleDateString(this._loc(), { day: '2-digit', month: '2-digit' })
+      : t => new Date(t).toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' });
+    let g = '';
+    for (let i = 0; i <= 2; i++) { const y = T + h * i / 2; g += '<line class="gl" x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (L + w) + '" y2="' + y.toFixed(1) + '" style="stroke-dasharray:none;opacity:.45"/>'; }
+    [[t0, 'start'], [t0 + (t1 - t0) / 2, 'middle'], [t1, 'end']].forEach(q => { g += '<text class="ax" x="' + X(q[0]).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + q[1] + '">' + lab(q[0]) + '</text>'; });
+    const y0 = Y(0);
+    g += '<line class="zero" x1="' + L + '" y1="' + y0.toFixed(1) + '" x2="' + (L + w) + '" y2="' + y0.toFixed(1) + '"/>';
+    let d = '';
+    if (pts.length > 1) {
+      d = 'M' + X(pts[0][0]).toFixed(1) + ' ' + Y(pts[0][1]).toFixed(1);
+      for (let i = 1; i < pts.length; i++) { const x0 = X(pts[i - 1][0]), y0p = Y(pts[i - 1][1]), x1 = X(pts[i][0]), y1 = Y(pts[i][1]), cx = (x0 + x1) / 2; d += ' C' + cx.toFixed(1) + ' ' + y0p.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1); }
+    }
+    const gid = 'ccg-' + this._uid;
+    let defs = '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e879f9" stop-opacity=".35"/><stop offset="1" stop-color="#e879f9" stop-opacity=".02"/></linearGradient>';
+    let paths = '';
+    if (pts.length > 1) {
+      paths += '<path d="' + d + ' L' + X(pts[pts.length - 1][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' L' + X(pts[0][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' Z" fill="url(#' + gid + ')" stroke="none"/>';
+      paths += '<path d="' + d + '" fill="none" stroke="#e879f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      const p = pts[pts.length - 1];
+      paths += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3" fill="#e879f9" stroke="var(--ha-card-background,#1c1c1c)" stroke-width="1.5"/>';
+    } else {
+      g += '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">Lädt …</text>';
+    }
+    svg.innerHTML = '<defs>' + defs + '</defs>' + g + paths + '<g id="hgc"></g>';
+    this._cP = { box: plot, svg, pts, t0, t1, X, Y, W, H, L, w, T, h, mx };
+    if (this._lp) this._consHover({ clientX: this._lp.x, clientY: this._lp.y }); else this._consHide();
+    const last = pts.length ? pts[pts.length - 1][1] : live;
+    const unit = (this._h.states[dev] && this._h.states[dev].attributes && this._h.states[dev].attributes.unit_of_measurement) || 'W';
+    if (valEl) valEl.textContent = last === null ? '\u2013' : this._f(last, Math.abs(last) >= 100 ? 0 : 1) + ' ' + unit;
+  }
+  _consHover(e) {
+    const P = this._cP; if (!P) return;
+    this._lp = { x: e.clientX, y: e.clientY };
+    const r = P.box.getBoundingClientRect();
+    const px = Math.max(P.L, Math.min(P.L + P.w, e.clientX - r.left));
+    const t = P.t0 + ((px - P.L) / P.w) * (P.t1 - P.t0);
+    let best = null, bd = Infinity;
+    for (const p of P.pts) { if (p[0] < P.t0 || p[0] > P.t1) continue; const d = Math.abs(p[0] - t); if (d < bd) { bd = d; best = p; } }
+    if (!best) { this._consHide(); return; }
+    const g = P.svg.querySelector('#hgc'); if (g) g.innerHTML = '<line x1="' + px.toFixed(1) + '" y1="' + P.T + '" x2="' + px.toFixed(1) + '" y2="' + (P.T + P.h) + '" stroke="rgba(128,128,128,.42)" stroke-width="1" stroke-dasharray="3 3"/>' + '<circle cx="' + P.X(best[0]).toFixed(1) + '" cy="' + P.Y(best[1]).toFixed(1) + '" r="3" fill="#e879f9" stroke="var(--ha-card-background,#1c1c1c)" stroke-width="1.5"/>';
+    const tip = this.shadowRoot.getElementById('cct');
+    if (!tip) return;
+    tip.innerHTML = '<div class="ctt">' + new Date(t).toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' }) + '</div><div class="tr"><b>' + this._f(best[1], Math.abs(best[1]) >= 100 ? 0 : 1) + ' ' + (((this._h.states[this._selCons] && this._h.states[this._selCons].attributes && this._h.states[this._selCons].attributes.unit_of_measurement) || 'W')) + '</b></div>';
+    tip.classList.add('on');
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = px + 12; if (left + tw > P.W - 4) left = px - tw - 12; left = Math.max(4, Math.min(P.W - tw - 4, left));
+    let top = P.Y(best[1]) - th / 2; top = Math.max(4, Math.min(P.H - th - 4, top));
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  _consLockScroll() {
+    const read = () => Math.round(window.scrollY || document.documentElement.scrollTop || 0);
+    const y = read();
+    if (this._slT) clearInterval(this._slT);
+    const stop = () => {
+      if (this._slT) { clearInterval(this._slT); this._slT = null; }
+      window.removeEventListener('wheel', stop, true);
+      window.removeEventListener('touchmove', stop, true);
+      window.removeEventListener('keydown', stop, true);
+    };
+    window.addEventListener('wheel', stop, true);
+    window.addEventListener('touchmove', stop, true);
+    window.addEventListener('keydown', stop, true);
+    const t0 = Date.now();
+    this._slT = setInterval(() => {
+      if (Date.now() - t0 > 1200) { stop(); return; }
+      if (Math.abs(read() - y) > 1) window.scrollTo(0, y);
+    }, 50);
+  }
+  _consHide() {
+    this._lp = null;
+    const P = this._cP; if (P && P.svg) { const g = P.svg.querySelector('#hgc'); if (g) g.innerHTML = ''; }
+    const tip = this.shadowRoot && this.shadowRoot.getElementById('cct');
+    if (tip) tip.classList.remove('on');
+  }
+  _consTs(x) {
+    const n = v => typeof v === 'number' ? (v < 1e12 ? v * 1000 : v) : NaN;
+    let t = n(x.lu !== undefined ? x.lu : (x.last_updated || x.lc || x.last_changed));
+    if (!t) t = Date.parse(x.lu || x.last_updated || x.lc || x.last_changed || 0);
+    return t;
+  }
+  _consDown(pts, maxN) {
+    const n = pts.length;
+    if (n <= maxN) return pts;
+    const out = [];
+    for (let i = 0; i < maxN; i++) {
+      const a = Math.floor(i * n / maxN), b = Math.floor((i + 1) * n / maxN);
+      let best = pts[a];
+      for (let j = a + 1; j < b; j++) if (pts[j][1] > best[1]) best = pts[j];
+      out.push(best);
+    }
+    if (out[out.length - 1] !== pts[n - 1]) out.push(pts[n - 1]);
+    return out;
+  }
+  _consLoad(dev, force) {
+    if (!dev || !this._h) return;
+    const cache = this._ccache || (this._ccache = {});
+    const key = dev + '|' + (this._crange || '24h');
+    const now = Date.now();
+    if (!force && cache[key] && now - cache[key].t < 300000) { this._cdata = cache[key].d; this._consDraw(); return; }
+    const days = this._crange === '7d' ? 7 : 1;
+    const start = new Date(now - days * 864e5);
+    const done = r => { cache[key] = { t: Date.now(), d: r || {} }; if (this._selCons === dev) { this._cdata = cache[key].d; this._consDraw(); } };
+    this._h.callWS({ type: 'recorder/statistics_during_period', start_time: start.toISOString(), end_time: new Date(now).toISOString(), statistic_ids: [dev], period: '5minute', types: ['mean'] })
+      .then(r => {
+        const raw = (r && r[dev]) || [];
+        if (!raw.length) throw new Error('no statistics');
+        const all = raw.map(x => [this._consTs({ lu: x.start }), parseFloat(x.mean)]).filter(p => p[0] && Number.isFinite(p[1])).sort((a, b) => a[0] - b[0]);
+        done({ [dev]: this._consDown(all, 1200).map(p => ({ lu: p[0], s: p[1] })) });
+      })
+      .catch(() => {
+        this._h.callWS({ type: 'history/history_during_period', start_time: start.toISOString(), end_time: new Date(now).toISOString(), entity_ids: [dev], minimal_response: true, no_attributes: true, significant_changes_only: false })
+          .then(r => {
+            const raw = (r && r[dev]) || [];
+            const all = raw.map(x => [this._consTs(x), parseFloat(x.s !== undefined ? x.s : x.state)]).filter(p => p[0] && Number.isFinite(p[1])).sort((a, b) => a[0] - b[0]);
+            done({ [dev]: this._consDown(all, 1200).map(p => ({ lu: p[0], s: p[1] })) });
+          })
+          .catch(() => {});
+      });
+  }
+_tui() {
+const R = this.shadowRoot, c = this._c, h = this._h;
+if (!R || !c || !h) return;
+const n = id => { const s = id && h.states[id]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
+const ss = id => { const s = id && h.states[id]; return s && s.state !== 'unknown' && s.state !== 'unavailable' && s.state !== '' ? s.state : ''; };
+const set = (id, t) => { const e = R.getElementById(id); if (e) e.innerHTML = t; };
+const f = (v, d) => this._f(v, d);
+const p = c.commissioned ? String(c.commissioned).split('-') : null;
+const dt = p && p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null;
+set('tbIbn', dt ? ('0' + p[2]).slice(-2) + '.' + ('0' + p[1]).slice(-2) + '.' + p[0] : '\u2013');
+const days = dt ? Math.max(1, (Date.now() - dt.getTime()) / 864e5) : 0;
+const age = days / 365.25;
+set('tbAge', dt ? f(age, 1) + '<small>Jahre</small>' : '\u2013');
+set('thdr', dt ? f(age, 1) + '<small>Jahre</small>' : '');
+const kwp = n(c.pv_capacity_entity) / 1000, cap = n(c.battery_capacity_entity) / 1000, cost = +c.cost || 0;
+set('tbCost', cost > 0 ? f(cost, 2) + '<small>\u20ac</small>' : '\u2013');
+set('tbKwp', kwp > 0 ? f(kwp, 1) + '<small>kWp</small>' : '\u2013');
+set('tbCap', cap > 0 ? f(cap, 1) + '<small>kWh</small>' : '\u2013');
+set('tbInv', n(c.inverter_power_entity) > 0 ? f(n(c.inverter_power_entity), 1) + '<small>kW</small>' : '\u2013');
+const strs = c.strings != null ? +c.strings : (c.pv_strings || []).length;
+set('tbStr', strs > 0 ? String(strs) : '\u2013');
+const tot = (c.pv_total_entities || []).reduce((a, id) => a + n(id), 0);
+set('tbTot', tot > 0 ? f(tot / 1000, 1) + '<small>MWh</small>' : '\u2013');
+set('tbAvg', tot > 0 && age > 0 ? f(tot / 1000 / age, 1) + '<small>MWh/Jahr</small>' : '\u2013');
+set('tbPr', n(c.price) > 0 ? f(n(c.price), 2) + '<small>\u20ac/kWh</small>' : '\u2013');
+set('tbFv', n(c.feed_in_price) > 0 ? f(n(c.feed_in_price), 2) + '<small>\u20ac/kWh</small>' : '\u2013');
+const sv = n(c.cost_saved_total), fe = n(c.feed_in_total), sum = sv + fe;
+set('tkSaved', f(sv, 2) + '<small>\u20ac</small>');
+set('tkFeed', f(fe, 2) + '<small>\u20ac</small>');
+const perDay = days > 0 ? sum / days : 0, rate = perDay * 365.25, rest = Math.max(0, cost - sum);
+set('tkRate', rate > 0 ? f(rate, 0) + '<small>\u20ac/Jahr</small>' : '\u2013');
+set('tkRest', rest > 0 ? f(rest, 2) + '<small>\u20ac</small>' : f(0, 2) + '<small>\u20ac</small>');
+const MON = Array.from({ length: 12 }, (_, i) => { const t = new Intl.DateTimeFormat(this._loc(), { month: 'long' }).format(new Date(2024, i, 1)); return t.charAt(0).toUpperCase() + t.slice(1); });
+let am = '\u2013';
+if (cost > 0 && sum >= cost) am = 'erreicht';
+else if (perDay > 0) { const t = new Date(Date.now() + rest / perDay * 864e5); am = MON[t.getMonth()] + ' ' + t.getFullYear(); }
+set('tkAmort', am);
+const txt = (id, s) => set(id, s ? String(s) : '\u2013');
+txt('ttModel', ss(c.inverter_model_entity));
+txt('ttSerial', ss(c.inverter_serial_entity));
+txt('ttType', ss(c.battery_type_entity).toUpperCase());
+set('ttLimit', n(c.feed_limit_entity) > 0 ? f(n(c.feed_limit_entity), 0) + '<small>%</small>' : '\u2013');
+txt('ttPms', ss(c.pms_version_entity));
+txt('ttBuild', ss(c.pms_build_entity));
+txt('ttPcs', ss(c.pcs_version_entity));
+txt('ttBms', ss(c.bms_version_entity));
+}
+_pills(boxId, entId, opts, cur, labels) {
+const R = this.shadowRoot, box = R.getElementById(boxId); if (!box || !entId) return;
+const key = '_sg_' + boxId, sig = (opts || []).join(',') + '|' + cur;
+if (this[key] === sig) return;
+this[key] = sig;
+box.innerHTML = (opts || []).map(o => '<button data-v="' + o + '"' + (o === cur ? ' class="on"' : '') + '>' + (labels[o] || o) + '</button>').join('');
+box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+const onB = box.querySelector('button.on');
+if (boxId === 'bkp' && onB && onB !== b && !confirm('Backup-Modus auf „' + (labels[b.dataset.v] || b.dataset.v) + '“ stellen?')) return;
+box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+this._h.callService('select', 'select_option', { entity_id: entId, option: b.dataset.v });
+}));
+}
+async _year() {
+this._yl = Date.now(); const c = this._c, y = c.year, h = this._h;
+const ids = [...y.pv, y.buy, y.sell, y.charge, y.discharge];
+try {
+const now = new Date(), s = new Date(y.start_year || 2023, 0, 1), Y0 = now.getFullYear(), cm = now.getMonth();
+const key = ids.join('|') + '|' + s.getFullYear();
+let r;
+if (YC && YC.key === key && Date.now() - YC.t < 15 * 60000) r = YC.r;
+else if (YCP && YCP.key === key) r = await YCP.p;
+else {
+const q = (a, b, per) => h.callWS({ type: 'recorder/statistics_during_period', start_time: a.toISOString(), end_time: b.toISOString(), statistic_ids: ids, period: per, types: ['change'] });
+const p = (async () => {
+const jobs = [q(s, now, 'month')];
+for (let yy = s.getFullYear(); yy <= Y0; yy++) jobs.push(q(new Date(yy, cm, 1), yy === Y0 ? now : new Date(yy, cm + 1, 1), 'day'));
+const rs = await Promise.all(jobs), out = {};
+ids.forEach(id => { let a = (rs[0][id] || []).filter(x => new Date(x.start).getMonth() !== cm); for (let k = 1; k < rs.length; k++) a = a.concat(rs[k][id] || []); out[id] = a; });
+return out;
+})();
+YCP = { key: key, p: p };
+try { r = await p; } finally { YCP = null; }
+YC = { key: key, r: r, t: Date.now() };
+}
+const days = {};
+ids.forEach(id => (r[id] || []).forEach(x => { (days[x.start] = days[x.start] || {})[id] = x.change || 0; }));
+const Y = now.getFullYear(), md = now.getMonth() * 100 + now.getDate();
+const out = {};
+MET.forEach(m => { out[m.k] = { m2: new Array(12).fill(0), ytd: 0, yr: {} }; });
+out.__chg = 0; out.__dis = 0;
+Object.keys(days).forEach(k => {
+const dt = new Date(isNaN(+k) ? k : +k), o = days[k], g = id => o[id] || 0;
+const pv = y.pv.reduce((a, id) => a + g(id), 0), buy = g(y.buy), sell = g(y.sell);
+const load = pv + buy + g(y.discharge) - sell - g(y.charge);
+const v = { pv, load, buy, sell }, mo = dt.getMonth(), cur = dt.getFullYear() === Y, dmd = mo * 100 + dt.getDate();
+if (cur && dmd <= md) { out.__chg += g(y.charge); out.__dis += g(y.discharge); }
+MET.forEach(m => {
+const q = out[m.k], x = v[m.k];
+if (cur) { q.m2[mo] += x; if (dmd <= md) q.ytd += x; }
+else { const yy = dt.getFullYear(), Z = q.yr[yy] || (q.yr[yy] = { m: new Array(12).fill(0), ytd: 0, rem: 0, first: mo }); Z.m[mo] += x; if (dmd <= md) Z.ytd += x; else Z.rem += x; if (mo < Z.first) Z.first = mo; }
+});
+});
+this._Y = out; this._yy = Y;
+if (this._mode === 'year' || this._km === 'gesamt' || this._km === 'year') { setTimeout(() => { this._read(); this._ui(); }, 0); }
+const yrs0 = Object.keys(out.pv.yr).map(Number).filter(z => z < Y).sort();
+if (this._cy === undefined || yrs0.indexOf(this._cy) < 0) this._cy = yrs0.indexOf(Y - 1) >= 0 ? Y - 1 : (yrs0.length ? yrs0[yrs0.length - 1] : Y - 1);
+this._yui();
+} catch (e) { /* Jahreswerte nicht verf\u00fcgbar */ }
+this._yg = 0;
+}
+_yui() {
+const R = this.shadowRoot, Q = this._Y; if (!Q || !R.getElementById('mp')) return;
+const k = this._ym, m = MET.find(x => x.k === k), f = (v, d) => this._f(v, d), Y = this._yy, CY = this._cy || (Y - 1), Q0 = Q[k];
+const yrs = Object.keys(Q.pv.yr).map(Number).filter(z => z < Y).sort();
+const Z = Q0.yr[CY] || { m: new Array(12).fill(0), ytd: 0, rem: 0, first: 0 };
+const q = { m1: Z.m, m2: Q0.m2, ytd: Q0.ytd, ytdL: Z.ytd, remL: Z.rem }, fac = q.ytdL > 0 ? Math.min(1.5, Math.max(0.5, q.ytd / q.ytdL)) : 1;
+q.tot1 = q.ytdL + q.remL; q.exp = q.ytd + q.remL * fac;
+const cyp = R.getElementById('cyp');
+cyp.innerHTML = yrs.map(z => '<button data-y="' + z + '"' + (z === CY ? ' class="on"' : '') + ' title="' + (Q.pv.yr[z].first > 0 ? 'Daten erst ab Monat ' + (Q.pv.yr[z].first + 1) : 'vollst\u00e4ndig') + '">' + z + '</button>').join('');
+cyp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { this._cy = +b.dataset.y; this._yui(); }));
+R.querySelectorAll('#mp button').forEach(b => b.classList.toggle('on', b.dataset.m === k));
+const yrEl = R.querySelector('.yr'); if (yrEl) yrEl.className = 'yr ' + k;
+R.getElementById('yl').textContent = CY + ' gegen ' + Y + (Z.first > 0 ? ' (Daten ' + CY + ' erst ab Monat ' + (Z.first + 1) + ')' : '');
+const dl = q.ytdL > 0 ? (q.ytd / q.ytdL - 1) * 100 : 0;
+const col = Math.abs(dl) < 1 || m.good === 0 ? 'var(--secondary-text-color)' : ((dl > 0) === (m.good > 0) ? '#66bb6a' : '#ef5350');
+const kw = v => Math.abs(v) >= 1000 ? f(v / 1000, 2) + '<small>MWh</small>' : f(v, 0) + '<small>kWh</small>';
+const dz = q.tot1 > 0 ? (q.exp / q.tot1 - 1) * 100 : 0;
+const Z4 = Q0.yr[CY - 1] || null, y4 = Z4 ? Z4.ytd : 0, t4 = Z4 ? Z4.ytd + Z4.rem : 0;
+const d4a = y4 > 0 ? (q.ytdL / y4 - 1) * 100 : 0, d4b = t4 > 0 ? (q.tot1 / t4 - 1) * 100 : 0;
+const cls = v => Math.abs(v) < 0.5 ? 'eq' : ((v > 0) === (m.good > 0) ? 'up' : 'dn');
+const dl2 = (v, lab2) => '<div><b class="' + cls(v) + '">' + (Math.abs(v) < 0.5 ? '\u2013' : (v > 0 ? '+' : '\u2212')) + f(Math.abs(v), 1) + ' %</b><span class="lb">' + lab2 + '</span></div>';
+R.getElementById('ys').innerHTML =
+'<div class="ycap">' + Y + ' \u00b7 laufend</div>' +
+'<div class="kst"><div class="krow"><span class="l">BIS HEUTE</span><span class="v">' + kw(q.ytd) + '</span></div><div class="cmp">' + (q.ytdL > 0 ? dl2(dl, 'GEGEN\u00dcBER ' + CY) : '') + '</div></div>' +
+'<div class="kst"><div class="krow"><span class="l">ERWARTET</span><span class="v">' + kw(q.exp) + '</span></div><div class="cmp">' + (q.tot1 > 0 ? dl2(dz, 'GEGEN\u00dcBER GESAMTJAHR ' + CY) : '') + '</div></div>' +
+'<div class="ydiv"></div>' +
+'<div class="ycap">' + CY + ' \u00b7 vorjahr</div>' +
+'<div class="kst"><div class="krow"><span class="l">GLEICHER ZEITRAUM</span><span class="v">' + kw(q.ytdL) + '</span></div><div class="cmp">' + (y4 > 0 ? dl2(d4a, 'GEGEN\u00dcBER ' + (CY - 1)) : '') + '</div></div>' +
+'<div class="kst"><div class="krow"><span class="l">GESAMTJAHR</span><span class="v">' + kw(q.tot1) + '</span></div><div class="cmp">' + (t4 > 0 ? dl2(d4b, 'GEGEN\u00dcBER GESAMTJAHR ' + (CY - 1)) : '') + '</div></div>';
+const mo = new Date().getMonth(), mx = Math.max(1, ...q.m1, ...q.m2), lab = 'JFMAMJJASOND';
+let b = '';
+for (let i = 0; i < 12; i++) {
+const a = q.m1[i] / mx * 100, c = q.m2[i] / mx * 100, has = i <= mo;
+b += '<div class="mg' + (i === mo ? ' cur' : '') + '"><div class="mb"><i class="p" style="height:' + Math.max(a > 0 ? 3 : 0, a) + '%" title="' + (CY) + ': ' + f(q.m1[i], 0) + ' kWh"></i><i style="background:' + m.c + ';height:' + (has ? Math.max(c > 0 ? 3 : 0, c) : 0) + '%" title="' + Y + ': ' + f(q.m2[i], 0) + ' kWh"></i></div><span>' + lab[i] + '</span></div>';
+}
+R.getElementById('yb').innerHTML = b;
+R.getElementById('ylg').innerHTML = '<span><b style="background:rgba(128,150,190,.5)"></b>' + CY + '</span><span><b style="background:' + m.c + '"></b>' + Y + '</span>';
+}
+_col(f, w) {
+const act = []; let acc = 0;
+for (let i = 0; i < 3; i++) { if (w[i] > 0.004) act.push({ i, lo: acc, hi: acc + w[i] }); acc += w[i]; }
+if (!act.length) return [120, 135, 165];
+let k = act.findIndex(s => f < s.hi); if (k < 0) k = act.length - 1;
+return SRC[act[k].i].c;
+}
+_draw(t) {
+const cv = this._cv, G = this._g; if (!cv || !G) return;
+const ctx = cv.getContext('2d'), dpr = this._dpr;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, G.W, G.H);
+const tg = this._tgt || [0, 0, 0];
+const nz = a => { const s = a[0] + a[1] + a[2]; return s > 0.001 ? a.map(x => x / s) : [0, 0, 0]; };
+const gr = [120, 135, 165], cw = (ff, ww) => (ww[0] + ww[1] + ww[2] > 0.001) ? this._col(ff, ww) : gr;
+const wc = this._wc || (this._wc = [0, 0, 0]);
+const tr = this._tr;
+if (tr && tr.t0 === null) { wc[0] = tg[0]; wc[1] = tg[1]; wc[2] = tg[2]; }
+const dt = Math.min(0.1, Math.max(0, (t || 0) - (this._lt === undefined ? (t || 0) : this._lt))); this._lt = t || 0; for (let i = 0; i < 3; i++) wc[i] += (tg[i] - wc[i]) * (1 - Math.exp(-dt / 0.9));
+const wS = nz(wc), wT = wS; let p = 0, wF = gr;
+if (t - (this._edT || 0) > 0.2) { this._edT = t || 0; this._edge(wS); }
+if (tr) {
+if (tr.t0 === null) { tr.t0 = t; tr.dur = Math.max(0.26, 0.6 * 2.8 / 6.2832 * (2.2 - 1.0 * (this._I || 0))); }
+p = Math.min(1.12, (t - tr.t0) / (tr.dur || 0.8)); wF = nz(tr.from);
+if (p >= 1.12) this._tr = null;
+}
+const TAU = 6.2832, cx = G.cx, cy = G.cy, Rh = G.Rh, SH = G.SH, tt = t || 0;
+this._I = (this._I || 0) + ((this._inten || 0) - (this._I || 0)) * (1 - Math.exp(-dt / 3));
+const I = this._I;
+const per = 2.4 - 1.2 * I; this._ph = (this._ph || 0) + dt * TAU / per; const ph = this._ph;
+const wSz = 0.46 + 0.30 * I, wAl = 0.26 + 0.24 * I;
+const rIn = SH * 0.315, gd = (SH * 0.56 - rIn) / 6;
+const gld = ctx.createRadialGradient(cx, cy, 0, cx, cy, rIn);
+gld.addColorStop(0, 'rgba(150,175,225,.05)'); gld.addColorStop(1, 'rgba(150,175,225,0)');
+ctx.fillStyle = gld; ctx.beginPath(); ctx.arc(cx, cy, rIn, 0, TAU); ctx.fill();
+for (let k = 0; k < 7; k++) {
+const kk = k / 6, r0 = rIn + k * gd;
+const wave = Math.pow(0.5 + 0.5 * Math.sin(ph - kk * 2.8), 2.0) * (1 - 0.3 * kk);
+const th = kk;
+const base = SH * (0.0114 - 0.0026 * kk);
+const n = Math.max(10, Math.round(TAU * r0 / (base * 5.2)));
+const al0 = (0.58 + 0.32 * (1 - kk)) * (1 - 0.38 * Math.pow(kk, 1.6));
+for (let j = 0; j < n; j++) {
+const h1 = fr(Math.sin(j * 12.9898 + k * 78.233) * 43758.5453);
+const h2 = fr(Math.sin(j * 39.3467 + k * 11.135) * 43758.5453);
+const a = (j + (k % 2) * 0.5) / n * TAU - 1.5708;
+const f = (((a + 1.5708) / TAU) % 1 + 1) % 1;
+let col;
+if (this._tr) col = (p > th ? cw(f, wT) : cw(f, wF));
+else col = cw(f, wS);
+const dk = k * 4096 + j, dcm = this._dc || (this._dc = {}), cur = dcm[dk] || (dcm[dk] = col.slice()), ka = 1 - Math.exp(-dt / 0.45);
+cur[0] += (col[0] - cur[0]) * ka; cur[1] += (col[1] - cur[1]) * ka; cur[2] += (col[2] - cur[2]) * ka; col = cur;
+const shim = 0.5 + 0.5 * Math.cos(2 * a - tt * 0.8 + kk * 0.5);
+const sz = Math.max(0.55, base * (1 + wSz * wave) * (1 + 0.10 * shim) * (1 + 0.12 * (h1 - 0.5)));
+const al = Math.min(1, al0 * (1 + wAl * wave) * (1 + 0.15 * shim) * (0.94 + 0.06 * Math.sin(tt * 0.7 + h2 * 6.28)));
+const lit = Math.min(0.5, wave * 0.5);
+const cc = lit > 0.01 ? mix(col, [255, 255, 255], lit * 0.2) : col;
+ctx.fillStyle = 'rgba(' + (cc[0] | 0) + ',' + (cc[1] | 0) + ',' + (cc[2] | 0) + ',' + al.toFixed(3) + ')';
+ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0, sz, 0, TAU); ctx.fill();
+}
+}
+this._batt(t);
+this._ovl(wS, dt);
+}
+_arcGeo(W, H, cx, cy, Rh, nar) {
+const svg = this.shadowRoot.getElementById('arcs'); if (!svg) return;
+const D = Math.PI / 180;
+let Ra = Rh + (nar ? 94 : 138), t1 = 12, t2 = 55;
+for (; Ra > Rh + 44; Ra -= 4) {
+const sm = Math.min(0.9, (H / 2 - 6) / (Ra + 26)), cm = Math.min(1, (W / 2 - 6) / (Ra + 26));
+t2 = Math.min(58, Math.asin(sm) / D); t1 = Math.max(12, Math.acos(cm) / D);
+if (t2 - t1 >= 20) break;
+}
+const pt = (r, a) => (cx + Math.cos(a * D) * r).toFixed(1) + ' ' + (cy + Math.sin(a * D) * r).toFixed(1);
+const arc = (r, a, b) => 'M ' + pt(r, a) + ' A ' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 ' + (b > a ? 1 : 0) + ' ' + pt(r, b);
+const G = [
+{ k: 'k4', fs: -180 + t1, fe: -180 + t2, ts: -180 + t1, te: -180 + t2, top: true },
+{ k: 'k3', fs: -t1, fe: -t2, ts: -t2, te: -t1, top: true },
+{ k: 'k1', fs: 180 - t1, fe: 180 - t2, ts: 180 - t1, te: 180 - t2, top: false },
+{ k: 'k2', fs: t1, fe: t2, ts: t2, te: t1, top: false }
+];
+let h = '';
+G.forEach(g => {
+const rt = g.top ? Ra + 12 : Ra + 18;
+h += '<g class="ag ' + g.k + '"><path class="agt" d="' + arc(Ra, g.fs, g.fe) + '"/>' +
+'<path class="agf" id="agf_' + g.k + '" pathLength="100" d="' + arc(Ra, g.fs, g.fe) + '" stroke-dasharray="0 100"/>' +
+(g.k === 'k3' ? '<path class="agw agwo" id="agw_k3" pathLength="100" d="' + arc(Ra, g.fs, g.fe) + '"/><path class="agw agwi" id="agw2_k3" style="stroke:url(#g3c)" pathLength="100" d="' + arc(Ra, g.fs, g.fe) + '"/>' : '') +
+'<path id="agp_' + g.k + '" d="' + arc(rt, g.ts, g.te) + '" fill="none" stroke="none"/>' +
+'<text><textPath href="#agp_' + g.k + '" startOffset="50%" text-anchor="middle"><tspan class="agl" id="agl_' + g.k + '"></tspan><tspan class="agv" id="agv_' + g.k + '" dx="6"></tspan></textPath></text>' +
+(g.k === 'k3' ? '<path id="agp3b" d="' + arc(rt - 32, g.ts, g.te) + '" fill="none" stroke="none"/><text class="agtm"><textPath href="#agp3b" startOffset="50%" text-anchor="middle"><tspan id="agl3b"></tspan></textPath></text>' : '') + '</g>';
+});
+svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = h; const g3s = G.find(q => q.k === 'k3'); if (g3s) { const NSy = 'http://www.w3.org/2000/svg', Dg = Math.PI / 180; const df = document.createElementNS(NSy, 'defs'); const mkG = (id, c0, c1, rev) => { const g = document.createElementNS(NSy, 'linearGradient'); g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse'); g.setAttribute('x1', (cx + Math.cos((rev ? g3s.fe : g3s.fs) * Dg) * Ra).toFixed(1)); g.setAttribute('y1', (cy + Math.sin((rev ? g3s.fe : g3s.fs) * Dg) * Ra).toFixed(1)); g.setAttribute('x2', (cx + Math.cos((rev ? g3s.fs : g3s.fe) * Dg) * Ra).toFixed(1)); g.setAttribute('y2', (cy + Math.sin((rev ? g3s.fs : g3s.fe) * Dg) * Ra).toFixed(1)); [c0, c1].forEach((c, ix) => { const st = document.createElementNS(NSy, 'stop'); st.setAttribute('offset', ix ? '1' : '0'); st.setAttribute('stop-color', c); g.appendChild(st); }); df.appendChild(g); }; mkG('g3c', '#26a69a', '#a8f7ec'); mkG('g3r', '#ffb0aa', '#ef5350', true); svg.insertBefore(df, svg.firstChild); const bmid = (g3s.fs + g3s.fe) / 2, ba = bmid * Dg, br = Ra; const bEl = document.createElementNS(NSy, 'path'); bEl.setAttribute('class', 'agb'); bEl.setAttribute('id', 'agb_k3'); bEl.setAttribute('transform', 'translate(' + (cx + Math.cos(ba) * br).toFixed(1) + ' ' + (cy + Math.sin(ba) * br).toFixed(1) + ') rotate(' + (bmid + 90).toFixed(0) + ') scale(1.4)'); bEl.setAttribute('d', 'M 0 -5.6 L -3.2 0.6 L -0.3 0.6 L -1.3 5.6 L 3.2 -0.6 L 0.3 -0.6 Z'); (svg.querySelector('g.k3') || svg).appendChild(bEl); }
+this._ag = { G, Ra, W, arc, cx, cy, D }; this._ap3 = -1;
+this._arcs();
+}
+_arcs() {
+const R = this.shadowRoot, A = this._ag, d = this._d; if (!A || !d || !R) return;
+const c = this._c, mode = this._mode, nar = this._nar;
+const txt = id => { const e = R.getElementById(id); return e ? e.innerHTML.replace(/<small>/g, '\u2009').replace(/<[^>]+>/g, '') : ''; };
+const maxP = Math.max(1, c.max_power || 6000);
+let pvp;
+if (mode === 'live') pvp = Math.max(0, d.pv) / maxP;
+else if (mode === 'month') pvp = d.mPv / (c.ref_month || 900);
+else if (mode === 'year') pvp = d.yPv / (c.ref_year || 11000);
+else pvp = d.pvDay / (c.ref_day || 30);
+const kp = this._kp || { aut: 0, slf: 0 };
+const grd = v => v < 40 ? '#ef5350' : v < 70 ? '#ffa726' : '#26a69a';
+const V = {
+k4: { l: 'PV', v: txt('k4'), p: pvp, col: '#ffa726' },
+k3: { l: nar ? 'BATT.' : 'BATTERIE', v: txt('k3'), p: (d.soc || 0) / 100, col: (d.soc || 0) >= 50 ? '#26a69a' : ((d.soc || 0) >= 20 ? '#ffa726' : '#ef5350') },
+k1: { l: 'AUTARKIE', v: txt('k1'), p: kp.aut / 100, col: grd(kp.aut) },
+k2: { l: nar ? 'SELBSTVERBR.' : 'SELBSTVERBRAUCH', v: txt('k2'), p: kp.slf / 100, col: grd(kp.slf) }
+};
+A.G.forEach(g => {
+const q = V[g.k], p = Math.max(0, Math.min(1, q.p || 0));
+const f = R.getElementById('agf_' + g.k), l = R.getElementById('agl_' + g.k), v = R.getElementById('agv_' + g.k);
+if (f) { f.style.strokeDasharray = (p * 100).toFixed(1) + ' 100'; f.style.stroke = q.col; f.style.strokeOpacity = p > 0.004 ? '1' : '0'; }
+if (g.k === 'k3') {
+const gg = R.querySelector('g.k3'), cg = R.getElementById('agw_k3');
+const chg3 = mode === 'live' && (d.C || 0) > 40 && p < 0.985;
+const dis3 = mode === 'live' && (d.D || 0) > 40 && (d.C || 0) <= 40 && p > 0.015;
+if (cg) { const pk = Math.round(p * 1000) / 1000; if (this._ap3 !== pk + (dis3 ? 'd' : 'c')) { this._ap3 = pk + (dis3 ? 'd' : 'c'); const dd = A.arc(A.Ra, dis3 ? g.fs : g.fs + (g.fe - g.fs) * p, dis3 ? g.fs + (g.fe - g.fs) * p : g.fe); cg.setAttribute('d', dd); const wg = R.getElementById('agw_k3'); if (wg) wg.setAttribute('d', dd); const w2 = R.getElementById('agw2_k3'); if (w2) w2.setAttribute('d', dd); const g3r = R.getElementById('g3r'); if (g3r) { const a4 = (g.fs + (g.fe - g.fs) * p) * A.D; g3r.setAttribute('x1', (A.cx + Math.cos(a4) * A.Ra).toFixed(1)); g3r.setAttribute('y1', (A.cy + Math.sin(a4) * A.Ra).toFixed(1)); } const gr3 = R.getElementById('g3c'); if (gr3) { const a3 = (g.fs + (g.fe - g.fs) * p) * A.D; gr3.setAttribute('x1', (A.cx + Math.cos(a3) * A.Ra).toFixed(1)); gr3.setAttribute('y1', (A.cy + Math.sin(a3) * A.Ra).toFixed(1)); }  } }
+if (gg) { gg.classList.toggle('chg', chg3); gg.classList.toggle('dis', dis3); } const w3i = R.getElementById('agw2_k3'); if (w3i) w3i.style.stroke = dis3 ? 'url(#g3r)' : 'url(#g3c)';
+const t3 = R.getElementById('agl3b');
+if (t3) { const chg = (d.C || 0) > 40, dis = (d.D || 0) > 40; const ec = mode === 'live' ? this._etaClock(this._battEta(d.soc || 0, chg ? d.C : (dis ? -d.D : 0))) : null; const et = ec ? ('bis ' + ec) : ''; if (t3.textContent !== et) t3.textContent = et; t3.style.fill = q.col; }
+}
+if (l) l.textContent = q.l;
+if (v) { v.textContent = q.v; v.style.fill = q.col; }
+const tx = l && l.closest('text'), pth = R.getElementById('agp_' + g.k);
+if (tx && pth) {
+tx.removeAttribute('textLength');
+const pl = pth.getTotalLength();
+const TH = { k1: [[104, 'AUTARKIE'], [0, 'AUT.']], k2: [[122, 'SELBSTVERBRAUCH'], [0, 'SV']], k3: [[96, 'BATTERIE'], [0, 'BATT.']], k4: [[0, 'PV']] };
+const rl = TH[g.k];
+if (rl) { let pick = rl[rl.length - 1][1]; for (let ri = 0; ri < rl.length; ri++) { if (pl >= rl[ri][0]) { pick = rl[ri][1]; break; } } l.textContent = pick; }
+if (tx.getComputedTextLength() > pl - 3) { tx.setAttribute('textLength', (pl - 3).toFixed(1)); tx.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+}
+});
+}
+_battEta(soc, p) {
+const c = this._c, h = this._h; if (!c) return null;
+const P = Math.abs(p || 0); if (P < 60) return null;
+const win = !!(c.winter_mode && h && h.states[c.winter_mode] && h.states[c.winter_mode].state === 'on');
+const cap = (+c.battery_capacity || 8.8) * (win ? 1 - (+c.winter_reserve || 0.2) : 1);
+const PM = 4900, PT = 900, T = 90, s = Math.min(100, Math.max(0, soc || 0));
+if (p > 0) {
+let t = 0;
+if (s < T) t += ((T - s) / 100 * cap) / (Math.min(P, PM) / 1000);
+const hi = Math.max(s, T);
+if (hi < 100) t += ((100 - hi) / 100 * cap) / (Math.min(P, PT) / 1000);
+return t;
+}
+return (s / 100 * cap) / (Math.min(P, PM) / 1000);
+}
+_etaClock(h) {
+if (h === null || !isFinite(h) || h <= 0) return null;
+const t = new Date(Math.round((Date.now() + h * 3600e3) / 300000) * 300000);
+return ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+}
+_batt(t) {
+const R = this.shadowRoot; if (!R) return;
+const el = R.querySelector('.ov.ba .baf'); if (!el) return;
+const m = this._bm || 0, soc = this._bsoc || 0, MAXW = 12.8;
+let w;
+if (!m) w = MAXW * soc / 100;
+else {
+const per = m > 0 ? 2.4 : 2.8;
+let p = (t / per) % 1;
+p = Math.min(1, Math.max(0, (p - 0.06) / 0.82));
+p = p * p * (3 - 2 * p);
+w = MAXW * (m > 0 ? p : 1 - p);
+}
+const s = w.toFixed(2);
+if (s !== this._bw) { this._bw = s; el.setAttribute('width', s); }
+}
+_ovl(w, dt) {
+const G = this._g; if (!G || !this.shadowRoot) return;
+const fl = this._fl;
+if (fl) {
+fl.u = Math.min(1, fl.u + (dt || 0.016) / fl.dur);
+if (!fl.sw && fl.u >= 0.44) { this._off = [0, 0, 0]; this._oq = [0, 0, 0]; fl.sw = true; this._flSwap(); }
+}
+const R0 = G.Rh + (this._nar ? 18 : 28), TAU = 6.2832;
+const k5e = this.shadowRoot.querySelector('.kc.k5');
+if (k5e) {
+const kt = k5e.textContent;
+if (kt !== this._k5t) {
+this._k5t = kt;
+const z = this._k5zone();
+if (z) { if (this._sz && this._sz.length >= 3) this._sz[2] = z; else this._sz = (this._sz || []).concat([z]); }
+}
+}
+if (!this._ap) this._ap = [];
+let acc = 0;
+const wt = (() => { const tg = this._tgt; if (!tg) return w; const s = tg[0] + tg[1] + tg[2]; return s > 0.001 ? tg.map(x => x / s) : w; })();
+for (let i = 0; i < 3; i++) {
+const el = this.shadowRoot.getElementById('li' + [1, 3, 2][i]); if (!el) continue;
+const wi = wt ? wt[i] : 0, mid = acc + wi / 2; acc += wi;
+const hideB = i === 1 && (this._bShow === false || (this._mode !== 'live' && wi < 0.004));
+el.classList.toggle('z', i === 1 ? hideB : (wi < 0.004));
+let a = -1.5708 + mid * TAU;
+const txt = el.textContent;
+if (!this._ovm) { this._ovm = {}; this._ovt = []; }
+if (this._ovt[i] !== txt) { this._ovt[i] = txt; const q = el.getBoundingClientRect(); this._ovm[i] = [q.width, q.height]; }
+const bw = (this._ovm[i] || [60, 18])[0] || 60, bh = (this._ovm[i] || [60, 18])[1] || 18;
+const pd = this._nar ? 18 : 3, pv = this._nar ? 8 : 3;
+const rpAt = aa => R0 + Math.abs(Math.cos(aa)) * bw / 2 + Math.abs(Math.sin(aa)) * bh / 2;
+const posAt = aa => [G.cx + Math.cos(aa) * rpAt(aa), G.cy + Math.sin(aa) * rpAt(aa)];
+const sz = this._sz;
+const hits = (x, y) => {
+if (sz && sz.some(q => !(q.live && this._mode !== 'live') && x + bw / 2 > q.l && x - bw / 2 < q.r && y + bh / 2 > q.t && y - bh / 2 < q.b)) return true;
+const ap = this._apt, om = this._ovm;
+for (let j = 0; j < i; j++) {
+if (!ap || !ap[j]) continue;
+const oel = this.shadowRoot.getElementById('li' + [1, 3, 2][j]);
+if (!oel || oel.classList.contains('z')) continue;
+const m = (om && om[j]) || [60, 18], ow = m[0] || 60, oh = m[1] || 18;
+if (Math.abs(x - ap[j][0]) < (bw + ow) / 2 + 5 && Math.abs(y - ap[j][1]) < (bh + oh) / 2 + 5) return true;
+}
+return false;
+};
+if (!this._off) this._off = [0, 0, 0];
+if (!this._oq) this._oq = [0, 0, 0];
+let off = this._off[i] || 0;
+const freeAt = aa => { const q = posAt(aa); return !hits(q[0], q[1]); };
+const disp = !freeAt(a + off);
+let need = off;
+if (disp) {
+this._oq[i] = 0;
+let best = null;
+if (off === 0) {
+for (let k = 1; k <= 24 && best === null; k++) {
+const st = 0.03 * k, d1 = st, d2 = -st, f1 = freeAt(a + d1), f2 = freeAt(a + d2);
+if (f1 && f2) { const left = posAt(a)[0] < G.cx, x1 = posAt(a + d1)[0], x2 = posAt(a + d2)[0]; best = left ? (x1 < x2 ? d1 : d2) : (x1 > x2 ? d1 : d2); }
+else if (f1) best = d1; else if (f2) best = d2;
+}
+} else {
+const dir = off > 0 ? 1 : -1;
+for (let k = 1; k <= 24 && best === null; k++) {
+for (const sg of [dir, -dir]) { const d = off + sg * 0.03 * k; if (Math.abs(d) <= 0.72 && freeAt(a + d)) { best = d; break; } }
+}
+}
+if (best !== null) need = best;
+} else if (off !== 0 && freeAt(a)) {
+const nw = Date.now(); if (!this._oq[i]) this._oq[i] = nw; if (nw - this._oq[i] > 900) need = 0;
+} else this._oq[i] = 0;
+off = need;
+if (Math.abs(off) > 0.72) off = Math.sign(off) * 0.72;
+if (Math.abs(off) < 0.001) off = 0;
+this._off[i] = off;
+const pt0 = posAt(a + off);
+const tx = Math.max(bw / 2 - pd, Math.min(G.W - bw / 2 + pd, pt0[0]));
+const ty = Math.max(bh / 2 - pv, Math.min(G.H - bh / 2 + pv, pt0[1]));
+if (!this._apt) this._apt = [];
+if (!this._nd) this._nd = [];
+if (!this._rp) this._rp = [];
+if (!this._rpt) this._rpt = [];
+const f = this._fl;
+let rp = this._rp[i];
+if (f) { rp = null; this._rp[i] = null; }
+else if (rp) { rp.u = Math.min(1, rp.u + (dt || 0.016) / 1.05); if (rp.u >= 1) { this._rp[i] = null; rp = null; } }
+if (!f && !rp) {
+const pt = this._apt[i], pv0 = this._ap[i], nw = Date.now();
+const mv = pt && pv0 ? Math.hypot(tx - pt[0], ty - pt[1]) : 0;
+const need = pv0 ? Math.hypot(tx - pv0[0], ty - pv0[1]) : 0;
+const flip = this._nd[i] !== undefined && this._nd[i] !== disp;
+if (false && pv0 && !hideB && !el.classList.contains('z') && need > 12 && (flip || mv > 18) && nw - (this._rpt[i] || 0) > 1200) {
+rp = this._rp[i] = { u: 0, from: [pv0[0], pv0[1]] }; this._rpt[i] = nw;
+}
+}
+this._nd[i] = disp;
+const flyTo = (u, from, to) => {
+const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const tgx = to ? to[0] : tx, tgy = to ? to[1] : ty;
+return [from[0] + (tgx - from[0]) * e, from[1] + (tgy - from[1]) * e];
+};
+let px = tx, py = ty, uf = null, ufk = '';
+if (f && f.from && f.from[i]) { if (!f.to) f.to = []; if (f.sw && !f.to[i]) f.to[i] = [tx, ty]; const fu = f.sw ? Math.min(1, (f.u - 0.44) / 0.30) : 0; const q = flyTo(fu, f.from[i], f.to[i] || f.from[i]); px = q[0]; py = q[1]; uf = f.u; ufk = 'fl'; }
+else if (rp) {
+const u = rp.u; let e = 0;
+if (u >= 0.58) e = 1; else if (u > 0.30) { const t = (u - 0.30) / 0.28; e = t * t * (3 - 2 * t); }
+px = rp.from[0] + (tx - rp.from[0]) * e;
+py = rp.from[1] + (ty - rp.from[1]) * e;
+uf = u; ufk = 'rp';
+}
+if (uf === null) {
+if (!this._sp) this._sp = [];
+if (!this._sp[i]) this._sp[i] = [px, py];
+else { const kk = 1 - Math.exp(-Math.min(dt || 0.016, 0.05) / 0.30); this._sp[i][0] += (px - this._sp[i][0]) * kk; this._sp[i][1] += (py - this._sp[i][1]) * kk; px = this._sp[i][0]; py = this._sp[i][1]; }
+} else { if (!this._sp) this._sp = []; this._sp[i] = [px, py]; }
+px = Math.max(bw / 2 - pd, Math.min(G.W - bw / 2 + pd, px));
+py = Math.max(bh / 2 - pv, Math.min(G.H - bh / 2 + pv, py));
+el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)';
+this._ap[i] = [px, py];
+this._apt[i] = [tx, ty];
+if (uf !== null) {
+const u = uf; let op = 1;
+if (ufk === 'rp') {
+if (u < 0.30) op = 1 - u / 0.30; else if (u < 0.58) op = 0; else op = (u - 0.58) / 0.30;
+} else {
+if (f && f.vis) { op = f.vis[i] === false ? (u < 0.68 ? 0 : (u - 0.68) / 0.32) : 1; }
+else if (u < 0.30) op = 1 - u / 0.30; else if (u < 0.70) op = 0; else op = (u - 0.70) / 0.18;
+}
+op = Math.max(0, Math.min(1, op)); op = op * op * (3 - 2 * op);
+el.style.opacity = (hideB || el.classList.contains('z')) ? '0' : op.toFixed(3);
+}
+else if (el.style.opacity) el.style.opacity = '';
+}
+if (this._fl && this._fl.u >= 1) this._flEnd();
+}
+_h24() {
+this._hcl = this._hcl || 0;
+if (Date.now() - this._hcl < 600000) return;
+const c = this._c; if (!c || !this._h) return;
+const sids = (c.pv_strings || []).map(s => s.entity).filter(Boolean);
+const ids = [c.pv, c.grid_import, c.grid_export, c.battery, ...sids].filter(Boolean);
+if (!ids.length) return;
+this._hcl = Date.now();
+const now = new Date(), st = new Date(now.getTime() - 25 * 3600e3);
+this._h.callWS({ type: 'recorder/statistics_during_period', start_time: st.toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'hour', types: ['mean'] })
+.then(r => { this._hc = r; this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt(); }).catch(() => {});
+}
+_ser(id) {
+if (!id || !this._hc) return [];
+const now = Date.now(), t0 = now - 24 * 3600e3;
+return (this._hc[id] || []).map(p => [+new Date(p.start), p.mean || 0]).filter(p => p[0] >= t0 - 1800e3);
+}
+_area(cvId, data) {
+const R = this.shadowRoot, cv = R.getElementById(cvId); if (!cv) return;
+const br = cv.parentElement.getBoundingClientRect(), W = Math.round(br.width), H = Math.round(br.height);
+if (W < 80 || H < 60) return;
+const dpr = window.devicePixelRatio || 1;
+if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+data = (data || []).filter(s => s.pts && s.pts.length > 1);
+if (!data.length) return;
+let mx = 0, mn = 0, tMin = Infinity, tMax = -Infinity;
+data.forEach(s => s.pts.forEach(p => { if (p[1] > mx) mx = p[1]; if (p[1] < mn) mn = p[1]; if (p[0] < tMin) tMin = p[0]; if (p[0] > tMax) tMax = p[0]; }));
+if (mx - mn < 1 || !(tMax > tMin)) return;
+const T = 14, B = 12, w = W, h = H - T - B;
+const X = t => 1 + (t - tMin) / (tMax - tMin) * (w - 3);
+const Y = v => T + (mx - v) / (mx - mn) * h;
+const y0 = Y(0);
+data.forEach(s => {
+const pts = s.pts;
+const trace = () => {
+ctx.beginPath();
+pts.forEach((p, k) => {
+const x = X(p[0]), y = Y(p[1]);
+if (!k) ctx.moveTo(x, y);
+else { const x1 = X(pts[k - 1][0]), y1 = Y(pts[k - 1][1]); ctx.quadraticCurveTo(x1, y1, (x1 + x) / 2, (y1 + y) / 2); }
+});
+const lp = pts[pts.length - 1]; ctx.lineTo(X(lp[0]), Y(lp[1]));
+};
+trace();
+const col = s.col.join(',');
+const gr = ctx.createLinearGradient(0, 0, 0, H);
+gr.addColorStop(0, 'rgba(' + col + ',.22)');
+gr.addColorStop(.55, 'rgba(' + col + ',.06)');
+gr.addColorStop(1, 'rgba(' + col + ',0)');
+ctx.lineTo(X(pts[pts.length - 1][0]), y0);
+ctx.lineTo(X(pts[0][0]), y0);
+ctx.closePath();
+ctx.fillStyle = gr; ctx.fill();
+trace();
+ctx.strokeStyle = 'rgba(' + col + ',.55)';
+ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+ctx.stroke();
+});
+}
+_drawStrings() {
+const c = this._c; if (!c) return;
+const cols = [[255, 183, 77], [255, 167, 38], [239, 108, 0]];
+this._area('h24s', (c.pv_strings || []).map((s, k) => ({ col: cols[k % 3], pts: this._ser(s.entity) })));
+}
+_drawGrid() {
+const c = this._c; if (!c) return;
+this._area('h24n', [{ col: [77, 141, 255], pts: this._ser(c.grid_import) }, { col: [102, 187, 106], pts: this._ser(c.grid_export) }]);
+}
+_drawBatt() {
+const c = this._c; if (!c) return;
+this._area('h24b', [{ col: [38, 166, 154], pts: this._ser(c.battery) }]);
+}
+_drawChart() {
+const c = this._c; if (!c || !this._hc) return;
+const gi = this._ser(c.grid_import), ge = this._ser(c.grid_export), gm = {}, em = {};
+gi.forEach(p => gm[p[0]] = p[1]); ge.forEach(p => em[p[0]] = p[1]);
+const ts = [...new Set([...gi.map(p => p[0]), ...ge.map(p => p[0])])].sort();
+this._area('h24', [
+{ col: [255, 167, 38], pts: this._ser(c.pv) },
+{ col: [77, 141, 255], pts: ts.map(t => [t, (gm[t] || 0) - (em[t] || 0)]) },
+{ col: [38, 166, 154], pts: this._ser(c.battery) }
+]);
+}
+_fov(i) {
+if (this._mf) return;
+const el = this.shadowRoot && this.shadowRoot.getElementById('li' + [1, 3, 2][i]); if (!el) return;
+if (el.classList.contains('z') || el.classList.contains('off')) return;
+const now = Date.now(); this._ftl = this._ftl || [0, 0, 0];
+if (now - this._ftl[i] < 1200) return;
+this._ftl[i] = now;
+el.classList.add('fade');
+this._ftk = this._ftk || {};
+clearTimeout(this._ftk[i]);
+this._ftk[i] = setTimeout(() => el.classList.remove('fade'), 420);
+}
+_modeFade() {
+const R = this.shadowRoot; if (!R) return;
+this._mf = true;
+this._mfOld = [1, 2, 3].map(i => { const e = R.getElementById('lv' + i); return e ? e.innerHTML : ''; });
+const bb = R.getElementById('bbt'); this._mfOldB = bb ? bb.style.opacity : '';
+const q1 = R.getElementById('k5l'), q2 = R.getElementById('k5'), q3 = R.getElementById('k5s');
+this._mfK5 = q1 && q2 && q3 ? [q1.innerHTML, q2.innerHTML, q3.innerHTML] : null;
+this._fl = { u: 0, dur: 1.20, from: this._ap ? this._ap.map(q => [q[0], q[1]]) : null, sw: false, vis: [1, 3, 2].map(n => { const e = this.shadowRoot.getElementById('li' + n); return !!e && !e.classList.contains('z'); }) }; this._rp = [];
+clearTimeout(this._mt);
+this._mt = setTimeout(() => { if (this._mf) { this._fl = null; this._flSwap(); this._mf = false; } }, 2200);
+}
+_mfHold() {
+const R = this.shadowRoot; if (!R || !this._mfOld) return;
+[1, 2, 3].forEach(i => { const e = R.getElementById('lv' + i); if (e) e.innerHTML = this._mfOld[i - 1]; });
+if (this._mfK5) ['k5l', 'k5', 'k5s'].forEach((id, i) => { const e = R.getElementById(id); if (e) e.innerHTML = this._mfK5[i]; });
+const bb = R.getElementById('bbt'); if (bb && this._mfOldB !== undefined) bb.style.opacity = this._mfOldB;
+}
+_flSwap() {
+const R = this.shadowRoot; if (!R) return;
+if (this._ch) { [1, 2, 3].forEach(i => { delete this._ch['lv' + i]; }); delete this._ch['k5l']; delete this._ch['k5']; delete this._ch['k5s']; }
+this._ui();
+this._mfOld = null;
+}
+_flEnd() {
+this._mf = false; this._fl = null; clearTimeout(this._mt);
+}
+}
+/* ------------------------------------------------------------------
+   Visual editor
+   ------------------------------------------------------------------ */
+const clone = o => JSON.parse(JSON.stringify(o || {}));
+const isEmpty = v => v === '' || v === undefined || v === null || (typeof v === 'number' && isNaN(v));
+
+const ENT = { entity: {} };
+const ENT_SENSOR = { entity: { domain: ['sensor'] } };
+
+/* defaults shown in the editor even when they are not part of the YAML */
+const DEFAULTS = { section: 'ring', locale: 'de-DE', show_periods: true, max_power: 6000 };
+
+const GROUPS = [
+  {
+    id: 'general', title: 'Allgemein', open: true, fields: [
+      { k: 'section', label: 'Kartentyp', sel: { select: { mode: 'dropdown', options: [
+        { value: 'ring', label: 'Ring (Live-Übersicht)' },
+        { value: 'details', label: 'Details (Verlaufsgrafen)' },
+        { value: 'money', label: 'Kostenbilanz' },
+        { value: 'year', label: 'Jahresvergleich' },
+        { value: 'tech', label: 'Anlage (technische Daten)' },
+        { value: 'cons', label: 'Verbraucher (Geräteliste + Graph)' }
+      ] } } },
+      { k: 'title', label: 'Titel', sel: { text: {} } },
+      { k: 'subtitle', label: 'Untertitel', sel: { text: {} } },
+      { k: 'locale', label: 'Zahlenformat (Locale)', sel: { text: {} } },
+      { k: 'show_periods', label: 'Zeitraum-Schalter anzeigen', sel: { boolean: {} } }
+    ]
+  },
+  {
+    id: 'live', title: 'Live-Leistung (W)', open: true, fields: [
+      { k: 'pv', label: 'PV-Erzeugung', sel: ENT_SENSOR },
+      { k: 'load', label: 'Hausverbrauch', sel: ENT_SENSOR },
+      { k: 'grid_import', label: 'Netzbezug', sel: ENT_SENSOR },
+      { k: 'grid_export', label: 'Netzeinspeisung', sel: ENT_SENSOR },
+      { k: 'battery', label: 'Batterieleistung (vorzeichenbehaftet)', sel: ENT_SENSOR },
+      { k: 'soc', label: 'Batterie-Ladestand (%)', sel: ENT_SENSOR },
+      { k: 'sun', label: 'Sonnenstand', sel: { entity: { domain: ['sun'] } } },
+      { k: 'max_power', label: 'Skala Maximalleistung', sel: { number: { min: 500, max: 100000, step: 500, mode: 'box', unit_of_measurement: 'W' } } }
+    ]
+  },
+  {
+    id: 'price', title: 'Preise', fields: [
+      { k: 'price', label: 'Strompreis', sel: ENT },
+      { k: 'feed_in_price', label: 'Einspeisevergütung', sel: ENT }
+    ]
+  },
+  {
+    id: 'day', title: 'Tageswerte (kWh)', obj: 'day', fields: [
+      { k: 'pv', label: 'PV-Erzeugung heute', sel: ENT_SENSOR },
+      { k: 'load', label: 'Verbrauch heute', sel: ENT_SENSOR },
+      { k: 'grid', label: 'Netzbezug heute', sel: ENT_SENSOR },
+      { k: 'feed', label: 'Einspeisung heute', sel: ENT_SENSOR },
+      { k: 'batt_discharge', label: 'Batterie-Entladung heute', sel: ENT_SENSOR }
+    ]
+  },
+  {
+    id: 'month', title: 'Monatswerte (kWh)', obj: 'month', fields: [
+      { k: 'pv', label: 'PV-Erzeugung Monat', sel: ENT_SENSOR },
+      { k: 'load', label: 'Verbrauch Monat', sel: ENT_SENSOR },
+      { k: 'grid', label: 'Netzbezug Monat', sel: ENT_SENSOR },
+      { k: 'feed', label: 'Einspeisung Monat', sel: ENT_SENSOR },
+      { k: 'batt_charge', label: 'Batterie-Ladung Monat', sel: ENT_SENSOR },
+      { k: 'batt_discharge', label: 'Batterie-Entladung Monat', sel: ENT_SENSOR }
+    ]
+  },
+  {
+    id: 'battery', title: 'Batterie, Autarkie & Modi', fields: [
+      { k: 'autarky', label: 'Autarkie heute', sel: ENT_SENSOR },
+      { k: 'self_consumption', label: 'Selbstverbrauch heute', sel: ENT_SENSOR },
+      { k: 'battery_capacity', label: 'Batteriekapazität', sel: { number: { min: 0, max: 200, step: 0.1, mode: 'box', unit_of_measurement: 'kWh' } } },
+      { k: 'battery_status', label: 'Batterie-Status', sel: ENT },
+      { k: 'charge_mode', label: 'Lademodus', sel: ENT },
+      { k: 'backup_mode', label: 'Backup-Modus', sel: ENT },
+      { k: 'winter_mode', label: 'Wintermodus', sel: ENT },
+      { k: 'backup_soc', label: 'Backup-Reserve (%)', sel: ENT },
+      { k: 'safety_soc', label: 'Sicherheits-SOC (%)', sel: ENT },
+      { k: 'winter_reserve', label: 'Winter-Reserve (0–1)', sel: { number: { min: 0, max: 1, step: 0.05, mode: 'box' } } }
+    ]
+  },
+  {
+    id: 'money', title: 'Kosten & Vergütung (€)', fields: [
+      { k: 'cost_saved_now', label: 'Gespart – aktuell', sel: ENT },
+      { k: 'cost_saved_day', label: 'Gespart – heute', sel: ENT },
+      { k: 'cost_saved_month', label: 'Gespart – Monat', sel: ENT },
+      { k: 'cost_saved_year', label: 'Gespart – Jahr', sel: ENT },
+      { k: 'cost_saved_total', label: 'Gespart – gesamt', sel: ENT },
+      { k: 'feed_in_now', label: 'Vergütung – aktuell', sel: ENT },
+      { k: 'feed_in_day', label: 'Vergütung – heute', sel: ENT },
+      { k: 'feed_in_month', label: 'Vergütung – Monat', sel: ENT },
+      { k: 'feed_in_year', label: 'Vergütung – Jahr', sel: ENT },
+      { k: 'feed_in_total', label: 'Vergütung – gesamt', sel: ENT }
+    ]
+  },
+  {
+    id: 'year', title: 'Jahresvergleich (Statistiken)', obj: 'year', fields: [
+      { k: 'pv', label: 'PV-Erzeugung – mehrere Statistik-IDs', list: true, addLabel: 'Statistik-ID', sel: ENT_SENSOR },
+      { k: 'buy', label: 'Netzbezug', sel: ENT_SENSOR },
+      { k: 'sell', label: 'Einspeisung', sel: ENT_SENSOR },
+      { k: 'charge', label: 'Batterie-Ladung', sel: ENT_SENSOR },
+      { k: 'discharge', label: 'Batterie-Entladung', sel: ENT_SENSOR },
+      { k: 'start_year', label: 'Startjahr', sel: { number: { min: 2000, max: 2100, step: 1, mode: 'box' } } }
+    ]
+  },
+  {
+    id: 'scale', title: 'Referenzwerte für Skalen', fields: [
+      { k: 'ref_day', label: 'Referenz Tag (kWh)', sel: { number: { min: 0, max: 1000, step: 1, mode: 'box' } } },
+      { k: 'ref_month', label: 'Referenz Monat (kWh)', sel: { number: { min: 0, max: 10000, step: 10, mode: 'box' } } },
+      { k: 'ref_year', label: 'Referenz Jahr (kWh)', sel: { number: { min: 0, max: 200000, step: 100, mode: 'box' } } }
+    ]
+  },
+  {
+    id: 'tech', title: 'Anlage (Kartentyp „Anlage“)', fields: [
+      { k: 'commissioned', label: 'Inbetriebnahme (JJJJ-MM-TT)', sel: { text: {} } },
+      { k: 'cost', label: 'Anlagenkosten', sel: { number: { min: 0, max: 1000000, step: 100, mode: 'box', unit_of_measurement: '€' } } },
+      { k: 'pv_capacity_entity', label: 'PV-Leistung (kWp)', sel: ENT },
+      { k: 'battery_capacity_entity', label: 'Batteriekapazität (kWh)', sel: ENT },
+      { k: 'inverter_power_entity', label: 'Wechselrichter-Leistung', sel: ENT },
+      { k: 'strings', label: 'Anzahl Strings', sel: { number: { min: 0, max: 32, step: 1, mode: 'box' } } },
+      { k: 'pv_total_entities', label: 'PV-Gesamterzeugung – Summe mehrerer Sensoren', list: true, addLabel: 'Sensor', sel: ENT_SENSOR },
+      { k: 'inverter_model_entity', label: 'Wechselrichter-Modell', sel: ENT },
+      { k: 'inverter_serial_entity', label: 'Wechselrichter-Seriennr.', sel: ENT },
+      { k: 'battery_type_entity', label: 'Batterietyp', sel: ENT },
+      { k: 'feed_limit_entity', label: 'Einspeisebegrenzung (%)', sel: ENT },
+      { k: 'pms_version_entity', label: 'PMS-Version', sel: ENT },
+      { k: 'pms_build_entity', label: 'PMS-Build', sel: ENT },
+      { k: 'pcs_version_entity', label: 'PCS-Version', sel: ENT },
+      { k: 'bms_version_entity', label: 'BMS-Version', sel: ENT }
+    ]
+  },
+  {
+    id: 'strings', title: 'PV-Strings', list: 'pv_strings', itemLabel: 'String', fields: [
+      { k: 'name', label: 'Name', sel: { text: {} } },
+      { k: 'entity', label: 'Leistungssensor', sel: ENT_SENSOR }
+    ]
+  },
+  {
+    id: 'devices', title: 'Verbraucher (Kartentyp „Verbraucher“)', list: 'devices', itemLabel: 'Gerät', fields: [
+      { k: 'name', label: 'Name', sel: { text: {} } },
+      { k: 'entity', label: 'Leistungssensor', sel: ENT_SENSOR },
+      { k: 'icon', label: 'Icon', sel: { icon: {} } }
+    ]
+  }
+];
+
+const EDITOR_CSS = `:host{display:block}
+.wrap{display:flex;flex-direction:column;gap:2px}
+.hint{font-size:12px;line-height:1.5;color:var(--secondary-text-color);padding:2px 2px 8px}
+.grp{border:1px solid var(--divider-color);border-radius:12px;margin:6px 0;padding:2px 10px 10px}
+.grp>summary{cursor:pointer;font-size:12.5px;font-weight:600;padding:9px 2px;list-style:none;display:flex;align-items:center;gap:6px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::before{content:'▸';color:var(--secondary-text-color);font-size:11px;display:inline-block;width:10px;transition:transform .15s}
+.grp[open]>summary::before{transform:rotate(90deg)}
+.row{display:flex;gap:4px;align-items:flex-start;border:1px solid var(--divider-color);border-radius:10px;padding:2px 4px;margin:6px 0}
+.row ha-form{flex:1;min-width:0}
+.del{all:unset;cursor:pointer;flex:0 0 auto;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;color:var(--secondary-text-color);margin-top:12px;font-size:13px}
+.del:hover{background:rgba(255,120,120,.15);color:#ef5350}
+.add{all:unset;cursor:pointer;font-size:12px;color:var(--primary-color);padding:6px 2px;font-weight:500}
+.empty{font-size:12px;color:var(--secondary-text-color);padding:4px 2px}
+.imp{display:flex;flex-direction:column;gap:6px;padding:2px 2px 10px;border-bottom:1px solid var(--divider-color);margin-bottom:8px}
+.impbtn{all:unset;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:var(--primary-color);background:rgba(128,128,128,.10);border:1px solid var(--divider-color);transition:background .18s}
+.impbtn:hover{background:rgba(128,128,128,.18)}
+.impbtn[disabled]{opacity:.45;cursor:default}
+.impbtn ha-icon{--mdc-icon-size:16px}
+.impmsg{font-size:11.5px;line-height:1.45;color:var(--secondary-text-color);min-height:0}
+.impmsg.ok{color:var(--success-color,#4caf50)}
+`;
+
+class PowerLoopCardEditor extends HTMLElement {
+  constructor() {
+    super();
+    this._config = {};
+    this._hass = null;
+    this._imp = '';
+    this._impOk = false;
+    this.attachShadow({ mode: 'open' });
+  }
+
+  set hass(h) {
+    this._hass = h;
+    if (!this._built) this._build();
+    else this.shadowRoot.querySelectorAll('ha-form').forEach(f => { f.hass = h; });
+  }
+
+  setConfig(c) {
+    this._config = clone(c);
+    this._build();
+  }
+
+  _emit() {
+    this.dispatchEvent(new CustomEvent('config-changed', { detail: { config: clone(this._config) }, bubbles: true, composed: true }));
+  }
+
+  _form(schema, data, onChange) {
+    const f = document.createElement('ha-form');
+    f.hass = this._hass;
+    f.schema = schema;
+    f.data = data;
+    f.computeLabel = s => s.label || s.name;
+    f.addEventListener('value-changed', ev => {
+      ev.stopPropagation();
+      onChange(ev.detail.value);
+    });
+    return f;
+  }
+
+  _src(obj) { return obj ? (this._config[obj] || {}) : this._config; }
+
+  _valueOf(g) {
+    const src = this._src(g.obj);
+    const out = {};
+    g.fields.forEach(f => {
+      const v = src[f.k];
+      out[f.k] = v === undefined && DEFAULTS[f.k] !== undefined ? DEFAULTS[f.k] : v;
+    });
+    return out;
+  }
+
+  _apply(g, v) {
+    const c = clone(this._config);
+    const put = (o, k, val) => { if (isEmpty(val)) delete o[k]; else o[k] = val; };
+    if (!g.obj) { g.fields.forEach(f => put(c, f.k, v[f.k])); }
+    else {
+      const o = Object.assign({}, c[g.obj] || {});
+      g.fields.forEach(f => put(o, f.k, v[f.k]));
+      if (Object.keys(o).length) c[g.obj] = o; else delete c[g.obj];
+    }
+    this._config = c;
+    this._emit();
+  }
+
+  _arr(g, key) {
+    return (this._src(g.obj)[key] || []).slice();
+  }
+
+  _setArr(g, key, list) {
+    const c = clone(this._config);
+    if (g.obj) {
+      const o = Object.assign({}, c[g.obj] || {});
+      if (list.length) o[key] = list; else delete o[key];
+      if (Object.keys(o).length) c[g.obj] = o; else delete c[g.obj];
+    } else if (list.length) c[key] = list; else delete c[key];
+    this._config = c;
+    this._emit();
+  }
+
+  _list(g, key, itemFields, addLabel) {
+    const box = document.createElement('div');
+    const arr = this._arr(g, key);
+    const schema = itemFields.map(f => ({ name: f.k, label: f.label, selector: f.sel }));
+    const single = itemFields.length === 1;
+
+    if (!arr.length) {
+      const e = document.createElement('div');
+      e.className = 'empty';
+      e.textContent = 'Noch keine Einträge.';
+      box.appendChild(e);
+    }
+
+    arr.forEach((item, i) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const isStr = typeof item !== 'object' || item === null;
+      const data = isStr ? { [itemFields[0].k]: item } : Object.assign({}, item);
+      row.appendChild(this._form(schema, data, v => {
+        const list = this._arr(g, key);
+        if (single) list[i] = v[itemFields[0].k] || '';
+        else {
+          const clean = Object.assign({}, v);
+          Object.keys(clean).forEach(k => { if (isEmpty(clean[k])) delete clean[k]; });
+          list[i] = clean;
+        }
+        this._setArr(g, key, list);
+      }));
+      const del = document.createElement('button');
+      del.className = 'del';
+      del.textContent = '\u2715';
+      del.title = 'Entfernen';
+      del.addEventListener('click', () => {
+        const list = this._arr(g, key);
+        list.splice(i, 1);
+        this._setArr(g, key, list);
+        this._build();
+      });
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+
+    const add = document.createElement('button');
+    add.className = 'add';
+    add.textContent = '+ ' + (addLabel || 'Eintrag') + ' hinzufügen';
+    add.addEventListener('click', () => {
+      const list = this._arr(g, key);
+      list.push(single ? '' : {});
+      this._setArr(g, key, list);
+      this._build();
+    });
+    box.appendChild(add);
+    return box;
+  }
+
+  _setDeep(obj, path, val) {
+    const parts = path.split('.');
+    let o = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {};
+      o = o[parts[i]];
+    }
+    const k = parts[parts.length - 1];
+    const cur = o[k];
+    const empty = cur === undefined || cur === null || cur === '' || (Array.isArray(cur) && !cur.length);
+    if (!empty) return false;
+    o[k] = val;
+    return true;
+  }
+
+  async _importEnergy() {
+    if (!this._hass) return;
+    const btn = this.shadowRoot.getElementById('pl-imp');
+    if (btn) btn.disabled = true;
+    let prefs;
+    try {
+      prefs = await this._hass.callWS({ type: 'energy/get_prefs' });
+    } catch (e) {
+      this._imp = 'Das Energie-Dashboard ist nicht eingerichtet – es wurde nichts übernommen.';
+      this._impOk = false;
+      this._build();
+      return;
+    }
+
+    const src = (prefs && prefs.energy_sources) || [];
+    const solar = src.filter(s => s.type === 'solar').map(s => s.stat_energy_from).filter(Boolean);
+    const grid = src.find(s => s.type === 'grid') || {};
+    const batt = src.find(s => s.type === 'battery') || {};
+    const gf = (grid.flow_from && grid.flow_from[0]) || grid;
+    const gt = (grid.flow_to && grid.flow_to[0]) || grid;
+    const importPrice = gf.entity_energy_price;
+    const exportPrice = (grid.flow_to && grid.flow_to[0])
+      ? grid.flow_to[0].entity_energy_price
+      : (grid.entity_energy_price_export !== undefined ? grid.entity_energy_price_export : gt.entity_energy_price);
+
+    const wanted = [
+      ['price', importPrice],
+      ['feed_in_price', exportPrice],
+      ['pv_total_entities', solar.length ? solar.slice() : null],
+      ['year.pv', solar.length ? solar.slice() : null],
+      ['year.buy', gf.stat_energy_from],
+      ['year.sell', gt.stat_energy_to],
+      ['year.charge', batt.stat_energy_to],
+      ['year.discharge', batt.stat_energy_from]
+    ];
+
+    const c = clone(this._config);
+    let filled = 0, kept = 0;
+    wanted.forEach(([path, val]) => {
+      if (isEmpty(val)) return;
+      if (this._setDeep(c, path, val)) filled++;
+      else kept++;
+    });
+
+    if (!filled) {
+      this._imp = kept
+        ? 'Alle passenden Werte sind bereits gesetzt – nichts überschrieben. Du kannst jede Entität weiterhin frei ändern.'
+        : 'Im Energie-Dashboard sind keine passenden Quellen hinterlegt.';
+      this._impOk = false;
+      this._build();
+      return;
+    }
+
+    this._config = c;
+    this._impOk = true;
+    this._imp = filled + (filled === 1 ? ' Wert aus dem Energie-Dashboard übernommen' : ' Werte aus dem Energie-Dashboard übernommen')
+      + (kept ? ', ' + kept + ' vorhandene unverändert' : '')
+      + '. Jede Entität bleibt frei änderbar.';
+    this._emit();
+    this._build();
+  }
+
+  _build() {
+    this._built = true;
+    this.shadowRoot.innerHTML = '<style>' + EDITOR_CSS + '</style><div class="wrap"><div class="hint">Weise die Entitäten deiner Anlage zu. Pflicht sind <b>PV-Erzeugung</b> und <b>Hausverbrauch</b>; alles andere ist optional und wird bei Bedarf ausgeblendet.</div>'
+      + '<div class="imp"><button id="pl-imp" class="impbtn" type="button"><ha-icon icon="mdi:lightning-bolt"></ha-icon>Aus Energie-Dashboard übernehmen</button>'
+      + '<div class="impmsg' + (this._impOk ? ' ok' : '') + '" id="pl-impmsg">' + (this._imp || 'Übernimmt PV-, Netz- und Batterie-Statistiken sowie Strom- und Einspeisepreise. Vorhandene Werte werden nicht überschrieben.') + '</div></div>'
+      + '</div>';
+    const wrap = this.shadowRoot.querySelector('.wrap');
+    const imp = this.shadowRoot.getElementById('pl-imp');
+    if (imp) imp.addEventListener('click', () => this._importEnergy());
+
+    GROUPS.forEach(g => {
+      const d = document.createElement('details');
+      d.className = 'grp';
+      if (g.open) d.open = true;
+      const s = document.createElement('summary');
+      s.textContent = g.title;
+      d.appendChild(s);
+
+      if (g.list) {
+        d.appendChild(this._list(g, g.list, g.fields, g.itemLabel));
+      } else {
+        const plain = g.fields.filter(f => !f.list);
+        const lists = g.fields.filter(f => f.list);
+        if (plain.length) {
+          d.appendChild(this._form(
+            plain.map(f => ({ name: f.k, label: f.label, selector: f.sel })),
+            this._valueOf(g),
+            v => this._apply(g, v)
+          ));
+        }
+        lists.forEach(f => {
+          const h = document.createElement('div');
+          h.style.cssText = 'font-size:12px;font-weight:600;margin:10px 2px 2px';
+          h.textContent = f.label;
+          d.appendChild(h);
+          d.appendChild(this._list(g, f.k, [{ k: 'entity', label: 'Entität', sel: f.sel }], f.addLabel));
+        });
+      }
+      wrap.appendChild(d);
+    });
+  }
+}
+
+if (!customElements.get('powerloop-card-editor')) customElements.define('powerloop-card-editor', PowerLoopCardEditor);
+
+const defineCard = (tag, sec) => {
+if (customElements.get(tag)) return;
+customElements.define(tag, class extends PowerLoopCard { constructor() { super(); this._sec = sec; } });
+};
+defineCard('powerloop-card', 'ring');
+defineCard('powerloop-details-card', 'details');
+defineCard('powerloop-money-card', 'money');
+defineCard('powerloop-year-card', 'year');
+defineCard('powerloop-tech-card', 'tech');
+defineCard('powerloop-consumer-card', 'cons');
+defineCard('rv-energy-card', 'ring');
+defineCard('rv-detail-card', 'details');
+defineCard('rv-money-card', 'money');
+defineCard('rv-year-card', 'year');
+defineCard('rv-tech-card', 'tech');
+defineCard('rv-consumer-card', 'cons');
+window.customCards = window.customCards || [];
+const DOC_URL = 'https://github.com/aLimp86/powerloop-card';
+[['powerloop-card', 'PowerLoop Card', 'Animierter Energie-Ring: PV, Batterie und Netz – live, Tag, Monat, Jahr', true],
+['powerloop-details-card', 'PowerLoop Details', 'Verlaufsgrafen für PV, Netz und Batterie', false],
+['powerloop-money-card', 'PowerLoop Kosten', 'Kosten- und Einspeisebilanz', false],
+['powerloop-year-card', 'PowerLoop Jahresvergleich', 'Monats- und Jahresvergleich aus Langzeitstatistiken', false],
+['powerloop-tech-card', 'PowerLoop Anlage', 'Technische Daten der Anlage', false],
+['powerloop-consumer-card', 'PowerLoop Verbraucher', 'Geräteliste mit eigenem Verbrauchsgrafen', false]].forEach(c => {
+if (!window.customCards.some(x => x.type === c[0])) window.customCards.push({ type: c[0], name: c[1], description: c[2], preview: c[3], documentationURL: DOC_URL });
+});
+console.info('%c POWERLOOP %c v' + VERSION + ' ', 'background:#ffa726;color:#1a1a1a;font-weight:700;border-radius:4px 0 0 4px', 'background:#23242b;color:#e8e8ea;border-radius:0 4px 4px 0');
+})();
