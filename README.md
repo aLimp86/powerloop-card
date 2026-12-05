@@ -48,7 +48,7 @@ soc: sensor.battery_soc
 max_power: 6000
 ```
 
-Then open the dashboard editor → **Edit**: the card offers a full visual editor.
+Then open the dashboard editor → **Edit**: the card offers a full visual editor. It only shows the fields the ring actually uses.
 
 ![Editor](docs/editor.png)
 

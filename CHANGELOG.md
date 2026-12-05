@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 – 2026-12-05
+
+- **New:** the visual editor only offers the fields the selected card actually reads. A year card no longer asks for live sensors, the money card no longer asks for battery modes, and so on.
+- Switching the **card type** re-filters the field list immediately. Hidden values stay in your config – nothing is deleted.
+- Removed the two fields that no card ever displayed (`backup_soc`, `safety_soc`).
+- The ring now also offers the **Kosten & Vergütung** fields (used by the “saved” and “grid cost” tiles) and the **main consumers** list (used by the “main consumer” tile).
+
 ## 2.1.0 – 2026-12-05
 
 - **New:** language switch – German and English, following the Home Assistant language by default, overridable per card with `language: de | en`. Numbers and dates follow the language.
