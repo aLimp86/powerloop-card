@@ -1,14 +1,20 @@
 # Changelog
 
+## 2.1.0 – 2026-12-05
+
+- **New:** language switch – German and English, following the Home Assistant language by default, overridable per card with `language: de | en`. Numbers and dates follow the language.
+- **New:** the visual editor has a **Language** field.
+- The whole editor is translated as well.
+
 ## 2.0.0 – 2026-12-05
 
-Aufteilung in zwei Pakete. Dieses Repository enthält nur noch den Energie-Ring.
+Split into two packages. This repository now holds only the energy ring.
 
-- **Neu:** Import aus dem offiziellen Energie-Dashboard (`energy/get_prefs`) – PV-, Netz- und Batterie-Statistiken sowie Strom- und Einspeisepreis. Überschreibt keine gesetzten Werte und zeigt an, was übernommen wurde.
-- **Entfernt:** Details, Kosten, Jahresvergleich, Anlage und Verbraucher – jetzt im optionalen Repository [powerloop-extra](https://github.com/aLimp86/powerloop-extra).
-- Der Editor zeigt nur noch die Felder, die der Ring braucht.
-- Bugfix: Kostenberechnung im Ring wurde nach kurzer Zeit durch eine Fehlerkarte ersetzt.
+- **New:** import from the official Energy dashboard (`energy/get_prefs`) – PV, grid and battery statistics plus electricity and feed-in prices. Never overwrites values you set, and lists what was imported.
+- **Removed:** details, cost, year comparison, plant and consumers – now in the optional [powerloop-extra](https://github.com/aLimp86/powerloop-extra) repository.
+- The editor only shows the fields the ring needs.
+- Bugfix: the cost calculation in the ring was replaced by an error card after a short while.
 
 ## 1.0.0 – 2026-12-05
 
-Erste Veröffentlichung mit sechs Karten in einem Bundle.
+First release with six cards in one bundle.

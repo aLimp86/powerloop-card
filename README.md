@@ -1,41 +1,41 @@
 # PowerLoop Card
 
-**Ein animierter Energie-Ring für Home Assistant** – PV-Erzeugung, Batterie und Netz in einer Karte.
-Live, Tag, Monat und Jahr: Werte, Farben und Skalen wechseln weich, Autarkie und Selbstverbrauch laufen als Bögen mit.
+**An animated energy ring for Home Assistant** – PV generation, battery and grid in a single card.
+Live, day, month and year: values, colours and scales shift smoothly while self-sufficiency and self-consumption run along the ring as arcs.
 
 ![PowerLoop Card](docs/preview.png)
 
-> Die Beschriftungen der Karte sind deutsch. `locale` steuert nur Zahlen- und Datumsformatierung.
+English and German are built in – the card follows your Home Assistant language, or you pick one per card.
 
 ---
 
 ## Highlights
 
-- **Live-Ring** mit Punktraster: Erzeugung, Batterie und Netz fließen als animierte Punkte in den Ring.
-- **Autarkie und Selbstverbrauch** als Bögen am Ring, gespeist aus deinen Sensoren oder aus den Tageswerten.
-- **Zeitraum-Schalter**: Live · Tag · Monat · Jahr – ein Klick, weiche Übergänge.
-- **Kosten und Vergütung** direkt im Ring, berechnet aus Verbrauch und deinen Preisen.
-- **Keine Abhängigkeiten**, kein Build beim Nutzer, jede Theme-Variable von Home Assistant wird respektiert.
-- **Visueller Editor** für alle Entitäten – keine YAML-Pflicht.
-- **Import aus dem Energie-Dashboard**: ein Klick holt alles, was dort hinterlegt ist.
+- **Live ring** with a dot matrix: generation, battery and grid flow into the ring as animated particles.
+- **Self-sufficiency and self-consumption** as arcs, fed by your sensors or the daily values.
+- **Period switch**: Live · Day · Month · Year – one click, smooth transitions.
+- **Cost and feed-in** right in the ring, calculated from consumption and your prices.
+- **No dependencies**, no build step for users, every Home Assistant theme variable is respected.
+- **Visual editor** for every entity – YAML is optional.
+- **Import from the Energy dashboard**: one click pulls in everything that is configured there.
 
 ## Installation
 
-### HACS (empfohlen)
+### HACS (recommended)
 
-1. HACS → **Frontend** → Menü oben rechts → **Benutzerdefinierte Repositories**.
-2. URL eintragen: `https://github.com/aLimp86/powerloop-card`, Kategorie **Dashboard**.
-3. „PowerLoop Card“ installieren und Home Assistant neu laden (Browser-Cache leeren).
+1. HACS → **Frontend** → top-right menu → **Custom repositories**.
+2. URL: `https://github.com/aLimp86/powerloop-card`, category **Dashboard**.
+3. Install “PowerLoop Card” and reload Home Assistant (clear the browser cache).
 
-### Manuell
+### Manual
 
-1. `dist/powerloop-card.js` nach `config/www/powerloop-card.js` kopieren.
-2. Einstellungen → Dashboards → **Ressourcen** → Ressource hinzufügen:
+1. Copy `dist/powerloop-card.js` to `config/www/powerloop-card.js`.
+2. Settings → Dashboards → **Resources** → add a resource:
    - URL: `/local/powerloop-card.js`
-   - Typ: **JavaScript-Modul**
-3. Seite neu laden.
+   - Type: **JavaScript module**
+3. Reload the page.
 
-## Schnellstart
+## Quick start
 
 ```yaml
 type: custom:powerloop-card
@@ -48,69 +48,81 @@ soc: sensor.battery_soc
 max_power: 6000
 ```
 
-Danach im Dashboard-Editor auf **Bearbeiten** → die Karte öffnet den visuellen Editor mit allen Feldern.
+Then open the dashboard editor → **Edit**: the card offers a full visual editor.
 
 ![Editor](docs/editor.png)
 
-### Aus dem Energie-Dashboard übernehmen
+### Import from the Energy dashboard
 
-Ist das offizielle **Energie-Dashboard** eingerichtet, füllt der Button *„Aus Energie-Dashboard übernehmen“* im Editor automatisch:
+If the official **Energy dashboard** is set up, the *“Import from Energy dashboard”* button in the editor fills in:
 
-| Feld | Quelle im Energie-Dashboard |
+| Field | Source in the Energy dashboard |
 |---|---|
-| `price` | Netzbezug → Preis-Entität |
-| `feed_in_price` | Einspeisung → Preis-Entität |
-| `year.pv` | alle Solarquellen |
-| `year.buy` / `year.sell` | Netzbezug / Einspeisung |
-| `year.charge` / `year.discharge` | Batterie laden / entladen |
+| `price` | Grid import → price entity |
+| `feed_in_price` | Grid export → price entity |
+| `year.pv` | all solar sources |
+| `year.buy` / `year.sell` | grid import / export |
+| `year.charge` / `year.discharge` | battery charge / discharge |
 
-Übernommen wird nur, was noch **leer** ist – bereits gesetzte Entitäten bleiben unverändert, und der Editor zeigt danach genau an, was gesetzt wurde. Jedes Feld lässt sich weiterhin frei auf eine andere Entität zeigen.
+Only **empty** fields are filled – values you already set stay untouched, and the editor lists exactly what was imported. Every field can still point at a different entity afterwards.
 
-> Live-Leistungen (W) und der Ladezustand stehen nicht im Energie-Dashboard – dort liegen nur Energie-Zähler (kWh). Diese Felder bleiben darum bei dir.
+> Live power (W) and state of charge are not part of the Energy dashboard – it only knows energy meters (kWh). Those fields stay yours.
 
-## Konfiguration
+## Language
 
-Alle Felder sind optional, außer `pv` und `load`.
+The card ships with **German and English**. By default it follows the language of Home Assistant; per card you can override it:
 
-### Allgemein
+```yaml
+type: custom:powerloop-card
+language: en      # de | en  (omit to follow Home Assistant)
+```
 
-| Feld | Typ | Bedeutung |
+In the visual editor this is the **Language** field under *General*. Numbers and dates switch with it (`1.3 kW` vs `1,3 kW`), unless you set `locale` explicitly.
+
+## Configuration
+
+All fields are optional except `pv` and `load`.
+
+### General
+
+| Field | Type | Meaning |
 |---|---|---|
-| `title` / `subtitle` | Text | Überschrift der Karte |
-| `locale` | Text | Zahlenformat, Standard `de-DE` |
-| `show_periods` | Bool | Zeitraum-Schalter anzeigen (Standard `true`) |
+| `title` / `subtitle` | text | card heading |
+| `language` | `de` / `en` | UI language, defaults to Home Assistant |
+| `locale` | text | number format, e.g. `de-DE` (default: derived from the language) |
+| `show_periods` | bool | show the period switch (default `true`) |
 
-### Live-Leistung (W)
+### Live power (W)
 
-| Feld | Bedeutung |
+| Field | Meaning |
 |---|---|
-| `pv` | PV-Erzeugung |
-| `load` | Hausverbrauch |
-| `grid_import` / `grid_export` | Netzbezug / Einspeisung |
-| `battery` | Batterieleistung, vorzeichenbehaftet (laden positiv) |
-| `soc` | Batterie-Ladestand in % |
-| `sun` | Sonnenstand, z. B. `sun.sun` |
-| `max_power` | Obergrenze der Skala in W, Standard `6000` |
+| `pv` | PV generation |
+| `load` | house consumption |
+| `grid_import` / `grid_export` | grid import / export |
+| `battery` | battery power, signed (charging positive) |
+| `soc` | battery level in % |
+| `sun` | sun entity, e.g. `sun.sun` |
+| `max_power` | scale maximum in W, default `6000` |
 
-### Preise, Autarkie, Batterie
+### Prices, self-sufficiency, battery
 
-| Feld | Bedeutung |
+| Field | Meaning |
 |---|---|
-| `price` | Strompreis (Entität oder Zahl) |
-| `feed_in_price` | Einspeisevergütung (Entität oder Zahl) |
-| `autarky` / `self_consumption` | Autarkie / Selbstverbrauch in % |
-| `battery_capacity` | Kapazität in kWh (Zahl) |
-| `battery_status`, `charge_mode`, `backup_mode`, `winter_mode` | Status- und Modus-Entitäten |
-| `backup_soc`, `safety_soc`, `winter_reserve` | Reserven in % bzw. 0–1 |
+| `price` | electricity price (entity or number) |
+| `feed_in_price` | feed-in tariff (entity or number) |
+| `autarky` / `self_consumption` | self-sufficiency / self-consumption in % |
+| `battery_capacity` | capacity in kWh (number) |
+| `battery_status`, `charge_mode`, `backup_mode`, `winter_mode` | status and mode entities |
+| `backup_soc`, `safety_soc`, `winter_reserve` | reserves in % or 0–1 |
 
-### Tages- und Monatswerte (kWh)
+### Daily and monthly values (kWh)
 
-`day.pv`, `day.load`, `day.grid`, `day.feed`, `day.batt_discharge` sowie
+`day.pv`, `day.load`, `day.grid`, `day.feed`, `day.batt_discharge` and
 `month.pv`, `month.load`, `month.grid`, `month.feed`, `month.batt_charge`, `month.batt_discharge`.
 
-Fehlen sie, rechnet die Karte die Werte aus dem Verlauf deiner Live-Sensoren.
+If they are missing, the card derives the values from the history of your live sensors.
 
-### Jahresvergleich (Langzeitstatistiken)
+### Year comparison (long-term statistics)
 
 ```yaml
 year:
@@ -121,30 +133,30 @@ year:
   discharge: sensor.battery_discharge_total
 ```
 
-Diese Werte brauchen **Langzeitstatistiken** (Recorder). Ohne sie bleibt die Jahresansicht leer.
+These values need **long-term statistics** (recorder). Without them the year view stays empty.
 
-### Referenzwerte für Skalen
+### Reference values for scales
 
-`ref_day`, `ref_month`, `ref_year` legen die 100-%-Marke der Balken fest (kWh).
+`ref_day`, `ref_month`, `ref_year` set the 100 % mark of the bars (kWh).
 
-## Die weiteren Karten
+## The other cards
 
-Details, Kostenbilanz, Jahresvergleich als eigene Karte, Anlagendaten und Verbraucherliste liegen im optionalen Begleit-Repository:
+Details, cost balance, a standalone year comparison, plant data and the consumer list live in the optional companion repository:
 
 **→ [powerloop-extra](https://github.com/aLimp86/powerloop-extra)**
 
-Beide Pakete können parallel installiert werden; sie teilen sich keinen Code und stören sich nicht.
+Both packages can be installed side by side; they share no code and do not interfere.
 
-## Voraussetzungen und Grenzen
+## Requirements and limits
 
-- Home Assistant 2024.6 oder neuer (Sections-Ansicht).
-- Der Ring funktioniert mit reinen Live-Sensoren. Für Tag/Monat/Jahr sind Statistiken oder Tageszähler nötig.
-- Werte werden nur gelesen, die Karte schreibt nichts.
+- Home Assistant 2024.6 or newer (sections view).
+- The ring works with plain live sensors. Day/month/year need statistics or daily counters.
+- Values are read only, the card never writes.
 
-## Entwicklung
+## Development
 
-Der ausgelieferte Stand ist `dist/powerloop-card.js` – ein einzelnes ES-Modul ohne Abhängigkeiten, direkt als Dashboard-Ressource nutzbar.
+The shipped artefact is `dist/powerloop-card.js` – a single ES module with no dependencies, usable directly as a dashboard resource.
 
-## Lizenz
+## License
 
-MIT – siehe [LICENSE](LICENSE).
+MIT – see [LICENSE](LICENSE).

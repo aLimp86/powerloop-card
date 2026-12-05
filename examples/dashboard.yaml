@@ -1,14 +1,15 @@
-# Beispiel – nur der Energie-Ring.
-# Entitäten anpassen, dann als Dashboard-Ressource einbinden.
+# Example – the energy ring only.
+# Adjust the entities, then use it as a dashboard resource.
 
-title: Photovoltaik
+title: Photovoltaics
 views:
-  - title: Übersicht
+  - title: Overview
     path: pv
     cards:
       - type: custom:powerloop-card
-        title: Photovoltaik
-        subtitle: Beispielanlage
+        title: Photovoltaics
+        subtitle: Example plant
+        language: en
         pv: sensor.pv_power
         load: sensor.house_power
         grid_import: sensor.grid_import

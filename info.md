@@ -1,8 +1,10 @@
 # PowerLoop Card
 
-Ein animierter Energie-Ring für Home Assistant: PV, Batterie und Netz live – mit Zeitraum-Schalter für Tag, Monat und Jahr, Autarkie- und Selbstverbrauchsbögen sowie Kosten aus deinen Preisen.
+An animated energy ring for Home Assistant: PV, battery and grid live – with a period switch for day, month and year, self-sufficiency and self-consumption arcs, and cost figures from your prices.
 
-Eine Karte, ein Bundle, keine Abhängigkeiten. Alle Entitäten werden im visuellen Editor oder per YAML zugewiesen – inklusive Import aus dem Energie-Dashboard.
+One card, one bundle, no dependencies. Every entity is assigned in the visual editor or in YAML – including an import from the Energy dashboard.
+
+German and English are built in; the card follows your Home Assistant language or a per-card `language: de | en`.
 
 ![PowerLoop Card](docs/preview.png)
 
@@ -16,6 +18,6 @@ battery: sensor.battery_power
 soc: sensor.battery_soc
 ```
 
-Details, Kostenbilanz, Jahresvergleich, Anlagendaten und Verbraucherliste gibt es optional im Begleit-Repository [powerloop-extra](https://github.com/aLimp86/powerloop-extra).
+Details, cost balance, year comparison, plant data and the consumer list are available in the optional companion repository [powerloop-extra](https://github.com/aLimp86/powerloop-extra).
 
-Vollständige Dokumentation im [README](README.md).
+Full documentation in the [README](README.md).
