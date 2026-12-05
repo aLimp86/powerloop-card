@@ -1,4 +1,4 @@
-# Vollständiges Beispiel – PV-Dashboard mit allen sechs Karten.
+# Beispiel – nur der Energie-Ring.
 # Entitäten anpassen, dann als Dashboard-Ressource einbinden.
 
 title: Photovoltaik
@@ -43,72 +43,3 @@ views:
           sell: sensor.grid_export_total
           charge: sensor.battery_charge_total
           discharge: sensor.battery_discharge_total
-        pv_strings:
-          - name: String 1
-            entity: sensor.pv_string_1_power
-          - name: String 2
-            entity: sensor.pv_string_2_power
-        devices:
-          - name: Wärmepumpe
-            entity: sensor.heatpump_power
-            icon: mdi:heat-pump
-          - name: Waschmaschine
-            entity: sensor.washer_power
-            icon: mdi:washing-machine
-          - name: Trockner
-            entity: sensor.dryer_power
-            icon: mdi:tumble-dryer
-
-      - type: custom:powerloop-details-card
-        pv: sensor.pv_power
-        load: sensor.house_power
-        grid_import: sensor.grid_import
-        grid_export: sensor.grid_export
-        battery: sensor.battery_power
-        pv_strings:
-          - name: String 1
-            entity: sensor.pv_string_1_power
-          - name: String 2
-            entity: sensor.pv_string_2_power
-
-      - type: custom:powerloop-money-card
-        cost_saved_day: sensor.saved_today
-        cost_saved_month: sensor.saved_month
-        cost_saved_year: sensor.saved_year
-        cost_saved_total: sensor.saved_total
-        feed_in_day: sensor.feed_in_today
-        feed_in_month: sensor.feed_in_month
-        feed_in_year: sensor.feed_in_year
-        feed_in_total: sensor.feed_in_total
-
-      - type: custom:powerloop-year-card
-        year:
-          pv:
-            - sensor.pv_string_1_total
-            - sensor.pv_string_2_total
-          buy: sensor.grid_import_total
-          sell: sensor.grid_export_total
-          charge: sensor.battery_charge_total
-          discharge: sensor.battery_discharge_total
-          start_year: 2023
-
-      - type: custom:powerloop-tech-card
-        commissioned: "2023-09-25"
-        cost: 16681.65
-        strings: 2
-        pv_capacity_entity: sensor.pv_capacity
-        battery_capacity_entity: sensor.battery_capacity
-        inverter_power_entity: sensor.inverter_ac_power
-        inverter_model_entity: sensor.inverter_model
-        inverter_serial_entity: sensor.inverter_serial
-        battery_type_entity: sensor.battery_type
-        feed_limit_entity: sensor.feed_in_limit
-
-      - type: custom:powerloop-consumer-card
-        devices:
-          - name: Wärmepumpe
-            entity: sensor.heatpump_power
-            icon: mdi:heat-pump
-          - name: Waschmaschine
-            entity: sensor.washer_power
-            icon: mdi:washing-machine

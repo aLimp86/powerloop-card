@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v1.0.0
+ * PowerLoop Card v2.0.0
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '1.0.0';
+const VERSION = '2.0.0';
 const SRC = [{ n: 'PV', c: [255, 167, 38] }, { n: 'Batt', c: [38, 198, 162] }, { n: 'Netz', c: [77, 141, 255] }];
 let YC = null, YCP = null;
 const ICON = {
@@ -332,8 +332,7 @@ mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
 c = c || {};
-if (c.section) this._sec = c.section;
-if (!this._sec) this._sec = 'ring';
+this._sec = 'ring';
 this._c = c; this._mode = 'live'; this._ym = 'pv'; this._built = false; this._badBuilt = false; this._ids = null; this._sg = null; this._tr = { from: [0, 0, 0], t0: null };
 const sec = this._sec;
 this._invalid = !(sec === 'tech' || sec === 'cons' || (!!c.load && sec !== 'none'));
@@ -374,6 +373,7 @@ return '';
 };
 return {
 type: 'custom:powerloop-card',
+section: 'ring',
 pv: pick(['pv.*(power|leistung)', 'solar.*(power|leistung)', 'photovoltaic.*power', 'erzeugung.*(power|leistung)']),
 load: pick(['(load|verbrauch).*(power|leistung)', 'house.*power', 'home.*power', 'total.*power']),
 max_power: 6000
@@ -1890,20 +1890,32 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const ENT = { entity: {} };
 const ENT_SENSOR = { entity: { domain: ['sensor'] } };
 
+/* Build-Zeit-Konstante: 'core' (nur Ring) oder 'extra' (die weiteren Karten) */
+const PROFILE = 'core';
+
+/* Kartentyp -> Abschnitt, damit der Editor den richtigen Eintrag vorauswählt */
+const TYPE_SECTION = { 'custom:powerloop-card': 'ring', 'custom:rv-energy-card': 'ring' };
+
 /* defaults shown in the editor even when they are not part of the YAML */
 const DEFAULTS = { section: 'ring', locale: 'de-DE', show_periods: true, max_power: 6000 };
 
-const GROUPS = [
+const SECTIONS = PROFILE === 'core'
+  ? [{ value: 'ring', label: 'Ring (Live-Übersicht)' }]
+  : [
+    { value: 'details', label: 'Details (Verlaufsgrafen)' },
+    { value: 'money', label: 'Kosten- und Einspeisebilanz' },
+    { value: 'year', label: 'Jahresvergleich' },
+    { value: 'tech', label: 'Anlage (technische Daten)' },
+    { value: 'cons', label: 'Verbraucher (Geräteliste + Grafik)' }
+  ];
+
+/* Gruppen, die der reine Ring braucht (Ring nutzt Live-, Tages-, Monats- und Jahreswerte) */
+const CORE_IDS = ['general', 'live', 'price', 'day', 'month', 'battery', 'year', 'scale'];
+
+const ALL_GROUPS = [
   {
     id: 'general', title: 'Allgemein', open: true, fields: [
-      { k: 'section', label: 'Kartentyp', sel: { select: { mode: 'dropdown', options: [
-        { value: 'ring', label: 'Ring (Live-Übersicht)' },
-        { value: 'details', label: 'Details (Verlaufsgrafen)' },
-        { value: 'money', label: 'Kostenbilanz' },
-        { value: 'year', label: 'Jahresvergleich' },
-        { value: 'tech', label: 'Anlage (technische Daten)' },
-        { value: 'cons', label: 'Verbraucher (Geräteliste + Graph)' }
-      ] } } },
+      { k: 'section', label: 'Kartentyp', sel: { select: { mode: 'dropdown', options: SECTIONS } } },
       { k: 'title', label: 'Titel', sel: { text: {} } },
       { k: 'subtitle', label: 'Untertitel', sel: { text: {} } },
       { k: 'locale', label: 'Zahlenformat (Locale)', sel: { text: {} } },
@@ -2026,6 +2038,16 @@ const GROUPS = [
   }
 ];
 
+const GROUPS = ALL_GROUPS
+  .filter(g => PROFILE === 'extra' || CORE_IDS.indexOf(g.id) >= 0)
+  .map(g => (g.id !== 'general' || PROFILE === 'extra')
+    ? g
+    : Object.assign({}, g, { fields: g.fields.filter(f => f.k !== 'section') }));
+
+const EDITOR_HINT = PROFILE === 'core'
+  ? 'Weise die Entitäten deines Energie-Rings zu. Pflicht sind <b>PV-Erzeugung</b> und <b>Hausverbrauch</b>; alles andere ist optional und wird bei Bedarf ausgeblendet.'
+  : 'Weise die Entitäten deiner Anlage zu. Pflicht sind <b>PV-Erzeugung</b> und <b>Hausverbrauch</b>; alles andere ist optional und wird bei Bedarf ausgeblendet.';
+
 const EDITOR_CSS = `:host{display:block}
 .wrap{display:flex;flex-direction:column;gap:2px}
 .hint{font-size:12px;line-height:1.5;color:var(--secondary-text-color);padding:2px 2px 8px}
@@ -2072,6 +2094,10 @@ class PowerLoopCardEditor extends HTMLElement {
 
   setConfig(c) {
     this._config = clone(c);
+    if (!this._config.section && this._config.type) {
+      const byType = TYPE_SECTION[String(this._config.type)];
+      if (byType) this._config.section = byType;
+    }
     this._build();
   }
 
@@ -2248,13 +2274,13 @@ class PowerLoopCardEditor extends HTMLElement {
     const wanted = [
       ['price', importPrice, 'Strompreis'],
       ['feed_in_price', exportPrice, 'Einspeisevergütung'],
-      ['pv_total_entities', solar.length ? solar.slice() : null, 'PV-Gesamterzeugung'],
+      PROFILE === 'extra' ? ['pv_total_entities', solar.length ? solar.slice() : null, 'PV-Gesamterzeugung'] : null,
       ['year.pv', solar.length ? solar.slice() : null, 'Jahr · PV'],
       ['year.buy', gf.stat_energy_from, 'Jahr · Netzbezug'],
       ['year.sell', gt.stat_energy_to, 'Jahr · Einspeisung'],
       ['year.charge', battCharge, 'Jahr · Batterieladung'],
       ['year.discharge', battDischarge, 'Jahr · Batterieentladung']
-    ];
+    ].filter(Boolean);
 
     const c = clone(this._config);
     const done = [];
@@ -2297,7 +2323,7 @@ class PowerLoopCardEditor extends HTMLElement {
 
   _build() {
     this._built = true;
-    this.shadowRoot.innerHTML = '<style>' + EDITOR_CSS + '</style><div class="wrap"><div class="hint">Weise die Entitäten deiner Anlage zu. Pflicht sind <b>PV-Erzeugung</b> und <b>Hausverbrauch</b>; alles andere ist optional und wird bei Bedarf ausgeblendet.</div>'
+    this.shadowRoot.innerHTML = '<style>' + EDITOR_CSS + '</style><div class="wrap"><div class="hint">' + EDITOR_HINT + '</div>'
       + '<div class="imp"><button id="pl-imp" class="impbtn" type="button"><ha-icon icon="mdi:lightning-bolt"></ha-icon>Aus Energie-Dashboard übernehmen</button>'
       + '<div class="impmsg' + (this._impOk ? ' ok' : '') + '" id="pl-impmsg">' + (this._imp || 'Übernimmt PV-, Netz- und Batterie-Statistiken sowie Strom- und Einspeisepreise. Vorhandene Werte werden nicht überschrieben.') + '</div></div>'
       + '</div>';
@@ -2342,28 +2368,20 @@ if (!customElements.get('powerloop-card-editor')) customElements.define('powerlo
 
 const defineCard = (tag, sec) => {
 if (customElements.get(tag)) return;
-customElements.define(tag, class extends PowerLoopCard { constructor() { super(); this._sec = sec; } });
+customElements.define(tag, class extends PowerLoopCard {
+constructor() { super(); this._sec = sec; }
+static getStubConfig(hass) {
+const c = PowerLoopCard.getStubConfig(hass);
+c.type = 'custom:' + tag;
+c.section = sec;
+return c;
+}
+});
 };
 defineCard('powerloop-card', 'ring');
-defineCard('powerloop-details-card', 'details');
-defineCard('powerloop-money-card', 'money');
-defineCard('powerloop-year-card', 'year');
-defineCard('powerloop-tech-card', 'tech');
-defineCard('powerloop-consumer-card', 'cons');
-defineCard('rv-energy-card', 'ring');
-defineCard('rv-detail-card', 'details');
-defineCard('rv-money-card', 'money');
-defineCard('rv-year-card', 'year');
-defineCard('rv-tech-card', 'tech');
-defineCard('rv-consumer-card', 'cons');
 window.customCards = window.customCards || [];
 const DOC_URL = 'https://github.com/aLimp86/powerloop-card';
-[['powerloop-card', 'PowerLoop Card', 'Animierter Energie-Ring: PV, Batterie und Netz – live, Tag, Monat, Jahr', true],
-['powerloop-details-card', 'PowerLoop Details', 'Verlaufsgrafen für PV, Netz und Batterie', false],
-['powerloop-money-card', 'PowerLoop Kosten', 'Kosten- und Einspeisebilanz', false],
-['powerloop-year-card', 'PowerLoop Jahresvergleich', 'Monats- und Jahresvergleich aus Langzeitstatistiken', false],
-['powerloop-tech-card', 'PowerLoop Anlage', 'Technische Daten der Anlage', false],
-['powerloop-consumer-card', 'PowerLoop Verbraucher', 'Geräteliste mit eigenem Verbrauchsgrafen', false]].forEach(c => {
+[['powerloop-card', 'PowerLoop Card', 'Animierter Energie-Ring: PV, Batterie und Netz – live, Tag, Monat, Jahr', true]].forEach(c => {
 if (!window.customCards.some(x => x.type === c[0])) window.customCards.push({ type: c[0], name: c[1], description: c[2], preview: c[3], documentationURL: DOC_URL });
 });
 console.info('%c POWERLOOP %c v' + VERSION + ' ', 'background:#ffa726;color:#1a1a1a;font-weight:700;border-radius:4px 0 0 4px', 'background:#23242b;color:#e8e8ea;border-radius:0 4px 4px 0');
