@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0 – 2026-12-05
+
+Less work for Home Assistant, faster reloads.
+
+- **Browser cache:** the year figures are kept in `sessionStorage` for 15 minutes. A page reload no longer re-runs the statistics query – measured ~1.3 s faster until the year data is on screen.
+- **Lazy loading:** cards only request statistics when they are (almost) visible. A card that sits far down the dashboard or in a hidden tab waits until it is scrolled into view.
+- The ring's background preload follows the same rule.
+
 ## 2.3.0 – 2026-12-05
 
 Faster year view on the ring.
