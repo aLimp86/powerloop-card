@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0 – 2026-12-05
+
+Faster year view on the ring.
+
+- Switching to **Jahr** now only loads the current year instead of the whole history: about **1.9 s → 0.45 s** on a typical installation.
+- The year figures are fetched **in the background** about 1.5 s after the card is built, so the click is usually instant.
+- Results are cached for 15 minutes.
+- The year card and the “Gesamt” view of the cost card still load the full history, as before.
+
 ## 2.2.0 – 2026-12-05
 
 - **New:** the visual editor only offers the fields the selected card actually reads. A year card no longer asks for live sensors, the money card no longer asks for battery modes, and so on.

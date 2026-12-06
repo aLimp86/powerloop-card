@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v2.2.0
+ * PowerLoop Card v2.3.0
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 
 let LANG = 'de';
 const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "ÜBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GERÄTE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GRÖSSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERGÜTUNG": "FEED-IN TARIFF", "ERTRÄGE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERLÖS": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT · AUFTEILUNG DER LAST": "NOW · LOAD BREAKDOWN", "BEREIT": "IDLE", "RUHT": "IDLE", "LÄDT": "CHARGING", "LÄDT …": "CHARGING…", "ENTLÄDT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER WÄHLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN …": "LOADING DATA…", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "€/Jahr": "€/year", "€/JAHR": "€/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Vergütung (€)": "Cost & feed-in (€)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte für Skalen": "Reference values for scales", "Anlage (Kartentyp „Anlage“)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp „Verbraucher“)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Kartentyp": "Card type", "Ring (Live-Übersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Geräteliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "PV-Erzeugung": "PV generation", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Strompreis": "Electricity price", "Einspeisevergütung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batteriekapazität": "Battery capacity", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0–1)": "Winter reserve (0–1)", "Gespart – aktuell": "Saved – current", "Gespart – heute": "Saved – today", "Gespart – Monat": "Saved – month", "Gespart – Jahr": "Saved – year", "Gespart – gesamt": "Saved – total", "Vergütung – aktuell": "Feed-in – current", "Vergütung – heute": "Feed-in – today", "Vergütung – Monat": "Feed-in – month", "Vergütung – Jahr": "Feed-in – year", "Vergütung – gesamt": "Feed-in – total", "PV-Erzeugung – mehrere Statistik-IDs": "PV generation – several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazität (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung – Summe mehrerer Sensoren": "PV total – sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Gerät": "Device", "Eintrag": "entry", "Entität": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Einträge.": "No entries yet.", "Standardmäßig wird die Sprache von Home Assistant verwendet.": "Home Assistant’s language is used by default."};
@@ -670,7 +670,7 @@ if (this._mode === b.dataset.m) return;
 this._tr = { from: (this._tgt || [0, 0, 0]).slice(), t0: null };
 this._mode = b.dataset.m;
 R.querySelectorAll('#mseg button').forEach(x => x.classList.toggle('on', x === b));
-if (this._mode === 'year' && !this._Y) this._year();
+if (this._mode === 'year' && !this._Y) this._year(true);
 this._modeFade(); this._read(); this._ui(); this._mfHold();
 if (this._mode === 'day') this._cmpDay();
 }));
@@ -749,6 +749,7 @@ if (boxes.length) { this._cro = new ResizeObserver(() => { this._drawChart(); th
 this._h24();
 this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt();
 }
+if (sec === 'ring' && c.year && !this._Y) { clearTimeout(this._yt); this._yt = setTimeout(() => { if (this._h && this._c && !this._Y) this._year(true); }, 1500); }
 this._ch = {};
 if (sec === 'year' && !this._Y) { const ysE = R.getElementById('ys'); if (ysE) ysE.innerHTML = '<div class="st" style="grid-column:1/-1"><div class="l">JAHRESVERGLEICH</div><div class="v" style="font-size:15px;font-weight:500;color:var(--secondary-text-color)">Daten werden geladen \u2026</div></div>'; }
 if (this._d) this._ui();
@@ -1441,12 +1442,12 @@ box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
 this._h.callService('select', 'select_option', { entity_id: entId, option: b.dataset.v });
 }));
 }
-async _year() {
+async _year(quick) {
 this._yl = Date.now(); const c = this._c, y = c.year, h = this._h;
 const ids = [...y.pv, y.buy, y.sell, y.charge, y.discharge];
 try {
-const now = new Date(), s = new Date(y.start_year || 2023, 0, 1), Y0 = now.getFullYear(), cm = now.getMonth();
-const key = ids.join('|') + '|' + s.getFullYear();
+const now = new Date(), Y0 = now.getFullYear(), cm = now.getMonth(), s = quick ? new Date(Y0, 0, 1) : new Date(y.start_year || 2023, 0, 1);
+const key = ids.join('|') + '|' + s.getFullYear() + (quick ? '|q' : '');
 let r;
 if (YC && YC.key === key && Date.now() - YC.t < 15 * 60000) r = YC.r;
 else if (YCP && YCP.key === key) r = await YCP.p;
@@ -1486,7 +1487,8 @@ if (this._mode === 'year' || this._km === 'gesamt' || this._km === 'year') { set
 const yrs0 = Object.keys(out.pv.yr).map(Number).filter(z => z < Y).sort();
 if (this._cy === undefined || yrs0.indexOf(this._cy) < 0) this._cy = yrs0.indexOf(Y - 1) >= 0 ? Y - 1 : (yrs0.length ? yrs0[yrs0.length - 1] : Y - 1);
 this._yui();
-} catch (e) { /* Jahreswerte nicht verf\u00fcgbar */ }
+} catch (e) { this._yl = 0; }
+this._yq = !!quick;
 this._yg = 0;
 }
 _yui() {
