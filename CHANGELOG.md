@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.5.0 – 2026-12-08
+
+Far fewer entities needed.
+
+- **Costs, savings and feed-in revenue are calculated** from your power/energy values and the two prices. The fields `cost_saved_*` and `feed_in_*` are gone.
+- **Self-sufficiency and self-consumption are calculated** for live, day, month and year. The `autarky` / `self_consumption` entities are gone.
+- **Day and month figures come from the long-term statistics** when `year` is configured – `day.*` and `month.*` are now optional and only shown if you already use them.
+- The editor no longer asks for the sun entity (it uses `sun.sun` by default) and no longer offers `backup_soc` / `safety_soc`.
+- The plant card now calculates the payback from the statistics instead of needing `cost_saved_total` / `feed_in_total`.
+
 ## 2.4.0 – 2026-12-05
 
 Less work for Home Assistant, faster reloads.

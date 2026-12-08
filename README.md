@@ -83,6 +83,8 @@ In the visual editor this is the **Language** field under *General*. Numbers and
 
 All fields are optional except `pv` and `load`.
 
+> **Only what Home Assistant cannot know is asked for.** Costs, savings, feed-in revenue, self-sufficiency and self-consumption are calculated by the card from your power and energy values plus the two prices. Day and month figures come from the long-term statistics when `year` is configured – no extra daily/monthly counters needed.
+
 ### General
 
 | Field | Type | Meaning |
@@ -101,26 +103,29 @@ All fields are optional except `pv` and `load`.
 | `grid_import` / `grid_export` | grid import / export |
 | `battery` | battery power, signed (charging positive) |
 | `soc` | battery level in % |
-| `sun` | sun entity, e.g. `sun.sun` |
 | `max_power` | scale maximum in W, default `6000` |
 
-### Prices, self-sufficiency, battery
+### Prices and battery
 
 | Field | Meaning |
 |---|---|
 | `price` | electricity price (entity or number) |
 | `feed_in_price` | feed-in tariff (entity or number) |
-| `autarky` / `self_consumption` | self-sufficiency / self-consumption in % |
 | `battery_capacity` | capacity in kWh (number) |
 | `battery_status`, `charge_mode`, `backup_mode`, `winter_mode` | status and mode entities |
-| `backup_soc`, `safety_soc`, `winter_reserve` | reserves in % or 0–1 |
+| `winter_reserve` | winter reserve, 0–1 |
 
-### Daily and monthly values (kWh)
+### Daily and monthly values (kWh) – optional
 
-`day.pv`, `day.load`, `day.grid`, `day.feed`, `day.batt_discharge` and
-`month.pv`, `month.load`, `month.grid`, `month.feed`, `month.batt_charge`, `month.batt_discharge`.
+`day.*` and `month.*` are **not required**. If `year` is configured, the card derives today's and this month's values from the statistics. Only set them if you have your own counters:
 
-If they are missing, the card derives the values from the history of your live sensors.
+```yaml
+day:
+  pv: sensor.pv_today
+  grid: sensor.grid_import_today
+month:
+  pv: sensor.pv_month
+```
 
 ### Year comparison (long-term statistics)
 
@@ -133,7 +138,7 @@ year:
   discharge: sensor.battery_discharge_total
 ```
 
-These values need **long-term statistics** (recorder). Without them the year view stays empty.
+These values need **long-term statistics** (recorder). Without them the year view stays empty – and day/month are taken from your own counters instead.
 
 ### Reference values for scales
 
