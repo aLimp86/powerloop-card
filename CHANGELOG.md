@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1 – 2026-12-08
+
+- A plain number is now accepted everywhere a price is allowed (`price: 0.29`), also in the plant card.
+
 ## 2.5.0 – 2026-12-08
 
 Far fewer entities needed.
