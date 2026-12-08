@@ -1,23 +1,51 @@
 # PowerLoop Card
 
-**An animated energy ring for Home Assistant** – PV generation, battery and grid in a single card.
-Live, day, month and year: values, colours and scales shift smoothly while self-sufficiency and self-consumption run along the ring as arcs.
+**One click. Done.**
+PowerLoop reads the Energy dashboard you already filled in and configures itself – no entity picking, no YAML, no searching for sensors.
+
+```yaml
+type: custom:powerloop-card
+```
+
+That is the whole setup.
 
 ![PowerLoop Card](docs/preview.png)
 
-English and German are built in – the card follows your Home Assistant language, or you pick one per card.
-
 ---
+
+## One-click setup
+
+1. **Add the card.** It immediately picks up PV, grid and battery from your Energy dashboard – the ring shows live consumption and the energy mix right away.
+2. **Optional: one more click.** *“Aus Energie-Dashboard übernehmen”* in the editor adds electricity and feed-in prices, the year statistics and your consumers.
+3. **Done.** Everything else – costs, savings, self-sufficiency, day/month figures – is calculated by the card.
+
+No card in Home Assistant is faster to set up. If something is missing in your Energy dashboard, the editor tells you exactly what to add – and every value stays editable.
+
+![Editor](docs/editor.png)
+
+## What it calculates for you
+
+| Figure | Source |
+|---|---|
+| House consumption | from PV + grid + battery, if you have no sensor for it |
+| Grid import / export | from one signed sensor or two separate ones |
+| PV power | one total sensor **or** the sum of your strings |
+| Costs, savings, feed-in | your power/energy values × your prices |
+| Self-sufficiency, self-consumption | from the energy flows |
+| Day and month figures | from the long-term statistics |
+| Payback of the plant | from the statistics and the purchase price |
+
+Nothing is invented: without a price the card shows `–` instead of fake costs, and without statistics it simply leaves those views empty.
 
 ## Highlights
 
-- **Live ring** with a dot matrix: generation, battery and grid flow into the ring as animated particles.
-- **Self-sufficiency and self-consumption** as arcs, fed by your sensors or the daily values.
+- **Live ring** with a dot matrix: generation, battery and grid flow in as animated particles.
 - **Period switch**: Live · Day · Month · Year – one click, smooth transitions.
-- **Cost and feed-in** right in the ring, calculated from consumption and your prices.
-- **No dependencies**, no build step for users, every Home Assistant theme variable is respected.
-- **Visual editor** for every entity – YAML is optional.
-- **Import from the Energy dashboard**: one click pulls in everything that is configured there.
+- **Cost and feed-in** right in the ring.
+- **No dependencies**, no build step, every Home Assistant theme variable is respected.
+- **German and English**, following your Home Assistant language.
+- **Visual editor** with a status line: you see at a glance what is set, what is calculated and what is still missing.
+- **RESET** button to start over.
 
 ## Installation
 
@@ -25,107 +53,37 @@ English and German are built in – the card follows your Home Assistant languag
 
 1. HACS → **Frontend** → top-right menu → **Custom repositories**.
 2. URL: `https://github.com/aLimp86/powerloop-card`, category **Dashboard**.
-3. Install “PowerLoop Card” and reload Home Assistant (clear the browser cache).
+3. Install “PowerLoop Card”, reload Home Assistant and clear the browser cache.
 
 ### Manual
 
 1. Copy `dist/powerloop-card.js` to `config/www/powerloop-card.js`.
-2. Settings → Dashboards → **Resources** → add a resource:
+2. Settings → Dashboards → **Resources** → add:
    - URL: `/local/powerloop-card.js`
    - Type: **JavaScript module**
 3. Reload the page.
 
-## Quick start
-
-```yaml
-type: custom:powerloop-card
-pv: sensor.pv_power
-load: sensor.house_power
-grid_import: sensor.grid_import
-grid_export: sensor.grid_export
-battery: sensor.battery_power
-soc: sensor.battery_soc
-max_power: 6000
-```
-
-Then open the dashboard editor → **Edit**: the card offers a full visual editor. It only shows the fields the ring actually uses.
-
-![Editor](docs/editor.png)
-
-### Import from the Energy dashboard
-
-If the official **Energy dashboard** is set up, the *“Import from Energy dashboard”* button in the editor fills in:
-
-| Field | Source in the Energy dashboard |
-|---|---|
-| `price` | Grid import → price entity |
-| `feed_in_price` | Grid export → price entity |
-| `year.pv` | all solar sources |
-| `year.buy` / `year.sell` | grid import / export |
-| `year.charge` / `year.discharge` | battery charge / discharge |
-
-Only **empty** fields are filled – values you already set stay untouched, and the editor lists exactly what was imported. Every field can still point at a different entity afterwards.
-
-> Live power (W) and state of charge are not part of the Energy dashboard – it only knows energy meters (kWh). Those fields stay yours.
-
-## Language
-
-The card ships with **German and English**. By default it follows the language of Home Assistant; per card you can override it:
-
-```yaml
-type: custom:powerloop-card
-language: en      # de | en  (omit to follow Home Assistant)
-```
-
-In the visual editor this is the **Language** field under *General*. Numbers and dates switch with it (`1.3 kW` vs `1,3 kW`), unless you set `locale` explicitly.
-
 ## Configuration
 
-All fields are optional except `pv` and `load`.
-
-> **Only what Home Assistant cannot know is asked for.** Costs, savings, feed-in revenue, self-sufficiency and self-consumption are calculated by the card from your power and energy values plus the two prices. Day and month figures come from the long-term statistics when `year` is configured – no extra daily/monthly counters needed.
-
-### General
-
-| Field | Type | Meaning |
-|---|---|---|
-| `title` / `subtitle` | text | card heading |
-| `language` | `de` / `en` | UI language, defaults to Home Assistant |
-| `locale` | text | number format, e.g. `de-DE` (default: derived from the language) |
-| `show_periods` | bool | show the period switch (default `true`) |
+Everything is optional. The card works from the Energy dashboard alone – these fields are only for overriding individual values.
 
 ### Live power (W)
 
 | Field | Meaning |
 |---|---|
-| `pv` | PV generation |
-| `load` | house consumption |
-| `grid_import` / `grid_export` | grid import / export |
-| `battery` | battery power, signed (charging positive) |
+| `pv` | PV generation (total). If empty, the strings are summed |
+| `pv_strings` | list of `{ name, entity }` per string |
+| `load` | house consumption (calculated if empty) |
+| `grid` | grid power, signed (+ = import) |
+| `grid_import` / `grid_export` | alternative: two separate sensors |
+| `battery` | battery power, signed (+ = discharging) |
+| `battery_in` / `battery_out` | alternative: charging and discharging separately |
 | `soc` | battery level in % |
-| `max_power` | scale maximum in W, default `6000` |
+| `max_power` | ring scale in W – empty = from plant size or observed peak |
 
-### Prices and battery
+### Prices
 
-| Field | Meaning |
-|---|---|
-| `price` | electricity price (entity or number) |
-| `feed_in_price` | feed-in tariff (entity or number) |
-| `battery_capacity` | capacity in kWh (number) |
-| `battery_status`, `charge_mode`, `backup_mode`, `winter_mode` | status and mode entities |
-| `winter_reserve` | winter reserve, 0–1 |
-
-### Daily and monthly values (kWh) – optional
-
-`day.*` and `month.*` are **not required**. If `year` is configured, the card derives today's and this month's values from the statistics. Only set them if you have your own counters:
-
-```yaml
-day:
-  pv: sensor.pv_today
-  grid: sensor.grid_import_today
-month:
-  pv: sensor.pv_month
-```
+`price` and `feed_in_price` – an entity **or** a plain number.
 
 ### Year comparison (long-term statistics)
 
@@ -138,29 +96,47 @@ year:
   discharge: sensor.battery_discharge_total
 ```
 
-These values need **long-term statistics** (recorder). Without them the year view stays empty – and day/month are taken from your own counters instead.
+Feeds the year view and – automatically – the day and month figures. The import button fills all five from the Energy dashboard.
 
-### Reference values for scales
+### Daily and monthly values
 
-`ref_day`, `ref_month`, `ref_year` set the 100 % mark of the bars (kWh).
+Only needed if you have your own counters; otherwise they come from the statistics.
+
+```yaml
+day:
+  pv: sensor.pv_today
+  grid: sensor.grid_import_today
+```
+
+### Plant, consumers, scales
+
+- `devices` – list of consumers for the “main consumer” tile
+- `battery_capacity`, `winter_mode`, `winter_reserve` – for the charge-time estimate
+- `ref_day`, `ref_month`, `ref_year` – optional reference values for the arc; without them the best day/month/year is used
+
+## Language
+
+German and English are built in, following your Home Assistant language. Override per card:
+
+```yaml
+type: custom:powerloop-card
+language: en      # de | en
+```
 
 ## The other cards
 
-Details, cost balance, a standalone year comparison, plant data and the consumer list live in the optional companion repository:
+Details, cost balance, year comparison as its own card, plant data and the consumer list live in the optional companion repository:
 
 **→ [powerloop-extra](https://github.com/aLimp86/powerloop-extra)**
 
-Both packages can be installed side by side; they share no code and do not interfere.
+Both packages can be installed side by side.
 
 ## Requirements and limits
 
 - Home Assistant 2024.6 or newer (sections view).
-- The ring works with plain live sensors. Day/month/year need statistics or daily counters.
+- An Energy dashboard is recommended, not required – the card also runs on plain sensors.
+- Day/month/year need long-term statistics (recorder). Without them those views stay empty.
 - Values are read only, the card never writes.
-
-## Development
-
-The shipped artefact is `dist/powerloop-card.js` – a single ES module with no dependencies, usable directly as a dashboard resource.
 
 ## License
 

@@ -1,100 +1,90 @@
 # Changelog
 
+## 3.0.0 – 2026-12-10
+
+**Milestone: every card configures itself from your Home Assistant Energy dashboard.**
+
+### One-click setup
+
+- Add the card and it immediately picks up **PV, grid and battery** from the Energy dashboard – live consumption and the energy mix work without any configuration.
+- One button in the editor adds **prices, year statistics and consumers**. Everything else is calculated.
+- The editor now shows a **status line** with a chip per category: what is set, what is calculated, what is still missing. A red chip only appears after an import and only for categories the current card actually uses.
+- **RESET** button next to the import button: clears all entities but keeps title, subtitle, language and layout settings.
+
+### Calculated instead of configured
+
+- House consumption is derived from PV + grid + battery when no sensor exists.
+- Grid import/export from one signed sensor or two separate ones.
+- PV power from one total sensor **or** the sum of the strings.
+- Costs, savings, feed-in and self-sufficiency from your values and prices.
+- Day and month figures from the long-term statistics, so no daily/monthly counters are needed.
+- Payback of the plant from the statistics.
+
+### Fewer assumptions
+
+- No more invented prices (0,29 / 0,08 €/kWh) – without a price the card shows `–`.
+- No more invented battery capacity (8,8 kWh) for the charge-time estimate.
+- Ring scale: configured value → plant size → observed peak.
+- Arc references: best day of the month, best month, best year – from your own data.
+- The start year defaults to “current year − 3” instead of a fixed 2023.
+
+### Fixed
+
+- Details card: the chart is drawn from the strings and the signed grid sensor when no totals are configured; “yield today” and “grid today” come from the statistics.
+- Import mapping: `grid` was assigned to the wrong group and skipped for details and cost cards.
+- Values below 10 kWh show one decimal (0,3 kWh instead of 0).
+
+### Editor
+
+- Chips and import button centred, RESET in red.
+- Optional groups are marked and every group has a one-line explanation.
+- All groups start collapsed; only categories that still need configuration open.
+
 ## 2.8.0 – 2026-12-09
 
-Battery: one signed sensor or two.
-
-- The live group now offers **Batterieleistung (Vorzeichen)**, **Batterie laden (W)** and **Batterie entladen (W)**. Set either the signed one or the two split ones – the card calculates `discharge − charge` itself.
-- **Import fix:** the Energy dashboard import now only fills fields the current card actually shows. Values that do not belong to the card are reported instead of being written invisibly.
-- If a card uses none of the imported values (e.g. the consumer card), the editor says so.
-- Editor hints make clear that day/month/year need **kWh counters** – a power sensor (W) alone has no energy history.
+- Battery: one signed sensor or two split ones (charge/discharge).
+- Import only fills fields the current card shows and reports the rest.
 
 ## 2.7.0 – 2026-12-08
 
-Fewer entities again: the grid values are derived when they are missing.
-
-- If neither `grid_import` nor `grid_export` is set, the card calculates them from `load − pv − battery`. The ring, autarky and costs then work with just **PV, load and battery**.
-- Real grid sensors are still used when present – they are more accurate.
-
-### Minimum setup
-
-```yaml
-type: custom:powerloop-card
-pv: sensor.pv_power
-load: sensor.house_power
-battery: sensor.battery_power
-price: 0.29
-year:
-  pv: [sensor.pv_total]
-  buy: sensor.grid_import_total
-```
+- Grid import/export derived from `load − pv − battery` when neither is configured.
 
 ## 2.6.1 – 2026-12-08
 
-- The saved-cost calculation now also includes the energy discharged from the battery, not only the PV energy used directly. Applies to live, day, month, year and the payback.
+- Saved costs include the energy discharged from the battery.
 
 ## 2.6.0 – 2026-12-08
 
-The visual editor explains itself.
-
-- Every group now has a one-line note: what it is for and whether it is needed.
-- Groups that are entirely optional are marked **“(optional)”** in the title.
-- The top hint names the two required fields and lists what the card calculates on its own – so it is clear which entities you can skip.
-- German and English.
+- Editor explains each group and marks optional ones.
 
 ## 2.5.1 – 2026-12-08
 
-- A plain number is now accepted everywhere a price is allowed (`price: 0.29`), also in the plant card.
+- Plain numbers are accepted for prices.
 
 ## 2.5.0 – 2026-12-08
 
-Far fewer entities needed.
-
-- **Costs, savings and feed-in revenue are calculated** from your power/energy values and the two prices. The fields `cost_saved_*` and `feed_in_*` are gone.
-- **Self-sufficiency and self-consumption are calculated** for live, day, month and year. The `autarky` / `self_consumption` entities are gone.
-- **Day and month figures come from the long-term statistics** when `year` is configured – `day.*` and `month.*` are now optional and only shown if you already use them.
-- The editor no longer asks for the sun entity (it uses `sun.sun` by default) and no longer offers `backup_soc` / `safety_soc`.
-- The plant card now calculates the payback from the statistics instead of needing `cost_saved_total` / `feed_in_total`.
+- Costs, savings, self-sufficiency and day/month figures are calculated instead of configured.
 
 ## 2.4.0 – 2026-12-05
 
-Less work for Home Assistant, faster reloads.
-
-- **Browser cache:** the year figures are kept in `sessionStorage` for 15 minutes. A page reload no longer re-runs the statistics query – measured ~1.3 s faster until the year data is on screen.
-- **Lazy loading:** cards only request statistics when they are (almost) visible. A card that sits far down the dashboard or in a hidden tab waits until it is scrolled into view.
-- The ring's background preload follows the same rule.
+- Year data cached in the browser, statistics loaded only when the card is visible.
 
 ## 2.3.0 – 2026-12-05
 
-Faster year view on the ring.
-
-- Switching to **Jahr** now only loads the current year instead of the whole history: about **1.9 s → 0.45 s** on a typical installation.
-- The year figures are fetched **in the background** about 1.5 s after the card is built, so the click is usually instant.
-- Results are cached for 15 minutes.
-- The year card and the “Gesamt” view of the cost card still load the full history, as before.
+- Year view loads only the current year and prefetches in the background.
 
 ## 2.2.0 – 2026-12-05
 
-- **New:** the visual editor only offers the fields the selected card actually reads. A year card no longer asks for live sensors, the money card no longer asks for battery modes, and so on.
-- Switching the **card type** re-filters the field list immediately. Hidden values stay in your config – nothing is deleted.
-- Removed the two fields that no card ever displayed (`backup_soc`, `safety_soc`).
-- The ring now also offers the **Kosten & Vergütung** fields (used by the “saved” and “grid cost” tiles) and the **main consumers** list (used by the “main consumer” tile).
+- The editor only asks for the fields the selected card actually uses.
 
 ## 2.1.0 – 2026-12-05
 
-- **New:** language switch – German and English, following the Home Assistant language by default, overridable per card with `language: de | en`. Numbers and dates follow the language.
-- **New:** the visual editor has a **Language** field.
-- The whole editor is translated as well.
+- German/English language switch.
 
 ## 2.0.0 – 2026-12-05
 
-Split into two packages. This repository now holds only the energy ring.
-
-- **New:** import from the official Energy dashboard (`energy/get_prefs`) – PV, grid and battery statistics plus electricity and feed-in prices. Never overwrites values you set, and lists what was imported.
-- **Removed:** details, cost, year comparison, plant and consumers – now in the optional [powerloop-extra](https://github.com/aLimp86/powerloop-extra) repository.
-- The editor only shows the fields the ring needs.
-- Bugfix: the cost calculation in the ring was replaced by an error card after a short while.
+- Split into two packages: this repository holds only the energy ring.
 
 ## 1.0.0 – 2026-12-05
 
-First release with six cards in one bundle.
+- First release.

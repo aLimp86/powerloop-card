@@ -1,13 +1,13 @@
 /*!
- * PowerLoop Card v2.8.0
+ * PowerLoop Card v3.0.0
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '2.8.0';
+const VERSION = '3.0.0';
 
 let LANG = 'de';
-const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "ÜBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GERÄTE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GRÖSSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERGÜTUNG": "FEED-IN TARIFF", "ERTRÄGE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERLÖS": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT · AUFTEILUNG DER LAST": "NOW · LOAD BREAKDOWN", "BEREIT": "IDLE", "RUHT": "IDLE", "LÄDT": "CHARGING", "LÄDT …": "CHARGING…", "ENTLÄDT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER WÄHLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN …": "LOADING DATA…", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "€/Jahr": "€/year", "€/JAHR": "€/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Vergütung (€)": "Cost & feed-in (€)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte für Skalen": "Reference values for scales", "Anlage (Kartentyp „Anlage“)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp „Verbraucher“)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Zähler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Zähler)": "Battery discharge (kWh counter)", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Zähler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte für Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung – Titel, Sprache und der Zeitraum-Schalter.": "Display only – title, language and the period switch.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird für Kosten, Ersparnis und Vergütung gebraucht – Zahl oder Entität.": "Used for cost, savings and feed-in – a number or an entity.", "Nur nötig, wenn du eigene Tageszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur nötig, wenn du eigene Monatszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazität für Ladezeit und Winter-Reserve. Status und Modi gelten nur für die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional – leere Felder werden ausgeblendet.": "Everything optional – empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional – der Ring zeigt den größten Verbraucher, die Verbraucherkarte alle.": "Optional – the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-Übersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Geräteliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "PV-Erzeugung": "PV generation", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Strompreis": "Electricity price", "Einspeisevergütung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batteriekapazität": "Battery capacity", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0–1)": "Winter reserve (0–1)", "Gespart – aktuell": "Saved – current", "Gespart – heute": "Saved – today", "Gespart – Monat": "Saved – month", "Gespart – Jahr": "Saved – year", "Gespart – gesamt": "Saved – total", "Vergütung – aktuell": "Feed-in – current", "Vergütung – heute": "Feed-in – today", "Vergütung – Monat": "Feed-in – month", "Vergütung – Jahr": "Feed-in – year", "Vergütung – gesamt": "Feed-in – total", "PV-Erzeugung – mehrere Statistik-IDs": "PV generation – several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazität (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung – Summe mehrerer Sensoren": "PV total – sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Gerät": "Device", "Eintrag": "entry", "Entität": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Einträge.": "No entries yet.", "Standardmäßig wird die Sprache von Home Assistant verwendet.": "Home Assistant’s language is used by default."};
+const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "ÜBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GERÄTE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GRÖSSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERGÜTUNG": "FEED-IN TARIFF", "ERTRÄGE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERLÖS": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT · AUFTEILUNG DER LAST": "NOW · LOAD BREAKDOWN", "BEREIT": "IDLE", "RUHT": "IDLE", "LÄDT": "CHARGING", "LÄDT …": "CHARGING…", "ENTLÄDT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER WÄHLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN …": "LOADING DATA…", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "€/Jahr": "€/year", "€/JAHR": "€/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Vergütung (€)": "Cost & feed-in (€)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte für Skalen": "Reference values for scales", "Anlage (Kartentyp „Anlage“)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp „Verbraucher“)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Zähler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Zähler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazität": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Zähler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard – die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard – the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard – bitte im Feld „Hausverbrauch“ selbst auswählen.": "House consumption is not part of the Energy dashboard – please pick it in the “House consumption” field.", "PV wird aus den Strings summiert – ein eigener Gesamtsensor ist nicht nötig.": "PV is summed from the strings – no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte für Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung – Titel, Sprache und der Zeitraum-Schalter.": "Display only – title, language and the period switch.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird für Kosten, Ersparnis und Vergütung gebraucht – Zahl oder Entität. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in – a number or an entity. Without a price the card shows no cost figures.", "Nur nötig, wenn du eigene Tageszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur nötig, wenn du eigene Monatszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazität für Ladezeit und Winter-Reserve. Status und Modi gelten nur für die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional – leere Felder werden ausgeblendet.": "Everything optional – empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional – der Ring zeigt den größten Verbraucher, die Verbraucherkarte alle.": "Optional – the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-Übersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Geräteliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeisevergütung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0–1)": "Winter reserve (0–1)", "Gespart – aktuell": "Saved – current", "Gespart – heute": "Saved – today", "Gespart – Monat": "Saved – month", "Gespart – Jahr": "Saved – year", "Gespart – gesamt": "Saved – total", "Vergütung – aktuell": "Feed-in – current", "Vergütung – heute": "Feed-in – today", "Vergütung – Monat": "Feed-in – month", "Vergütung – Jahr": "Feed-in – year", "Vergütung – gesamt": "Feed-in – total", "PV-Erzeugung – mehrere Statistik-IDs": "PV generation – several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazität (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung – Summe mehrerer Sensoren": "PV total – sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Gerät": "Device", "Eintrag": "entry", "Entität": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Einträge.": "No entries yet.", "Standardmäßig wird die Sprache von Home Assistant verwendet.": "Home Assistant’s language is used by default."};
 const EN_LC = {};
 Object.keys(EN).forEach(k => { EN_LC[k.toLowerCase()] = EN[k]; });
 const RULES = [
@@ -63,7 +63,7 @@ if (own === 'de' || own === 'en') return own;
 let hl = '';
 try { hl = String((hass && hass.locale && hass.locale.language) || (hass && hass.language) || '').toLowerCase(); } catch (e) {}
 if (hl) return hl.indexOf('de') === 0 ? 'de' : 'en';
-return 'de';
+return 'en';
 }
 function installTr(el) {
 if (!el || !el.shadowRoot || el.__tr) return;
@@ -409,10 +409,13 @@ c = c || {};
 LANG = resolveLang(c, this._h);
 this.__lang = LANG;
 this._sec = 'ring';
-this._c = c; this._mode = 'live'; this._ym = 'pv'; this._built = false; this._badBuilt = false; this._yerr = false; this._yl = 0; this._ids = null; this._sg = null; this._tr = { from: [0, 0, 0], t0: null };
+this._c = c; this._mode = 'live'; this._ym = 'pv'; this._built = false; this._badBuilt = false; this._pmax = 0; this._mp = 0; this._yerr = false; this._yl = 0; this._ids = null; this._sg = null; this._tr = { from: [0, 0, 0], t0: null };
 const sec = this._sec;
-this._invalid = !(sec === 'tech' || sec === 'cons' || (!!c.load && sec !== 'none'));
+const hasGrid = !!(c.grid || c.grid_import || c.grid_export);
+const hasPv = !!c.pv || (Array.isArray(c.pv_strings) && c.pv_strings.length > 0);
+this._invalid = !(sec === 'tech' || sec === 'cons' || (sec !== 'none' && (!!c.load || (hasPv && hasGrid))));
 if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+this._autoMini();
 if (this._invalid) this._renderInvalid();
 else if (this._h) this.hass = this._h;
 }
@@ -422,6 +425,7 @@ LANG = resolveLang(this._c, h);
 this.__lang = LANG;
 if (!this._c) return;
 if (!this._seen) this._watchSeen();
+this._autoMini();
 if (this._invalid) { if (!this._badBuilt) this._renderInvalid(); return; }
 if (!this._built) this._build();
 if (!this._ids) this._ids = [...new Set(JSON.stringify(this._c).match(/[a-z_]+\.[a-z0-9_]+/g) || [])];
@@ -445,24 +449,32 @@ this.shadowRoot.innerHTML = '<style>' + CSS + '</style><ha-card><div class="cnt"
  + '</div></div></ha-card>';
 }
 static getStubConfig(hass) {
-const ids = hass && hass.states ? Object.keys(hass.states) : [];
-const pick = pats => {
-for (const p of pats) { const re = new RegExp(p, 'i'); const hit = ids.find(id => re.test(id) && !/energy|kwh|total_increasing/i.test(id)); if (hit) return hit; }
-return '';
-};
-return {
-type: 'custom:powerloop-card',
-section: 'ring',
-pv: pick(['pv.*(power|leistung)', 'solar.*(power|leistung)', 'photovoltaic.*power', 'erzeugung.*(power|leistung)']),
-load: pick(['(load|verbrauch).*(power|leistung)', 'house.*power', 'home.*power', 'total.*power']),
-max_power: 6000
-};
+return {};
 }
 static getConfigElement() { return document.createElement('powerloop-card-editor'); }
 getConfigElement() { return document.createElement('powerloop-card-editor'); }
 getCardSize() { const s = this._sec || 'ring'; return s === 'details' ? 12 : 10; }
 connectedCallback() { if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) this._reObserve(); this._watchSeen(); }
 disconnectedCallback() { this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); }
+_autoMini() {
+if (this._autoTried || !this._h || !this._c) return;
+if (this._c._auto !== true) return;
+const keys = ['pv', 'pv_strings', 'load', 'grid', 'grid_import', 'grid_export', 'battery', 'battery_in', 'battery_out', 'soc', 'year', 'price', 'feed_in_price', 'devices', 'day', 'month'];
+for (let i = 0; i < keys.length; i++) if (this._c[keys[i]] !== undefined) return;
+this._autoTried = true;
+this._h.callWS({ type: 'energy/get_prefs' }).then(prefs => {
+const src = (prefs && prefs.energy_sources) || [];
+const mini = {};
+const solar = src.filter(s => s.type === 'solar' && s.stat_rate);
+if (solar.length) mini.pv_strings = solar.map((s, i) => ({ name: 'String ' + (i + 1), entity: s.stat_rate }));
+const grid = src.find(s => s.type === 'grid');
+if (grid && grid.stat_rate) mini.grid = grid.stat_rate;
+const batt = src.find(s => s.type === 'battery');
+if (batt && batt.stat_rate) mini.battery = batt.stat_rate;
+if (!Object.keys(mini).length) return;
+this.setConfig(Object.assign({}, this._c, mini));
+}).catch(() => {});
+}
 _watchSeen() {
 if (this._seen || this._vo) return;
 if (typeof IntersectionObserver === 'undefined') { this._seen = true; return; }
@@ -473,6 +485,7 @@ _wake() {
 const c = this._c; if (!c || !this._h || !c.year || this._Y) return;
 const sec = this._sec || 'ring';
 if (sec === 'year' || sec === 'tech') this._year();
+else if (sec === 'details') this._year(true);
 else if (sec === 'ring' && !this._yerr) { clearTimeout(this._yt); this._yt = setTimeout(() => { this._yt = 0; if (this._h && this._c && !this._Y && !this._yerr) this._year(true); }, 1200); }
 }
 _reObserve() {
@@ -491,7 +504,7 @@ this._raf = requestAnimationFrame(f);
 }
 _f(v, d) { return v.toLocaleString(this._loc(), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
 _pw(v) { return v >= 1000 ? this._f(v / 1000, 1) + '<small>kW</small>' : this._f(v, 0) + '<small>W</small>'; }
-_en(v, yr) { return Math.abs(v) >= 1000 ? this._f(v / 1000, yr ? 2 : 0) + '<small>MWh</small>' : this._f(v, 0) + '<small>kWh</small>'; }
+_en(v, yr) { return Math.abs(v) >= 1000 ? this._f(v / 1000, yr ? 2 : 0) + '<small>MWh</small>' : this._f(v, Math.abs(v) < 10 ? 1 : 0) + '<small>kWh</small>'; }
 _rgba(c, a) {
 return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
 }
@@ -771,10 +784,13 @@ if (this._d) this._ui();
 _read() {
 const c = this._c, n = e => { if (typeof e === 'number') return e; const s = e && this._h.states[e]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
 const d = c.day || (this._dmd || {}), m = c.month || (this._dmm || {});
-const pv = n(c.pv), L = n(c.load), bp = c.battery ? n(c.battery) : (n(c.battery_out) - n(c.battery_in));
+const pv = (c.pv && this._h.states[c.pv]) ? n(c.pv) : (c.pv_strings || []).reduce((a, s) => a + n(s && s.entity), 0);
+const bp = c.battery ? n(c.battery) : (n(c.battery_out) - n(c.battery_in));
 const C = Math.max(0, -bp), D = Math.max(0, bp);
+let L = n(c.load);
 let B = n(c.grid_import), E = n(c.grid_export);
-if (!c.grid_import && !c.grid_export) { const net = L - pv - bp; if (net >= 0) { B = net; E = 0; } else { B = 0; E = -net; } }
+if (!c.grid_import && !c.grid_export) { const gn = c.grid ? n(c.grid) : (c.load ? (L - pv - bp) : 0); if (gn >= 0) { B = gn; E = 0; } else { B = 0; E = -gn; } }
+if (!c.load) L = Math.max(0, pv + B - E + D - C);
 const tw = x => x < 20 ? 0 : x, tk = x => x < 0.05 ? 0 : x;
 const live = [tw(Math.max(0, pv - E - C)), tw(D), tw(B)];
 const Lc = live[0] + live[1] + live[2];
@@ -785,7 +801,9 @@ const month = [tk(Math.max(0, mPv - mF - mChg)), tk(mDis), tk(mG)];
 const Yv = this._Y, ytd = k => (Yv && Yv[k] ? Yv[k].ytd : 0);
 const yPv = ytd('pv'), yBuy = ytd('buy'), ySell = ytd('sell'), yLoad = ytd('load'), yChg = Yv ? (Yv.__chg || 0) : 0, yDis = Yv ? (Yv.__dis || 0) : 0;
 const year = [tk(Math.max(0, yPv - ySell - yChg)), tk(yDis), tk(yBuy)];
-const pr = n(c.price) || 0.29, fv = n(c.feed_in_price) || 0.08;
+const pr = n(c.price), fv = n(c.feed_in_price);
+this._pmax = Math.max(this._pmax || 0, pv);
+this._mp = Math.max(1, c.max_power || n(c.pv_capacity_entity) || this._pmax || 1000);
 const ySum = k => { const Q = this._Y; if (!Q || !Q[k]) return 0; const q = Q[k]; let t = 0; for (let i = 0; i < 12; i++) t += q.m2[i] || 0; Object.keys(q.yr).forEach(y => { const a = q.yr[y].m; for (let i = 0; i < 12; i++) t += a[i] || 0; }); return t; };
 const dChg = n(c.battery_charge) || n(d.batt_charge);
 const dDis = n(d.batt_discharge);
@@ -793,7 +811,7 @@ const svNow = Math.max(0, pv - E - C + D) / 1000 * pr, svDay = Math.max(0, n(d.p
 const svMon = Math.max(0, mPv - mF - mChg + mDis) * pr, svYear = Math.max(0, yPv - ySell - yChg + yDis) * pr;
 const svTot = Math.max(0, ySum('pv') - ySum('sell') - ySum('charge') + ySum('discharge')) * pr;
 const feNow = Math.max(0, E) / 1000 * fv, feDay = Fd * fv, feMon = mF * fv, feYear = ySell * fv, feTot = ySum('sell') * fv;
-this._d = { pv, L, Lc, B, E, C, D, live, day, month, year, Ld, Dd, Bd, Fd, price: pr, fv: fv, aut: n(c.autarky), self: n(c.self_consumption), mL, mG, mF, mPv, mChg, mDis, yPv, yBuy, ySell, yChg, yLoad, yDis, soc: n(c.soc), pvDay: n(d.pv),
+this._d = { pv, L, Lc, B, E, C, D, live, day, month, year, Ld, Dd, Bd, Fd, price: pr, fv: fv, hasPrice: pr > 0, hasFeed: fv > 0, aut: n(c.autarky), self: n(c.self_consumption), mL, mG, mF, mPv, mChg, mDis, yPv, yBuy, ySell, yChg, yLoad, yDis, soc: n(c.soc), pvDay: n(d.pv),
 bChg: n(c.battery_charge), bDis: n(c.battery_discharge), bbs: n(c.backup_soc), bsf: n(c.safety_soc),
 svTot: svTot, svNow: svNow, svDay: svDay, svMon: svMon, svYear: svYear,
 feTot: feTot, feNow: feNow, feDay: feDay, feMon: feMon, feYear: feYear,
@@ -864,10 +882,9 @@ const bAct = d.C > 40 ? d.C : (d.D > 40 ? d.D : 0);
 set('a5l', 'BATTERIE (' + f(socV, 0) + '%)');
 set('a5', this._pw(bAct)); set('a5s', d.C > 40 ? 'Lädt' : (d.D > 40 ? 'Entlädt' : 'Ruht'));
 set('a7', this._pw(d.Lc));
-const grd = v => v < 40 ? '#ef5350' : v < 70 ? '#ffa726' : '#26a69a';
 const kq = (id, v) => {
 set(id, f(v, 0) + '<small>%</small>');
-const e = R.getElementById(id); if (e) e.style.color = grd(v);
+const e = R.getElementById(id); if (e) e.style.color = id === 'k2' ? '#26a69a' : '#ef5350';
 };
 const per = live ? 'JETZT' : (mode === 'month' ? 'MONAT' : (mode === 'year' ? 'JAHR' : 'HEUTE'));
 const ptwS = R.getElementById('ptw'); if (ptwS) ptwS.className = 'ptabwrap ' + (this._ptab || 'all');
@@ -902,12 +919,12 @@ if (mode === 'day' && this._d24) {
 if (isFinite(this._d24.saved)) { const dd = (sdSv || 0) - this._d24.saved; if (Math.abs(dd) > 0.01) sdDir = dd > 0 ? 1 : -1; }
 if (!sdFeedWins && isFinite(this._d24.cost)) { const dc = sdCost - this._d24.cost; if (Math.abs(dc) > 0.01) sdCDir = dc > 0 ? 1 : -1; }
 }
-set('sdL', sdF(sdSv || 0) + tri(sdDir, sdDir > 0));
+set('sdL', d.hasPrice ? (sdF(sdSv || 0) + tri(sdDir, sdDir > 0)) : '\u2013');
 set('sdRl', sdFeedWins ? 'VERG\u00dcTUNG' : 'NETZKOSTEN');
-set('sdR', sdF(sdFeedWins ? sdFee : sdCost) + (sdFeedWins ? '' : tri(sdCDir, sdCDir < 0)));
+set('sdR', (!d.hasPrice && !d.hasFeed) ? '\u2013' : (sdF(sdFeedWins ? sdFee : sdCost) + (sdFeedWins ? '' : tri(sdCDir, sdCDir < 0))));
 const sdLe = R.getElementById('sdL'); if (sdLe) sdLe.style.color = sdSv > 0.004 ? '#66bb6a' : '';
 const sdRe = R.getElementById('sdR'); if (sdRe) sdRe.style.color = sdFeedWins ? (sdFee > 0.004 ? '#66bb6a' : '') : (sdCost > 0.004 ? '#ef5350' : '');
-const maxP = Math.max(1, c.max_power || 6000);
+const maxP = this._mp || 1000;
 const pvP = Math.max(0, d.pv), nzI = Math.max(0, d.B), nzE = Math.max(0, d.E), nzV = Math.max(nzI, nzE);
 set('pvBig', this._pw(pvP)); set('pvSt', pvP >= 20 ? 'Erzeugt' : 'Ruht');
 const pvCap = d.pvCap || 0;
@@ -966,9 +983,9 @@ ksv = km === 'live' ? d.svNow : (km === 'day' ? d.svDay : (km === 'month' ? d.sv
 kfe = km === 'live' ? d.feNow : (km === 'day' ? d.feDay : (km === 'month' ? d.feMon : d.feYear));
 }
 const kbal = gcost === null ? null : ksv + kfe - gcost;
-set('kSav', eur(ksv, ku)); set('kFee', eur(kfe, ku));
-set('kCst', gcost === null ? '\u2013' : eur(gcost, ku));
-set('kbal', kbal === null ? '\u2013' : (kbal >= 0 ? '+' : '\u2212') + f(Math.abs(kbal), 2) + '<small>' + ku + '</small>');
+set('kSav', d.hasPrice ? eur(ksv, ku) : '\u2013'); set('kFee', d.hasFeed ? eur(kfe, ku) : '\u2013');
+set('kCst', (!d.hasPrice || gcost === null) ? '\u2013' : eur(gcost, ku));
+set('kbal', (kbal === null || !d.hasPrice || !d.hasFeed) ? '\u2013' : (kbal >= 0 ? '+' : '\u2212') + f(Math.abs(kbal), 2) + '<small>' + ku + '</small>');
 const kbe = R.getElementById('kbal'); if (kbe) kbe.style.color = kbal === null ? 'var(--secondary-text-color)' : (kbal >= 0 ? '#66bb6a' : '#ef5350');
 this._cmpNow = { km, sav: ksv, fee: kfe, grd: gcost, bal: kbal };
 this._cmpRender();
@@ -994,7 +1011,7 @@ const c = this._c, h = this._h;
 if (!h || !c || this._mode !== 'day') return;
 if (this._d24 && Date.now() - this._d24.at < 180000) return;
 this._dayBusy = true;
-const at = Date.now() - 24 * 3600e3, price = (this._d && this._d.price) || 0.29;
+const at = Date.now() - 24 * 3600e3, price = (this._d && this._d.price) || 0;
 const out = { at: Date.now(), saved: NaN, cost: NaN };
 try {
 const ids = [c.day && c.day.pv, c.day && c.day.feed, c.battery_charge, c.day && c.day.batt_discharge, c.day && c.day.grid].filter(Boolean);
@@ -1051,7 +1068,7 @@ const feE = km === 'live' ? c.feed_in_now : km === 'day' ? c.feed_in_day : km ==
 const grE = km === 'live' ? c.grid_import : km === 'day' ? (c.day && c.day.grid) : km === 'month' ? (c.month && c.month.grid) : (c.year && c.year.buy);
 if (!svE || !feE) return;
 this._cmpK = key; this._cmpP = true;
-const price = (this._d && this._d.price) || 0.29;
+const price = (this._d && this._d.price) || 0;
 const back = (k, n) => { const x = new Date(now); if (k === 'day') x.setDate(x.getDate() - (n || 1)); else if (k === 'month') x.setMonth(x.getMonth() - (n || 1)); else x.setFullYear(x.getFullYear() - (n || 1)); return x; };
 const pTs = (km === 'live' || km === 'day') ? back('day') : km === 'month' ? back('month') : back('year');
 const yTs = km === 'year' ? back('year', 2) : back('year');
@@ -1136,7 +1153,7 @@ this._kcQ = key;
 const svE = c.cost_saved_day, feE = c.feed_in_day;
 const grE = km === 'month' ? (c.month && c.month.grid) : (km === 'year' || km === 'gesamt') ? (c.year && c.year.buy) : (c.day && c.day.grid);
 if (!svE || !feE || !grE) { this._kcQ = null; return; }
-const price = (this._d && this._d.price) || parseFloat((h.states[c.price] || {}).state) || 0.29;
+const price = (this._d && this._d.price) || parseFloat((h.states[c.price] || {}).state) || 0;
 const now = new Date();
 let per = 'hour', from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 if (km === 'live') from = new Date(+now - 24 * 36e5);
@@ -1411,7 +1428,7 @@ if (this._sec === 'cons') { if (!this._selCons && rows.length) this._selCons = r
 _yTotals() {
 const Q = this._Y; if (!Q) return null;
 const n = id => { if (typeof id === 'number') return id; const s = this._h && this._h.states[id]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
-const pr = n(this._c.price) || 0.29, fv = n(this._c.feed_in_price) || 0.08;
+const pr = n(this._c.price) || 0, fv = n(this._c.feed_in_price) || 0;
 const sum = k => { if (!Q[k]) return 0; const q = Q[k]; let t = 0; for (let i = 0; i < 12; i++) t += q.m2[i] || 0; Object.keys(q.yr).forEach(y => { const a = q.yr[y].m; for (let i = 0; i < 12; i++) t += a[i] || 0; }); return t; };
 return { saved: Math.max(0, sum('pv') - sum('sell') - sum('charge') + sum('discharge')) * pr, feed: sum('sell') * fv };
 }
@@ -1479,7 +1496,7 @@ async _year(quick) {
 this._yl = Date.now(); const c = this._c, y = c.year, h = this._h;
 const ids = [...y.pv, y.buy, y.sell, y.charge, y.discharge];
 try {
-const now = new Date(), Y0 = now.getFullYear(), cm = now.getMonth(), s = quick ? new Date(Y0, 0, 1) : new Date(y.start_year || 2023, 0, 1);
+const now = new Date(), Y0 = now.getFullYear(), cm = now.getMonth(), s = quick ? new Date(Y0, 0, 1) : new Date(y.start_year || (Y0 - 3), 0, 1);
 const key = ids.join('|') + '|' + s.getFullYear() + (quick ? '|q' : '');
 let r;
 const st = (function () { try { return window.sessionStorage; } catch (e) { return null; } })();
@@ -1523,6 +1540,10 @@ else { const yy = dt.getFullYear(), Z = q.yr[yy] || (q.yr[yy] = { m: new Array(1
 });
 this._dmd = { pv: dmD.pv, grid: dmD.buy, feed: dmD.sell, batt_charge: dmD.charge, batt_discharge: dmD.discharge, load: Math.max(0, dmD.pv + dmD.buy + dmD.discharge - dmD.sell - dmD.charge) };
 this._dmm = { pv: dmM.pv, grid: dmM.buy, feed: dmM.sell, batt_charge: dmM.charge, batt_discharge: dmM.discharge, load: Math.max(0, dmM.pv + dmM.buy + dmM.discharge - dmM.sell - dmM.charge) };
+this._refMonth = Math.max(1, ...out.pv.m2, ...Object.keys(out.pv.yr).flatMap(y2 => out.pv.yr[y2].m));
+this._refYear = Math.max(1, out.pv.m2.reduce((a, b) => a + b, 0), ...Object.keys(out.pv.yr).map(y2 => out.pv.yr[y2].m.reduce((a, b) => a + b, 0)));
+let _dmx = 0; Object.keys(days).forEach(k => { const dt = new Date(isNaN(+k) ? k : +k); if (dt.getMonth() !== cm) return; const o = days[k]; const pvD = y.pv.reduce((a, id) => a + (o[id] || 0), 0); if (pvD > _dmx) _dmx = pvD; });
+this._refDay = Math.max(1, _dmx, dmD.pv);
 this._Y = out; this._yy = Y;
 setTimeout(() => { if (!this._invalid) { this._read(); this._ui(); if ((this._sec || 'ring') === 'tech') this._tui(); } }, 0);
 const yrs0 = Object.keys(out.pv.yr).map(Number).filter(z => z < Y).sort();
@@ -1668,19 +1689,18 @@ _arcs() {
 const R = this.shadowRoot, A = this._ag, d = this._d; if (!A || !d || !R) return;
 const c = this._c, mode = this._mode, nar = this._nar;
 const txt = id => { const e = R.getElementById(id); return e ? e.innerHTML.replace(/<small>/g, '\u2009').replace(/<[^>]+>/g, '') : ''; };
-const maxP = Math.max(1, c.max_power || 6000);
+const maxP = this._mp || 1000;
 let pvp;
 if (mode === 'live') pvp = Math.max(0, d.pv) / maxP;
-else if (mode === 'month') pvp = d.mPv / (c.ref_month || 900);
-else if (mode === 'year') pvp = d.yPv / (c.ref_year || 11000);
-else pvp = d.pvDay / (c.ref_day || 30);
+else if (mode === 'month') pvp = d.mPv / (c.ref_month || this._refMonth || d.mPv || 1);
+else if (mode === 'year') pvp = d.yPv / (c.ref_year || this._refYear || d.yPv || 1);
+else pvp = d.pvDay / (c.ref_day || this._refDay || d.pvDay || 1);
 const kp = this._kp || { aut: 0, slf: 0 };
-const grd = v => v < 40 ? '#ef5350' : v < 70 ? '#ffa726' : '#26a69a';
 const V = {
 k4: { l: 'PV', v: txt('k4'), p: pvp, col: '#ffa726' },
-k3: { l: nar ? 'BATT.' : 'BATTERIE', v: txt('k3'), p: (d.soc || 0) / 100, col: (d.soc || 0) >= 50 ? '#26a69a' : ((d.soc || 0) >= 20 ? '#ffa726' : '#ef5350') },
-k1: { l: 'AUTARKIE', v: txt('k1'), p: kp.aut / 100, col: grd(kp.aut) },
-k2: { l: nar ? 'SELBSTVERBR.' : 'SELBSTVERBRAUCH', v: txt('k2'), p: kp.slf / 100, col: grd(kp.slf) }
+k3: { l: nar ? 'BATT.' : 'BATTERIE', v: txt('k3'), p: (d.soc || 0) / 100, col: '#26a69a' },
+k1: { l: 'AUTARKIE', v: txt('k1'), p: kp.aut / 100, col: '#ef5350' },
+k2: { l: nar ? 'SELBSTVERBR.' : 'SELBSTVERBRAUCH', v: txt('k2'), p: kp.slf / 100, col: '#26a69a' }
 };
 A.G.forEach(g => {
 const q = V[g.k], p = Math.max(0, Math.min(1, q.p || 0));
@@ -1712,16 +1732,10 @@ _battEta(soc, p) {
 const c = this._c, h = this._h; if (!c) return null;
 const P = Math.abs(p || 0); if (P < 60) return null;
 const win = !!(c.winter_mode && h && h.states[c.winter_mode] && h.states[c.winter_mode].state === 'on');
-const cap = (+c.battery_capacity || 8.8) * (win ? 1 - (+c.winter_reserve || 0.2) : 1);
-const PM = 4900, PT = 900, T = 90, s = Math.min(100, Math.max(0, soc || 0));
-if (p > 0) {
-let t = 0;
-if (s < T) t += ((T - s) / 100 * cap) / (Math.min(P, PM) / 1000);
-const hi = Math.max(s, T);
-if (hi < 100) t += ((100 - hi) / 100 * cap) / (Math.min(P, PT) / 1000);
-return t;
-}
-return (s / 100 * cap) / (Math.min(P, PM) / 1000);
+const capK = +c.battery_capacity || 0; if (capK <= 0) return null; const cap = capK * (win ? 1 - (+c.winter_reserve || 0) : 1);
+const s = Math.min(100, Math.max(0, soc || 0));
+const kW = P / 1000;
+return ((p > 0 ? 100 - s : s) / 100 * cap) / kW;
 }
 _etaClock(h) {
 if (h === null || !isFinite(h) || h <= 0) return null;
@@ -1884,7 +1898,7 @@ this._hcl = this._hcl || 0;
 if (Date.now() - this._hcl < 600000) return;
 const c = this._c; if (!c || !this._h) return;
 const sids = (c.pv_strings || []).map(s => s.entity).filter(Boolean);
-const ids = [c.pv, c.grid_import, c.grid_export, c.battery, ...sids].filter(Boolean);
+const ids = [c.pv, c.grid_import, c.grid_export, c.grid, c.battery, c.battery_in, c.battery_out, ...sids].filter(Boolean);
 if (!ids.length) return;
 this._hcl = Date.now();
 const now = new Date(), st = new Date(now.getTime() - 25 * 3600e3);
@@ -1946,21 +1960,48 @@ this._area('h24s', (c.pv_strings || []).map((s, k) => ({ col: cols[k % 3], pts: 
 }
 _drawGrid() {
 const c = this._c; if (!c) return;
-this._area('h24n', [{ col: [77, 141, 255], pts: this._ser(c.grid_import) }, { col: [102, 187, 106], pts: this._ser(c.grid_export) }]);
+const gi = this._ser(c.grid_import), ge = this._ser(c.grid_export);
+this._area('h24n', (gi.length || ge.length)
+? [{ col: [77, 141, 255], pts: gi }, { col: [102, 187, 106], pts: ge }]
+: [{ col: [77, 141, 255], pts: this._ser(c.grid) }]);
+}
+_gridPts() {
+const c = this._c; if (!c) return [];
+const gi = this._ser(c.grid_import), ge = this._ser(c.grid_export);
+if (!gi.length && !ge.length) return this._ser(c.grid);
+const m = {};
+gi.forEach(p => { m[p[0]] = (m[p[0]] || 0) + p[1]; });
+ge.forEach(p => { m[p[0]] = (m[p[0]] || 0) - p[1]; });
+return Object.keys(m).map(k => [+k, m[k]]).sort((a, b) => a[0] - b[0]);
+}
+_battPts() {
+const c = this._c; if (!c) return [];
+const b = this._ser(c.battery);
+if (b.length) return b;
+const bi = this._ser(c.battery_in), bo = this._ser(c.battery_out);
+const m = {};
+bo.forEach(p => { m[p[0]] = (m[p[0]] || 0) + p[1]; });
+bi.forEach(p => { m[p[0]] = (m[p[0]] || 0) - p[1]; });
+return Object.keys(m).map(k => [+k, m[k]]).sort((a, b) => a[0] - b[0]);
+}
+_pvPts() {
+const c = this._c; if (!c) return [];
+const direct = this._ser(c.pv);
+if (direct.length) return direct;
+const m = {};
+(c.pv_strings || []).forEach(s => this._ser(typeof s === 'string' ? s : (s && s.entity)).forEach(p => { m[p[0]] = (m[p[0]] || 0) + p[1]; }));
+return Object.keys(m).map(k => [+k, m[k]]).sort((a, b) => a[0] - b[0]);
 }
 _drawBatt() {
 const c = this._c; if (!c) return;
-this._area('h24b', [{ col: [38, 166, 154], pts: this._ser(c.battery) }]);
+this._area('h24b', [{ col: [38, 166, 154], pts: this._battPts() }]);
 }
 _drawChart() {
 const c = this._c; if (!c || !this._hc) return;
-const gi = this._ser(c.grid_import), ge = this._ser(c.grid_export), gm = {}, em = {};
-gi.forEach(p => gm[p[0]] = p[1]); ge.forEach(p => em[p[0]] = p[1]);
-const ts = [...new Set([...gi.map(p => p[0]), ...ge.map(p => p[0])])].sort();
 this._area('h24', [
-{ col: [255, 167, 38], pts: this._ser(c.pv) },
-{ col: [77, 141, 255], pts: ts.map(t => [t, (gm[t] || 0) - (em[t] || 0)]) },
-{ col: [38, 166, 154], pts: this._ser(c.battery) }
+{ col: [255, 167, 38], pts: this._pvPts() },
+{ col: [77, 141, 255], pts: this._gridPts() },
+{ col: [38, 166, 154], pts: this._battPts() }
 ]);
 }
 _fov(i) {
@@ -2019,7 +2060,7 @@ const PROFILE = 'core';
 const TYPE_SECTION = { 'custom:powerloop-card': 'ring', 'custom:rv-energy-card': 'ring' };
 
 /* defaults shown in the editor even when they are not part of the YAML */
-const DEFAULTS = { section: 'ring', locale: '', language: '', show_periods: true, max_power: 6000 };
+const DEFAULTS = { section: 'ring', locale: '', language: '', show_periods: true };
 
 const SECTIONS = PROFILE === 'core'
   ? [{ value: 'ring', label: 'Ring (Live-Übersicht)' }]
@@ -2032,11 +2073,11 @@ const SECTIONS = PROFILE === 'core'
   ];
 
 /* Gruppen, die der reine Ring braucht (Ring nutzt Live-, Tages-, Monats- und Jahreswerte) */
-const CORE_IDS = ['general', 'live', 'price', 'day', 'month', 'battery', 'year', 'scale', 'devices'];
+const CORE_IDS = ['general', 'live', 'price', 'day', 'month', 'battery', 'year', 'scale', 'devices', 'strings'];
 
 const ALL_GROUPS = [
   {
-    id: 'general', title: 'Allgemein', open: true, fields: [
+    id: 'general', title: 'Allgemein', fields: [
       { k: 'section', label: 'Kartentyp', sel: { select: { mode: 'dropdown', options: SECTIONS } } },
       { k: 'title', label: 'Titel', sel: { text: {} } },
       { k: 'subtitle', label: 'Untertitel', sel: { text: {} } },
@@ -2050,16 +2091,17 @@ const ALL_GROUPS = [
     ]
   },
   {
-    id: 'live', title: 'Live-Leistung (W)', open: true, fields: [
-      { k: 'pv', label: 'PV-Erzeugung', sel: ENT_SENSOR },
+    id: 'live', title: 'Live-Leistung (W)', fields: [
+      { k: 'pv', label: 'PV-Erzeugung (Gesamtleistung)', sel: ENT_SENSOR },
       { k: 'load', label: 'Hausverbrauch', sel: ENT_SENSOR },
-      { k: 'grid_import', label: 'Netzbezug', sel: ENT_SENSOR },
-      { k: 'grid_export', label: 'Netzeinspeisung', sel: ENT_SENSOR },
+      { k: 'grid_import', label: 'Netzbezug (W)', sel: ENT_SENSOR },
+      { k: 'grid_export', label: 'Netzeinspeisung (W)', sel: ENT_SENSOR },
+      { k: 'grid', label: 'Netzleistung (Vorzeichen, + = Bezug)', sel: ENT_SENSOR },
       { k: 'battery', label: 'Batterieleistung (Vorzeichen, + = entladen)', sel: ENT_SENSOR },
       { k: 'battery_in', label: 'Batterie laden (W)', sel: ENT_SENSOR },
       { k: 'battery_out', label: 'Batterie entladen (W)', sel: ENT_SENSOR },
       { k: 'soc', label: 'Batterie-Ladestand (%)', sel: ENT_SENSOR },
-      { k: 'max_power', label: 'Skala Maximalleistung', sel: { number: { min: 500, max: 100000, step: 500, mode: 'box', unit_of_measurement: 'W' } } }
+      { k: 'max_power', label: 'Skala Maximalleistung (leer = automatisch)', sel: { number: { min: 500, max: 100000, step: 500, mode: 'box', unit_of_measurement: 'W' } } }
     ]
   },
   {
@@ -2156,18 +2198,36 @@ const GROUPS = ALL_GROUPS
 
 const L = (de, en) => (LANG === 'en' ? en : de);
 
+/* Minimal-Konfiguration aus dem Energie-Dashboard: nur was der Ring live braucht. */
+const AUTO_KEYS = ['pv', 'pv_strings', 'load', 'grid', 'grid_import', 'grid_export', 'battery', 'battery_in', 'battery_out', 'soc', 'year', 'price', 'feed_in_price', 'devices', 'day', 'month'];
+function miniFromPrefs(prefs) {
+  const src = (prefs && prefs.energy_sources) || [];
+  const out = {};
+  const solar = src.filter(s => s.type === 'solar' && s.stat_rate);
+  if (solar.length) out.pv_strings = solar.map((s, i) => ({ name: 'String ' + (i + 1), entity: s.stat_rate }));
+  const grid = src.find(s => s.type === 'grid');
+  if (grid && grid.stat_rate) out.grid = grid.stat_rate;
+  const batt = src.find(s => s.type === 'battery');
+  if (batt && batt.stat_rate) out.battery = batt.stat_rate;
+  return Object.keys(out).length ? out : null;
+}
+function isBareConfig(c) {
+  c = c || {};
+  return AUTO_KEYS.every(k => c[k] === undefined);
+}
+
 /* Kurzerklärung je Gruppe – was sie ist und ob sie gebraucht wird. */
 const GROUP_HINTS = {
   general: 'Nur Darstellung – Titel, Sprache und der Zeitraum-Schalter.',
-  live: 'Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.',
-  price: 'Wird für Kosten, Ersparnis und Vergütung gebraucht – Zahl oder Entität.',
+  live: 'PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.',
+  price: 'Wird für Kosten, Ersparnis und Vergütung gebraucht – Zahl oder Entität. Ohne Preis zeigt die Karte keine Kosten an.',
   day: 'Nur nötig, wenn du eigene Tageszähler hast. Sonst kommen die Werte aus den Statistiken.',
   month: 'Nur nötig, wenn du eigene Monatszähler hast. Sonst kommen die Werte aus den Statistiken.',
   battery: 'Kapazität für Ladezeit und Winter-Reserve. Status und Modi gelten nur für die Detailkarte.',
   year: 'Langzeitstatistiken (kWh-Zähler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.',
   scale: 'Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.',
   tech: 'Alles optional – leere Felder werden ausgeblendet.',
-  strings: 'Optional: je String ein Leistungssensor.',
+  strings: 'Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.',
   devices: 'Optional – der Ring zeigt den größten Verbraucher, die Verbraucherkarte alle.'
 };
 
@@ -2175,28 +2235,31 @@ const GROUP_HINTS = {
 const SECTION_FIELDS = {
   ring: {
     general: ['title', 'subtitle', 'locale', 'language', 'show_periods'],
-    live: ['pv', 'load', 'grid_import', 'grid_export', 'battery', 'battery_in', 'battery_out', 'soc', 'sun', 'max_power'],
+    live: ['pv', 'load', 'grid_import', 'grid_export', 'grid', 'battery', 'battery_in', 'battery_out', 'soc', 'sun', 'max_power'],
     price: ['price', 'feed_in_price'],
     day: ['pv', 'load', 'grid', 'feed', 'batt_discharge'],
     month: ['pv', 'load', 'grid', 'feed', 'batt_charge', 'batt_discharge'],
     battery: ['battery_capacity', 'winter_mode', 'winter_reserve'],
     year: ['pv', 'buy', 'sell', 'charge', 'discharge'],
     scale: ['ref_day', 'ref_month', 'ref_year'],
-    devices: ['*']
+    devices: ['*'],
+    strings: ['*']
   },
   details: {
     general: ['title', 'subtitle', 'locale', 'language'],
-    live: ['pv', 'load', 'grid_import', 'grid_export', 'battery', 'battery_in', 'battery_out', 'soc'],
+    live: ['pv', 'load', 'grid_import', 'grid_export', 'grid', 'battery', 'battery_in', 'battery_out', 'soc'],
     price: ['price', 'feed_in_price'],
     day: ['pv', 'load', 'grid', 'feed', 'batt_discharge'],
     battery: ['battery_capacity', 'battery_status', 'charge_mode', 'backup_mode'],
     tech: { keys: ['pv_capacity_entity', 'battery_capacity_entity'], title: 'Anlagen-Kennzahlen' },
+    year: ['pv', 'buy', 'sell', 'charge', 'discharge'],
     strings: ['*']
   },
   money: {
     general: ['title', 'subtitle', 'locale', 'language'],
-    live: ['pv', 'load', 'grid_import', 'grid_export', 'battery', 'battery_in', 'battery_out'],
+    live: ['pv', 'load', 'grid_import', 'grid_export', 'grid', 'battery', 'battery_in', 'battery_out'],
     price: ['price', 'feed_in_price'],
+    strings: ['*'],
     day: ['*'],
     month: ['*'],
     year: ['pv', 'buy', 'sell', 'charge', 'discharge', 'start_year']
@@ -2233,18 +2296,33 @@ function groupsFor(sec) {
     .filter(g => !g.fields || g.fields.length);
 }
 
-const editorHint = () => {
-  if (LANG === 'en') {
-    return (PROFILE === 'core'
-      ? 'Assign the entities of your energy ring. <b>PV generation</b> and <b>House consumption</b> are required; everything else is optional.'
-      : 'Assign the entities of your plant. <b>PV generation</b> and <b>House consumption</b> are required; everything else is optional.')
-      + '<br>Calculated by the card: cost &amp; savings, self-sufficiency, payback, and day/month from the statistics – no entities needed for these.';
+/* Status je Kategorie – zeigt, was schon gesetzt oder berechnet ist. */
+function statusItems(c, section) {
+  c = c || {};
+  const y = c.year || {};
+  const strs = Array.isArray(c.pv_strings) ? c.pv_strings.filter(s => (typeof s === 'string' ? s : (s && s.entity))) : [];
+  const hasGrid = !!(c.grid || c.grid_import || c.grid_export);
+  const hasPv = !!c.pv || strs.length > 0;
+  const hasLoad = !!c.load || (hasPv && hasGrid);
+  const hasBat = !!(c.battery || c.battery_in || c.battery_out);
+  const hasYear = !!(y.pv || y.buy || y.sell || y.charge || y.discharge);
+  const devs = Array.isArray(c.devices) ? c.devices.filter(d => (typeof d === 'string' ? d : (d && d.entity))) : [];
+  const it = (label, ok, val) => ({ label: label, ok: ok, val: val || '' });
+  const map = SECTION_FIELDS[section] || {};
+  const out = [];
+  if (map.live) {
+    out.push(it('PV', hasPv, c.pv ? 'Sensor' : (strs.length ? strs.length + ' Strings' : '')));
+    out.push(it(L('Verbrauch', 'Consumption'), hasLoad, c.load ? 'Sensor' : (hasLoad ? L('berechnet', 'calculated') : '')));
+    out.push(it(L('Netz', 'Grid'), hasGrid, c.grid ? L('Vorzeichen', 'signed') : (hasGrid ? L('2 Sensoren', '2 sensors') : '')));
+    out.push(it(L('Batterie', 'Battery'), hasBat, c.battery ? L('Vorzeichen', 'signed') : (hasBat ? L('2 Sensoren', '2 sensors') : '')));
   }
-  return (PROFILE === 'core'
-    ? 'Weise die Entitäten deines Energie-Rings zu. Pflicht sind <b>PV-Erzeugung</b> und <b>Hausverbrauch</b>; alles andere ist optional und wird bei Bedarf ausgeblendet.'
-    : 'Weise die Entitäten deiner Anlage zu. Pflicht sind <b>PV-Erzeugung</b> und <b>Hausverbrauch</b>; alles andere ist optional und wird bei Bedarf ausgeblendet.')
-    + '<br>Selbst berechnet: Kosten &amp; Ersparnis, Autarkie, Amortisation sowie Tag und Monat aus den Statistiken – dafür brauchst du keine Entitäten.';
-};
+  if (map.price) out.push(it(L('Preise', 'Prices'), !!c.price, ''));
+  if (map.year) out.push(it(L('Jahr', 'Year'), hasYear, hasYear ? L('Statistiken', 'statistics') : ''));
+  if (map.devices) out.push(it(L('Geräte', 'Devices'), devs.length > 0, devs.length ? devs.length + '' : ''));
+  if (!out.length) out.push(it(L('Konfiguration', 'Configuration'), true, ''));
+  return out;
+}
+
 
 const EDITOR_CSS = `:host{display:block}
 .wrap{display:flex;flex-direction:column;gap:2px}
@@ -2261,14 +2339,22 @@ const EDITOR_CSS = `:host{display:block}
 .del:hover{background:rgba(255,120,120,.15);color:#ef5350}
 .add{all:unset;cursor:pointer;font-size:12px;color:var(--primary-color);padding:6px 2px;font-weight:500}
 .empty{font-size:12px;color:var(--secondary-text-color);padding:4px 2px}
-.imp{display:flex;flex-direction:column;gap:6px;padding:2px 2px 10px;border-bottom:1px solid var(--divider-color);margin-bottom:8px}
-.impbtn{all:unset;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600;color:var(--primary-color);background:rgba(128,128,128,.10);border:1px solid var(--divider-color);transition:background .18s}
-.impbtn:hover{background:rgba(128,128,128,.18)}
-.impbtn[disabled]{opacity:.45;cursor:default}
+.imp{display:flex;flex-direction:column;gap:6px;padding:2px 2px 10px;border-bottom:1px solid var(--divider-color);margin-bottom:8px;text-align:center}
+.improw{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.rstbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:600;color:#ef5350;background:rgba(239,83,80,.1);border:1px solid rgba(239,83,80,.45);transition:background .18s}
+.rstbtn:hover{background:rgba(239,83,80,.2)}
+.impbtn{all:unset;cursor:pointer;align-self:center;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--text-primary-color,#fff);background:var(--primary-color);border:1px solid transparent;transition:filter .18s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.impbtn:hover{filter:brightness(1.09)}
+.impbtn[disabled]{opacity:.5;cursor:default}
 .impbtn ha-icon{--mdc-icon-size:16px}
+.st{display:flex;flex-wrap:wrap;gap:4px;padding:0 2px 10px;justify-content:center}
+.chip{font-size:10.5px;line-height:1.3;padding:3px 8px;border-radius:999px;border:1px solid var(--divider-color);color:var(--secondary-text-color);white-space:nowrap}
+.chip.ok{color:var(--success-color,#4caf50);border-color:rgba(76,175,80,.35);background:rgba(76,175,80,.08)}
+.chip.miss{color:#ef5350;border-color:rgba(239,83,80,.5);background:rgba(239,83,80,.1);box-shadow:0 0 8px rgba(239,83,80,.25)}
+.chip i{font-style:normal;opacity:.75}
 .impmsg{font-size:11.5px;line-height:1.45;color:var(--secondary-text-color);min-height:0}
 .impmsg.ok{color:var(--success-color,#4caf50)}
-.implist{margin-top:6px;display:flex;flex-direction:column;gap:2px;color:var(--secondary-text-color)}
+.implist{margin-top:6px;display:flex;flex-direction:column;gap:2px;color:var(--secondary-text-color);text-align:left}
 .implist>div{display:flex;gap:8px;align-items:baseline;font-size:11px}
 .implist span{flex:0 0 40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .implist code{flex:1;min-width:0;font-size:10.5px;font-family:var(--code-font-family,monospace);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
@@ -2435,6 +2521,7 @@ class PowerLoopCardEditor extends HTMLElement {
 
   async _importEnergy() {
     if (!this._hass) return;
+    this._impRan = true;
     const btn = this.shadowRoot.getElementById('pl-imp');
     if (btn) btn.disabled = true;
     let prefs;
@@ -2466,19 +2553,33 @@ class PowerLoopCardEditor extends HTMLElement {
     const topGrid = grids[0] || {};
 
     const gtFlowAll = flows(grids, 'to');
-    const importPrice = gf.entity_energy_price || topGrid.entity_energy_price;
+    const importPrice = gf.entity_energy_price || topGrid.entity_energy_price || null;
     const exportPrice = (gtFlowAll.find(f => f.entity_energy_price) || {}).entity_energy_price
       || topGrid.entity_energy_price_export
       || null;
-    const fixedPrice = !importPrice && topGrid.number_energy_price !== null && topGrid.number_energy_price !== undefined
+    const importNum = !importPrice && topGrid.number_energy_price !== null && topGrid.number_energy_price !== undefined
       ? topGrid.number_energy_price : null;
+    const exportNum = !exportPrice && topGrid.number_energy_price_export !== null && topGrid.number_energy_price_export !== undefined
+      ? topGrid.number_energy_price_export : null;
 
     const battCharge = (batts.find(b => b.stat_energy_to) || {}).stat_energy_to;
     const battDischarge = (batts.find(b => b.stat_energy_from) || {}).stat_energy_from;
+    const topBatt = batts[0] || {};
+    const battRate = topBatt.stat_rate || (topBatt.power_config && topBatt.power_config.stat_rate) || null;
+    const battSoc = topBatt.stat_soc || null;
+    const battCap = topBatt.capacity ? Math.round(topBatt.capacity / 100) / 10 : null;
+    const gridRate = topGrid.stat_rate || null;
+    const pvStrings = src.filter(s => s.type === 'solar' && s.stat_rate)
+      .map((s, i) => ({ name: 'String ' + (i + 1), entity: s.stat_rate }));
 
     const wanted = [
-      ['price', importPrice, L('Strompreis', 'Electricity price')],
-      ['feed_in_price', exportPrice, L('Einspeisevergütung', 'Feed-in tariff')],
+      ['price', importPrice || importNum, L('Strompreis', 'Electricity price')],
+      ['feed_in_price', exportPrice || exportNum, L('Einspeisevergütung', 'Feed-in tariff')],
+      ['grid', gridRate, L('Netzleistung', 'Grid power')],
+      ['battery', battRate, L('Batterieleistung', 'Battery power')],
+      ['soc', battSoc, L('Batterie-Ladestand', 'Battery level')],
+      ['battery_capacity', battCap, L('Batteriekapazität', 'Battery capacity')],
+      ['pv_strings', pvStrings.length ? pvStrings : null, L('PV-Strings', 'PV strings')],
       PROFILE === 'extra' ? ['pv_total_entities', solar.length ? solar.slice() : null, L('PV-Gesamterzeugung', 'PV total')] : null,
       ['year.pv', solar.length ? solar.slice() : null, L('Jahr · PV', 'Year · PV')],
       ['year.buy', gf.stat_energy_from, L('Jahr · Netzbezug', 'Year · grid import')],
@@ -2489,31 +2590,108 @@ class PowerLoopCardEditor extends HTMLElement {
 
     const c = clone(this._config);
     const done = [];
+    const removed = [];
     let kept = 0, skipped = 0;
     const map = SECTION_FIELDS[this._section()] || {};
+    const keyGroup = {};
+    GROUPS.forEach(g => {
+      if (g.list) keyGroup[g.list] = g.id;
+      (g.fields || []).forEach(f => { if (keyGroup[f.k] === undefined) keyGroup[f.k] = g.id; });
+    });
     const allow = path => {
       const parts = path.split('.');
-      const group = parts.length > 1 ? parts[0] : (path === 'feed_in_price' ? 'price' : (path === 'pv_total_entities' ? 'tech' : path));
       const key = parts.length > 1 ? parts[1] : path;
+      const group = parts.length > 1 ? parts[0] : (keyGroup[path] || path);
       const spec = map[group];
       if (!spec) return false;
       const keys = Array.isArray(spec) ? spec : spec.keys;
       return keys[0] === '*' || keys.indexOf(key) >= 0;
     };
+    const marker = (c._energy_import && typeof c._energy_import === 'object') ? c._energy_import : {};
+    const nextMark = {};
+    const getDeep = (o, path) => path.split('.').reduce((a, k) => (a && typeof a === 'object' && a[k] !== undefined) ? a[k] : undefined, o);
+    const putDeep = (o, path, v) => { const p = path.split('.'); let t = o; for (let i = 0; i < p.length - 1; i++) { if (!t[p[i]] || typeof t[p[i]] !== 'object') t[p[i]] = {}; t = t[p[i]]; } t[p[p.length - 1]] = v; };
+    const dropDeep = (o, path) => { const p = path.split('.'); let t = o; for (let i = 0; i < p.length - 1; i++) { t = t[p[i]]; if (!t) return; } delete t[p[p.length - 1]]; };
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
     wanted.forEach(([path, val, label]) => {
-      if (isEmpty(val)) return;
       if (!allow(path)) { skipped++; return; }
-      if (this._setDeep(c, path, val)) done.push({ label, val });
-      else kept++;
+      const cur = getDeep(c, path);
+      const prev = marker[path];
+      if (!isEmpty(val)) {
+        if (isEmpty(cur) || (prev !== undefined && same(cur, prev))) { putDeep(c, path, val); done.push({ label, val }); nextMark[path] = val; }
+        else kept++;
+      } else if (prev !== undefined && same(cur, prev)) {
+        dropDeep(c, path); removed.push(label);
+      }
     });
 
+    // devices: only those that also expose a power sensor
+    if (allow('devices')) {
+      const reg = this._hass.entities || {};
+      const pwByDev = {};
+      Object.keys(reg).forEach(id => {
+        const e = reg[id]; if (!e || !e.device_id) return;
+        const st = this._hass.states[id]; if (!st) return;
+        const u = st.attributes.unit_of_measurement, dc = st.attributes.device_class;
+        if (dc === 'power' || u === 'W' || u === 'kW') (pwByDev[e.device_id] = pwByDev[e.device_id] || []).push(id);
+      });
+      const seen = {}, offered = [];
+      (prefs.device_consumption || []).forEach(d => {
+        const stat = d.stat_consumption; if (!stat) return;
+        const e = reg[stat], dev = e && e.device_id; if (!dev) return;
+        const cands = (pwByDev[dev] || []).filter(id => id !== stat); if (!cands.length) return;
+        const pick = cands.find(id => /power$|_power_|leistung/i.test(id)) || cands[0];
+        if (seen[pick]) return;
+        seen[pick] = 1;
+        let nm = (d.name || '').trim();
+        if (!nm) { const st = this._hass.states[stat]; nm = st && st.attributes.friendly_name ? String(st.attributes.friendly_name).replace(/\s*(energie|energy|verbrauch|consumption)\s*$/i, '').trim() : stat; }
+        offered.push({ name: nm || stat, entity: pick });
+      });
+      if (offered.length) {
+        const prevIds = Array.isArray(marker.devices) ? marker.devices : [];
+        const offeredIds = offered.map(d => d.entity);
+        const list = (Array.isArray(c.devices) ? c.devices.slice() : []).filter(d => {
+          const id = typeof d === 'string' ? d : d.entity;
+          if (prevIds.indexOf(id) < 0) return true;
+          if (offeredIds.indexOf(id) >= 0) return true;
+          removed.push(L('Gerät ', 'device ') + id);
+          return false;
+        });
+        offered.forEach(d => { if (!list.some(x => (typeof x === 'string' ? x : x.entity) === d.entity)) { list.push(d); done.push({ label: L('Gerät', 'Device'), val: d.name + ' → ' + d.entity }); } });
+        c.devices = list;
+        nextMark.devices = offeredIds;
+      } else if (Array.isArray(marker.devices) && marker.devices.length) {
+        const prevIds = marker.devices;
+        c.devices = (Array.isArray(c.devices) ? c.devices : []).filter(d => {
+          const id = typeof d === 'string' ? d : d.entity;
+          if (prevIds.indexOf(id) < 0) return true;
+          removed.push(L('Gerät ', 'device ') + id);
+          return false;
+        });
+        if (!c.devices.length) delete c.devices;
+      }
+    }
+
+    if (Object.keys(nextMark).length) c._energy_import = nextMark; else delete c._energy_import;
+    if (c.year && typeof c.year === 'object' && !Object.keys(c.year).length) delete c.year;
+
     const notes = [];
-    if (fixedPrice !== null) notes.push(L('Fester Strompreis im Energie-Dashboard (' + String(fixedPrice).replace('.', ',') + ' €/kWh) – dafür braucht die Karte eine Entität, z. B. einen Helfer.', 'Fixed electricity price in the Energy dashboard (' + String(fixedPrice).replace('.', ',') + ' €/kWh) – the card needs an entity for this, e.g. a helper.'));
+    const hasPvNow = !!c.pv || (Array.isArray(c.pv_strings) && c.pv_strings.length > 0);
+    const hasGridNow = !!(c.grid || c.grid_import || c.grid_export);
+    const miss = [];
+    if (allow('pv') && !hasPvNow) miss.push(L('PV-Erzeugung', 'PV generation'));
+    if (allow('load') && !c.load && !(hasPvNow && hasGridNow)) miss.push(L('Hausverbrauch', 'House consumption'));
+    if (allow('grid') && !hasGridNow) miss.push(L('Netz', 'Grid'));
+    if (allow('battery') && !(c.battery || c.battery_in || c.battery_out)) miss.push(L('Batterie', 'Battery'));
+    if (miss.length) notes.push(L('Nicht im Energie-Dashboard gefunden – bitte selbst wählen: ', 'Not found in the Energy dashboard – please pick manually: ') + miss.join(', '));
+    if (allow('pv') && !c.pv && Array.isArray(c.pv_strings) && c.pv_strings.length) notes.push(L('PV wird aus den Strings summiert – ein eigener Gesamtsensor ist nicht nötig.', 'PV is summed from the strings – no separate total sensor needed.'));
+    if (removed.length) notes.push(L('Entfernt (im Energie-Dashboard nicht mehr vorhanden): ', 'Removed (no longer in the Energy dashboard): ') + removed.join(', '));
     if (gfAll.length > 1) notes.push(L('Mehrere Netzbezugs-Zähler gefunden – der erste wurde übernommen.', 'Several grid import meters found – the first one was imported.'));
     if (gtAll.length > 1) notes.push(L('Mehrere Einspeise-Zähler gefunden – der erste wurde übernommen.', 'Several grid export meters found – the first one was imported.'));
     if (batts.length > 1) notes.push(L('Mehrere Batterien gefunden – die erste wurde übernommen.', 'Several batteries found – the first one was imported.'));
 
-    if (!done.length) {
+    if (!done.length && !removed.length) {
       this._imp = (skipped
         ? L('Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.', 'This card does not use any of the Energy dashboard values.')
         : (kept
@@ -2531,13 +2709,39 @@ class PowerLoopCardEditor extends HTMLElement {
       ? L(' Wert übernommen', ' value imported')
       : L(' Werte übernommen', ' values imported')) + '</b>'
       + (kept ? L(', ' + kept + ' vorhandene unverändert', ', ' + kept + ' existing left unchanged') : '')
+      + (removed.length ? L(', ' + removed.length + ' veraltete entfernt', ', ' + removed.length + ' stale removed') : '')
       + L('. Jedes Feld bleibt frei änderbar.', '. Every field stays freely editable.')
       + (skipped ? L(' ' + skipped + (skipped === 1 ? ' Wert passt' : ' Werte passen') + ' nicht zu dieser Karte.', ' ' + skipped + (skipped === 1 ? ' value does' : ' values do') + ' not belong to this card.') : '')
       + '<div class="implist">' + done.map(d =>
-        '<div><span>' + esc(d.label) + '</span><code>' + esc(Array.isArray(d.val) ? d.val.join(', ') : d.val) + '</code></div>'
+        '<div><span>' + esc(d.label) + '</span><code>' + esc(Array.isArray(d.val) ? d.val.map(v => (v && typeof v === 'object') ? (v.entity || v.name || '') : v).join(', ') : d.val) + '</code></div>'
       ).join('') + '</div>'
       + (notes.length ? '<div class="impnote">' + notes.map(esc).join('<br>') + '</div>' : '');
     this._imp = html;
+    this._emit();
+    this._build();
+  }
+
+  _autoMini() {
+    if (this._autoTried || !this._hass) return;
+    const c = this._config || {};
+    if (c._auto !== true || !isBareConfig(c)) return;
+    this._autoTried = true;
+    this._hass.callWS({ type: 'energy/get_prefs' }).then(prefs => {
+      const mini = miniFromPrefs(prefs);
+      if (!mini) return;
+      this._config = Object.assign({}, this._config, mini);
+      this._emit();
+      this._build();
+    }).catch(() => {});
+  }
+
+  _reset() {
+    const c = this._config || {};
+    const out = {};
+    ['type', 'section', 'title', 'subtitle', 'locale', 'language', 'show_periods', 'max_power'].forEach(k => { if (c[k] !== undefined) out[k] = c[k]; });
+    this._config = out;
+    this._impRan = false;
+    this._imp = '';
     this._emit();
     this._build();
   }
@@ -2549,28 +2753,45 @@ class PowerLoopCardEditor extends HTMLElement {
   _build() {
     installTr(this);
     this._built = true;
-    this.shadowRoot.innerHTML = '<style>' + EDITOR_CSS + '</style><div class="wrap"><div class="hint">' + editorHint() + '</div>'
-      + '<div class="imp"><button id="pl-imp" class="impbtn" type="button"><ha-icon icon="mdi:lightning-bolt"></ha-icon>' + L('Aus Energie-Dashboard übernehmen', 'Import from Energy dashboard') + '</button>'
-      + '<div class="impmsg' + (this._impOk ? ' ok' : '') + '" id="pl-impmsg">' + (this._imp || L('Übernimmt PV-, Netz- und Batterie-Statistiken sowie Strom- und Einspeisepreise. Vorhandene Werte werden nicht überschrieben.', 'Takes PV, grid and battery statistics plus electricity and feed-in prices. Existing values are never overwritten.')) + '</div></div>'
+    this._autoMini();
+    const st = statusItems(this._config, this._section());
+    const chips = st.map(it => '<span class="chip' + (it.ok ? ' ok' : (this._impRan ? ' miss' : '')) + '">' + (it.ok ? '\u2713 ' : '\u2013 ') + esc(it.label) + (it.val ? ' <i>' + esc(it.val) + '</i>' : '') + '</span>').join('');
+    const nOk = st.filter(x => x.ok).length;
+    let intro;
+    if (!nOk) intro = L('Die Karte ist noch leer. <b>Aus Energie-Dashboard übernehmen</b> holt alles – oder wähle die Entitäten unten selbst.', 'The card is still empty. <b>Import from Energy dashboard</b> pulls everything – or pick the entities below yourself.');
+    else if (nOk >= st.length) intro = L('Alles Wesentliche ist gesetzt. Du kannst jede Entität jederzeit ändern.', 'Everything essential is set. You can change any entity at any time.');
+    else intro = L('Ein Teil ist schon gesetzt – <b>Aus Energie-Dashboard übernehmen</b> ergänzt den Rest, oder du wählst die Entitäten unten.', 'Part of it is set – <b>Import from Energy dashboard</b> fills the rest, or pick the entities below.');
+    this.shadowRoot.innerHTML = '<style>' + EDITOR_CSS + '</style><div class="wrap">'
+      + '<div class="hint">' + intro + '</div>'
+      + '<div class="st">' + chips + '</div>'
+      + '<div class="imp"><div class="improw"><button id="pl-imp" class="impbtn" type="button"><ha-icon icon="mdi:lightning-bolt"></ha-icon><span>' + L('Aus Energie-Dashboard übernehmen', 'Import from Energy dashboard') + '</span></button><button id="pl-rst" class="rstbtn" type="button">' + L('RESET', 'Reset') + '</button></div>'
+      + '<div class="impmsg' + (this._impOk ? ' ok' : '') + '" id="pl-impmsg">' + (this._imp || L('Holt PV, Netz, Batterie, Speicherstand und Preise automatisch. Vorhandene Werte bleiben unverändert.', 'Fetches PV, grid, battery, state of charge and prices automatically. Existing values stay unchanged.')) + '</div></div>'
       + '</div>';
     const wrap = this.shadowRoot.querySelector('.wrap');
     const imp = this.shadowRoot.getElementById('pl-imp');
     if (imp) imp.addEventListener('click', () => this._importEnergy());
+    const rst = this.shadowRoot.getElementById('pl-rst');
+    if (rst) rst.addEventListener('click', () => this._reset());
 
     const hasYear = !!(this._config.year && (this._config.year.pv || this._config.year.buy));
+    const needOpen = {};
+    const okOf = {};
+    st.forEach(x => { okOf[x.label] = x.ok; });
+    if (okOf['PV'] === false || okOf[L('Verbrauch', 'Consumption')] === false) needOpen.live = true;
+    if (okOf[L('Preise', 'Prices')] === false) needOpen.price = true;
     groupsFor(this._section())
       .filter(g => (g.id !== 'day' || this._config.day || !hasYear) && (g.id !== 'month' || this._config.month || !hasYear))
       .forEach(g => {
       const d = document.createElement('details');
       d.className = 'grp';
-      if (g.open) d.open = true;
+      if (needOpen[g.id]) d.open = true;
       const s = document.createElement('summary');
       s.textContent = T(g.title);
       d.appendChild(s);
       if (GROUP_HINTS[g.id]) {
         const gh = document.createElement('div');
         gh.className = 'ghint';
-        gh.textContent = T(GROUP_HINTS[g.id]);
+        gh.innerHTML = T(GROUP_HINTS[g.id]);
         d.appendChild(gh);
       }
 
@@ -2609,6 +2830,7 @@ static getStubConfig(hass) {
 const c = PowerLoopCard.getStubConfig(hass);
 c.type = 'custom:' + tag;
 c.section = sec;
+c._auto = true;
 return c;
 }
 });
