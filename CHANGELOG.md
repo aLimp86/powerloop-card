@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.7.0 – 2026-12-08
+
+Fewer entities again: the grid values are derived when they are missing.
+
+- If neither `grid_import` nor `grid_export` is set, the card calculates them from `load − pv − battery`. The ring, autarky and costs then work with just **PV, load and battery**.
+- Real grid sensors are still used when present – they are more accurate.
+
+### Minimum setup
+
+```yaml
+type: custom:powerloop-card
+pv: sensor.pv_power
+load: sensor.house_power
+battery: sensor.battery_power
+price: 0.29
+year:
+  pv: [sensor.pv_total]
+  buy: sensor.grid_import_total
+```
+
 ## 2.6.1 – 2026-12-08
 
 - The saved-cost calculation now also includes the energy discharged from the battery, not only the PV energy used directly. Applies to live, day, month, year and the payback.
