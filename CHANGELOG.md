@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.6.0 – 2026-12-08
+
+The visual editor explains itself.
+
+- Every group now has a one-line note: what it is for and whether it is needed.
+- Groups that are entirely optional are marked **“(optional)”** in the title.
+- The top hint names the two required fields and lists what the card calculates on its own – so it is clear which entities you can skip.
+- German and English.
+
 ## 2.5.1 – 2026-12-08
 
 - A plain number is now accepted everywhere a price is allowed (`price: 0.29`), also in the plant card.
