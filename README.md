@@ -9,6 +9,8 @@ type: custom:powerloop-card
 
 That is the whole setup.
 
+[![Add to Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aLimp86&repository=powerloop-card)
+
 ![PowerLoop Card](docs/preview.png)
 
 ---
@@ -49,11 +51,15 @@ Nothing is invented: without a price the card shows `–` instead of fake costs,
 
 ## Installation
 
-### HACS (recommended)
+### Home Assistant Marketplace (recommended)
 
-1. HACS → **Frontend** → top-right menu → **Custom repositories**.
-2. URL: `https://github.com/aLimp86/powerloop-card`, category **Dashboard**.
-3. Install “PowerLoop Card”, reload Home Assistant and clear the browser cache.
+The Marketplace is the built-in successor of HACS.
+
+1. Open **Marketplace** in the Home Assistant sidebar.
+2. **Browse** → **Add via link** (at the bottom) → paste `https://github.com/aLimp86/powerloop-card` → **Add**.
+3. Open the entry → **Install** → reload Home Assistant and clear the browser cache.
+
+Or simply click the button above – it opens the repository directly in your Home Assistant.
 
 ### Manual
 
