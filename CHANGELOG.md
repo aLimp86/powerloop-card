@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.8.0 – 2026-12-09
+
+Battery: one signed sensor or two.
+
+- The live group now offers **Batterieleistung (Vorzeichen)**, **Batterie laden (W)** and **Batterie entladen (W)**. Set either the signed one or the two split ones – the card calculates `discharge − charge` itself.
+- **Import fix:** the Energy dashboard import now only fills fields the current card actually shows. Values that do not belong to the card are reported instead of being written invisibly.
+- If a card uses none of the imported values (e.g. the consumer card), the editor says so.
+- Editor hints make clear that day/month/year need **kWh counters** – a power sensor (W) alone has no energy history.
+
 ## 2.7.0 – 2026-12-08
 
 Fewer entities again: the grid values are derived when they are missing.
