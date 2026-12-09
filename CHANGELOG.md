@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.0 — 2026-12-09
+
+### Added
+
+- **Feed-in revenue in the ring.** In day, month and year view the amount is shown at 12 o'clock on the outer gauge track, styled like **Gespart** and **Netzkosten**.
+- In day view it carries the same ▲/▼ trend against 24 hours earlier; the baseline comes from the daily feed sensor or, without one, from the long-term statistics.
+- A small exclusion zone keeps the ring overlays clear of the new block.
+
 ## 3.1.1 — 2026-12-09
 
 ### Fixed

@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v3.1.1
+ * PowerLoop Card v3.2.0
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '3.1.1';
+const VERSION = '3.2.0';
 
 let LANG = 'de';
 const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "ÜBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GERÄTE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GRÖSSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERGÜTUNG": "FEED-IN TARIFF", "ERTRÄGE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERLÖS": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT · AUFTEILUNG DER LAST": "NOW · LOAD BREAKDOWN", "BEREIT": "IDLE", "RUHT": "IDLE", "LÄDT": "CHARGING", "LÄDT …": "CHARGING…", "ENTLÄDT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER WÄHLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN …": "LOADING DATA…", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "€/Jahr": "€/year", "€/JAHR": "€/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Vergütung (€)": "Cost & feed-in (€)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte für Skalen": "Reference values for scales", "Anlage (Kartentyp „Anlage“)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp „Verbraucher“)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Zähler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Zähler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazität": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Zähler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard – die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard – the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard – bitte im Feld „Hausverbrauch“ selbst auswählen.": "House consumption is not part of the Energy dashboard – please pick it in the “House consumption” field.", "PV wird aus den Strings summiert – ein eigener Gesamtsensor ist nicht nötig.": "PV is summed from the strings – no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte für Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung – Titel, Sprache und der Zeitraum-Schalter.": "Display only – title, language and the period switch.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird für Kosten, Ersparnis und Vergütung gebraucht – Zahl oder Entität. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in – a number or an entity. Without a price the card shows no cost figures.", "Nur nötig, wenn du eigene Tageszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur nötig, wenn du eigene Monatszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazität für Ladezeit und Winter-Reserve. Status und Modi gelten nur für die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional – leere Felder werden ausgeblendet.": "Everything optional – empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional – der Ring zeigt den größten Verbraucher, die Verbraucherkarte alle.": "Optional – the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-Übersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Geräteliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeisevergütung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0–1)": "Winter reserve (0–1)", "Gespart – aktuell": "Saved – current", "Gespart – heute": "Saved – today", "Gespart – Monat": "Saved – month", "Gespart – Jahr": "Saved – year", "Gespart – gesamt": "Saved – total", "Vergütung – aktuell": "Feed-in – current", "Vergütung – heute": "Feed-in – today", "Vergütung – Monat": "Feed-in – month", "Vergütung – Jahr": "Feed-in – year", "Vergütung – gesamt": "Feed-in – total", "PV-Erzeugung – mehrere Statistik-IDs": "PV generation – several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazität (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung – Summe mehrerer Sensoren": "PV total – sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Gerät": "Device", "Eintrag": "entry", "Entität": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Einträge.": "No entries yet.", "Standardmäßig wird die Sprache von Home Assistant verwendet.": "Home Assistant’s language is used by default."};
@@ -350,6 +350,14 @@ mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
 .side .tri{font-size:8.5px;margin-left:2px;vertical-align:1px;line-height:1}
 .side .tri.up{color:#66bb6a}
 .side .tri.down{color:#ef5350}
+.kc.kfd{opacity:0;transition:opacity .45s ease}
+.rw.nolive .kc.kfd{opacity:1;transition:opacity .42s ease .44s}
+.kc.kfd .tl{font-size:7.5px;letter-spacing:.06em;line-height:1.2;color:var(--secondary-text-color);white-space:nowrap}
+.kc.kfd .kbv{margin-top:2px;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap}
+.kc.kfd .kbv small{font-size:9px;font-weight:400;color:var(--secondary-text-color);margin-left:.15em}
+.kc.kfd .tri{font-size:8.5px;margin-left:2px;vertical-align:1px;line-height:1}
+.kc.kfd .tri.up{color:#66bb6a}
+.kc.kfd .tri.down{color:#ef5350}
 .rw.nolive .kc.k5,.rw.nolive .kc.k3{opacity:0}
 .rw.nolive .kc.k5{transition:opacity .5s ease}
 .rw:not(.nolive) .kc.k5{transition:opacity .42s ease .44s}
@@ -549,10 +557,13 @@ el.style.setProperty('--ring-glow', this._rgba(SRC[k].c, 0.30));
 }
 _k5zone() {
 const R = this.shadowRoot; if (!R) return null;
-const k5 = R.querySelector('.kc.k5'), rw = R.getElementById('rw');
-if (!k5 || !rw) return null;
-const b = k5.getBoundingClientRect(), r = rw.getBoundingClientRect(), P = 0;
-return { l: b.left - r.left - P, t: b.top - r.top - P, r: b.right - r.left + P, b: b.bottom - r.top + P, live: 1 };
+const rw = R.getElementById('rw');
+if (!rw) return null;
+const nl = rw.classList.contains('nolive');
+const k5 = nl ? R.querySelector('.kc.kfd') : R.querySelector('.kc.k5');
+if (!k5) return null;
+const b = k5.getBoundingClientRect(), r = rw.getBoundingClientRect(), P = 6;
+return { l: b.left - r.left - P, t: b.top - r.top - P, r: b.right - r.left + P, b: b.bottom - r.top + P, live: nl ? 0 : 1 };
 }
 _build() {
 installTr(this);
@@ -570,6 +581,7 @@ const RING = '<div class="hero"><div class="rw" id="rw"><canvas id="cv"></canvas
 '<div class="kc k1"><div class="tl" id="k1l">AUTARKIE HEUTE</div><div class="kbv" id="k1"></div></div>' +
 '<div class="kc k2"><div class="tl" id="k2l">SELBSTVERBRAUCH HEUTE</div><div class="kbv" id="k2"></div></div>' +
 '<div class="kc k5 ktc"><div class="tl" id="k5l">HAUPTVERBRAUCHER</div><div class="kbv" id="k5"></div><div class="kbs" id="k5s"></div></div>' +
+'<div class="kc kfd"><div class="tl" id="fdl">EINSPEISEVERG\u00dcTUNG</div><div class="kbv" id="fdv"></div></div>' +
 '<div class="side lf"><div class="tl">GESPART</div><div class="kbv" id="sdL"></div></div>' +
 '<div class="side rt"><div class="tl" id="sdRl">KOSTEN</div><div class="kbv" id="sdR"></div></div>' +
 '</div>' +
@@ -927,6 +939,14 @@ set('sdRl', sdFeedWins ? 'VERG\u00dcTUNG' : 'NETZKOSTEN');
 set('sdR', (!d.hasPrice && !d.hasFeed) ? '\u2013' : (sdF(sdFeedWins ? sdFee : sdCost) + (sdFeedWins ? '' : tri(sdCDir, sdCDir < 0))));
 const sdLe = R.getElementById('sdL'); if (sdLe) sdLe.style.color = sdSv > 0.004 ? '#66bb6a' : '';
 const sdRe = R.getElementById('sdR'); if (sdRe) sdRe.style.color = sdFeedWins ? (sdFee > 0.004 ? '#66bb6a' : '') : (sdCost > 0.004 ? '#ef5350' : '');
+try {
+let fdDir = 0;
+if (mode === 'day' && this._d24 && isFinite(this._d24.feed)) { const dfd = sdFee - this._d24.feed; if (Math.abs(dfd) > 0.01) fdDir = dfd > 0 ? 1 : -1; }
+set('fdl', 'EINSPEISEVERG\u00dcTUNG');
+set('fdv', d.hasFeed ? (sdF(sdFee) + tri(fdDir, fdDir > 0)) : '\u2013');
+const fde = R.getElementById('fdv'); if (fde) fde.style.color = sdFee > 0.004 ? '#66bb6a' : '';
+if (this._nlz !== (live ? 'l' : 'n')) { this._nlz = live ? 'l' : 'n'; const z = this._k5zone(); if (z && this._sz && this._sz.length >= 3) this._sz[2] = z; }
+} catch (e) { }
 const maxP = this._mp || 1000;
 const pvP = Math.max(0, d.pv), nzI = Math.max(0, d.B), nzE = Math.max(0, d.E), nzV = Math.max(nzI, nzE);
 set('pvBig', this._pw(pvP)); set('pvSt', pvP >= 20 ? 'Erzeugt' : 'Ruht');
@@ -1017,7 +1037,8 @@ if (this._dayT && Date.now() - this._dayT < 30000) return;
 this._dayBusy = true;
 const at = Date.now() - 24 * 3600e3;
 const price = (this._d && this._d.price) || parseFloat((h.states[c.price] || {}).state) || 0;
-const out = { at: Date.now(), saved: NaN, cost: NaN };
+const fvp = (this._d && this._d.fv) || 0;
+const out = { at: Date.now(), saved: NaN, cost: NaN, feed: NaN };
 try {
 const ids = [c.day && c.day.pv, c.day && c.day.feed, c.battery_charge, c.day && c.day.batt_discharge, c.day && c.day.grid].filter(Boolean);
 if (ids.length) {
@@ -1026,11 +1047,12 @@ const o = (res && res[0] && res[0].v) || {};
 const gv = id => (id && o[id] !== undefined ? parseFloat(o[id]) || 0 : 0);
 if (c.day && (c.day.pv || c.day.feed)) out.saved = Math.max(0, gv(c.day.pv) - gv(c.day.feed) - gv(c.battery_charge) + gv(c.day.batt_discharge)) * price;
 if (c.day && c.day.grid && o[c.day.grid] !== undefined) out.cost = gv(c.day.grid) * price;
+if (c.day && c.day.feed && o[c.day.feed] !== undefined) out.feed = gv(c.day.feed) * fvp;
 }
 } catch (e) { }
-if (!isFinite(out.saved) || !isFinite(out.cost)) {
+if (!isFinite(out.saved) || !isFinite(out.cost) || !isFinite(out.feed)) {
 try {
-const sb = await this._cmpDayStats(price);
+const sb = await this._cmpDayStats(price, fvp);
 if (!isFinite(out.saved) && isFinite(sb.saved)) out.saved = sb.saved;
 if (!isFinite(out.cost) && isFinite(sb.cost)) out.cost = sb.cost;
 } catch (e) { }
@@ -1039,7 +1061,7 @@ this._dayT = (isFinite(out.saved) || isFinite(out.cost)) ? 0 : Date.now();
 this._d24 = out; this._ui();
 this._dayBusy = false;
 }
-async _cmpDayStats(price) {
+async _cmpDayStats(price, fvp) {
 const c = this._c, h = this._h;
 if (!c || !h || !price) return {};
 if (!c.day && !this._dmd) return {};
@@ -1062,6 +1084,7 @@ if (c.day && c.day.pv) out.saved = Math.max(0, sum(c.day.pv) - sum(c.day.feed) -
 else if (pvIds.length || sellId) out.saved = Math.max(0, pv - sum(sellId) - sum(chgId) + sum(disId)) * price;
 const gridId = (c.day && c.day.grid) || buyId;
 if (gridId) out.cost = sum(gridId) * price;
+if (sellId) out.feed = sum(sellId) * (fvp || 0);
 return out;
 }
 async _valsAt(ids, stamps) {
@@ -1699,6 +1722,7 @@ const sm = Math.min(0.9, (H / 2 - 6) / (Ra + 26)), cm = Math.min(1, (W / 2 - 6) 
 t2 = Math.min(58, Math.asin(sm) / D); t1 = Math.max(12, Math.acos(cm) / D);
 if (t2 - t1 >= 20) break;
 }
+this._g.Ra = Ra;
 const pt = (r, a) => (cx + Math.cos(a * D) * r).toFixed(1) + ' ' + (cy + Math.sin(a * D) * r).toFixed(1);
 const arc = (r, a, b) => 'M ' + pt(r, a) + ' A ' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 0 ' + (b > a ? 1 : 0) + ' ' + pt(r, b);
 const G = [
@@ -1796,6 +1820,7 @@ if (s !== this._bw) { this._bw = s; el.setAttribute('width', s); }
 }
 _ovl(w, dt) {
 const G = this._g; if (!G || !this.shadowRoot) return;
+try { const fdk = this.shadowRoot.querySelector('.kc.kfd'); if (fdk && isFinite(G.cy) && isFinite(G.Ra)) { const ft = Math.max(4, Math.round(G.cy - G.Ra)), fl = Math.round(G.cx); if (this._fdkP !== ft + '|' + fl) { this._fdkP = ft + '|' + fl; fdk.style.left = fl + 'px'; fdk.style.top = ft + 'px'; fdk.style.transform = 'translate(-50%,-50%)'; fdk.style.textAlign = 'center'; if (G.W) fdk.style.maxWidth = Math.round(G.W * 0.55) + 'px'; } } } catch (e) { }
 const fl = this._fl;
 if (fl) {
 fl.u = Math.min(1, fl.u + (dt || 0.016) / fl.dur);
