@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0 — 2026-12-09
+
+### Fixed
+
+- Day view: the **▲/▼** markers next to **Gespart** and **Netzkosten** now also appear on cards set up from the Energy dashboard. Without daily sensors the 24-hour baseline is read from the long-term statistics, and the price falls back to the configured price entity.
+- Values below 1 kWh show two decimals (`0,41 kWh` instead of `0`), so a small PV yield is no longer displayed as zero.
+- kWh formatting uses one rule everywhere: exactly 0 → no decimals, below 1 → two, below 10 → one, otherwise none.
+
 ## 3.0.0 – 2026-12-10
 
 **Milestone: every card configures itself from your Home Assistant Energy dashboard.**

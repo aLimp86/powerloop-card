@@ -1,5 +1,5 @@
 /*!
- * PowerLoop Card v3.0.0
+ * PowerLoop Card v3.1.0
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
@@ -169,10 +169,10 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .segcats button i{width:6px;height:6px;border-radius:2px;display:inline-block;flex:0 0 auto}
 .ycap{margin:0 0 11px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary-text-color);opacity:.85}
 .ygrp{margin-top:11px}
-.ygrp .kst{height:46px;min-height:0}
-.ygrp .kst .krow{min-height:24px}
-.ygrp .kst .v{font-size:22px;line-height:1.15}
-.ygrp .kst .v small{font-size:11px}
+.ygrp .kst{height:52px;min-height:0}
+.ygrp .kst .krow{min-height:29px}
+.ygrp .kst .v{font-size:25px;line-height:1.15}
+.ygrp .kst .v small{font-size:12px}
 .ygrp .kst .cmp{min-height:16px;margin-top:1px}
 .ydiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0}
 .yr .ybars{height:108px;margin-top:10px}
@@ -504,7 +504,7 @@ this._raf = requestAnimationFrame(f);
 }
 _f(v, d) { return v.toLocaleString(this._loc(), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
 _pw(v) { return v >= 1000 ? this._f(v / 1000, 1) + '<small>kW</small>' : this._f(v, 0) + '<small>W</small>'; }
-_en(v, yr) { return Math.abs(v) >= 1000 ? this._f(v / 1000, yr ? 2 : 0) + '<small>MWh</small>' : this._f(v, Math.abs(v) < 10 ? 1 : 0) + '<small>kWh</small>'; }
+_en(v, yr) { return Math.abs(v) >= 1000 ? this._f(v / 1000, yr ? 2 : 0) + '<small>MWh</small>' : this._f(v, Math.abs(v) === 0 ? 0 : (Math.abs(v) < 1 ? 2 : (Math.abs(v) < 10 ? 1 : 0))) + '<small>kWh</small>'; }
 _rgba(c, a) {
 return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
 }
@@ -852,7 +852,7 @@ const isYr = mode === 'year';
 const allM = L3.every(v => Math.abs(v) >= 1000), anyM = L3.some(v => Math.abs(v) >= 1000);
 const lv = i => isYr ? f(LVm2[i] / 100, 2) + '<small>MWh</small>'
 : (allM ? f(LVm[i], 0) + '<small>MWh</small>'
-: (anyM && Math.abs(L3[i]) >= 1000 ? f(M3[i], 0) + '<small>MWh</small>' : f(LVk[i], 0) + '<small>kWh</small>'));
+: (anyM && Math.abs(L3[i]) >= 1000 ? f(M3[i], 0) + '<small>MWh</small>' : f(LVk[i], Math.abs(LVk[i]) === 0 ? 0 : (Math.abs(LVk[i]) < 1 ? 2 : (Math.abs(LVk[i]) < 10 ? 1 : 0))) + '<small>kWh</small>'));
 if (live) {
 set('lv1', this._pw(pvUse)); dim('li1', pvUse >= 20);
 set('lv2', this._pw(gIn)); dim('li2', gIn >= 20);
@@ -892,7 +892,7 @@ const ktEl = R.querySelector('.rw'); if (ktEl) ktEl.classList.toggle('nolive', !
 set('k1l', 'AUTARKIE ' + per); set('k2l', 'SELBSTVERBRAUCH ' + per);
 const pvE = live ? Math.max(0, d.pv) : (mode === 'month' ? d.mPv : (mode === 'year' ? d.yPv : d.pvDay));
 set('k4l', live ? 'PV' : 'PV ' + per);
-set('k4', live ? this._pw(pvE) : (mode === 'year' ? f(pvE / 1000, 2) + '<small>MWh</small>' : (pvE >= 1000 ? f(pvE / 1000, 0) + '<small>MWh</small>' : f(pvE, 0) + '<small>kWh</small>')));
+set('k4', live ? this._pw(pvE) : (mode === 'year' ? f(pvE / 1000, 2) + '<small>MWh</small>' : this._en(pvE)));
 const k4e = R.getElementById('k4'); if (k4e) k4e.style.color = '#ffa726';
 let aut = d.aut, slf = d.self;
 if (live) {
@@ -1009,9 +1009,11 @@ async _cmpDay() {
 if (this._dayBusy) return;
 const c = this._c, h = this._h;
 if (!h || !c || this._mode !== 'day') return;
-if (this._d24 && Date.now() - this._d24.at < 180000) return;
+if (this._d24 && Date.now() - this._d24.at < 180000 && (isFinite(this._d24.saved) || isFinite(this._d24.cost))) return;
+if (this._dayT && Date.now() - this._dayT < 30000) return;
 this._dayBusy = true;
-const at = Date.now() - 24 * 3600e3, price = (this._d && this._d.price) || 0;
+const at = Date.now() - 24 * 3600e3;
+const price = (this._d && this._d.price) || parseFloat((h.states[c.price] || {}).state) || 0;
 const out = { at: Date.now(), saved: NaN, cost: NaN };
 try {
 const ids = [c.day && c.day.pv, c.day && c.day.feed, c.battery_charge, c.day && c.day.batt_discharge, c.day && c.day.grid].filter(Boolean);
@@ -1023,8 +1025,41 @@ if (c.day && (c.day.pv || c.day.feed)) out.saved = Math.max(0, gv(c.day.pv) - gv
 if (c.day && c.day.grid && o[c.day.grid] !== undefined) out.cost = gv(c.day.grid) * price;
 }
 } catch (e) { }
+if (!isFinite(out.saved) || !isFinite(out.cost)) {
+try {
+const sb = await this._cmpDayStats(price);
+if (!isFinite(out.saved) && isFinite(sb.saved)) out.saved = sb.saved;
+if (!isFinite(out.cost) && isFinite(sb.cost)) out.cost = sb.cost;
+} catch (e) { }
+}
+this._dayT = (isFinite(out.saved) || isFinite(out.cost)) ? 0 : Date.now();
 this._d24 = out; this._ui();
 this._dayBusy = false;
+}
+async _cmpDayStats(price) {
+const c = this._c, h = this._h;
+if (!c || !h || !price) return {};
+if (!c.day && !this._dmd) return {};
+const y = c.year || {};
+const arr = x => Array.isArray(x) ? x.filter(Boolean) : (x ? [x] : []);
+const pvIds = arr(y.pv), buyId = y.buy, sellId = y.sell, chgId = y.charge, disId = y.discharge;
+const ids = [...pvIds, buyId, sellId, chgId, disId].filter(Boolean);
+if (!ids.length) return {};
+const now = new Date();
+const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+const end = new Date(now.getTime() - 24 * 3600e3);
+let r = {};
+try {
+r = await h.callWS({ type: 'recorder/statistics_during_period', start_time: start.toISOString(), end_time: end.toISOString(), statistic_ids: ids, period: 'hour', types: ['change'] });
+} catch (e) { return {}; }
+const sum = id => (id && r[id] ? r[id].reduce((a, x) => a + (isFinite(x.change) ? x.change : 0), 0) : 0);
+const pv = pvIds.reduce((a, id) => a + sum(id), 0);
+const out = {};
+if (c.day && c.day.pv) out.saved = Math.max(0, sum(c.day.pv) - sum(c.day.feed) - sum(c.battery_charge) + sum(c.day.batt_discharge)) * price;
+else if (pvIds.length || sellId) out.saved = Math.max(0, pv - sum(sellId) - sum(chgId) + sum(disId)) * price;
+const gridId = (c.day && c.day.grid) || buyId;
+if (gridId) out.cost = sum(gridId) * price;
+return out;
 }
 async _valsAt(ids, stamps) {
 const h = this._h;
@@ -1570,8 +1605,6 @@ const dl = q.ytdL > 0 ? (q.ytd / q.ytdL - 1) * 100 : 0;
 const col = Math.abs(dl) < 1 || m.good === 0 ? 'var(--secondary-text-color)' : ((dl > 0) === (m.good > 0) ? '#66bb6a' : '#ef5350');
 const kw = v => Math.abs(v) >= 1000 ? f(v / 1000, 2) + '<small>MWh</small>' : f(v, 0) + '<small>kWh</small>';
 const dz = q.tot1 > 0 ? (q.exp / q.tot1 - 1) * 100 : 0;
-const Z4 = Q0.yr[CY - 1] || null, y4 = Z4 ? Z4.ytd : 0, t4 = Z4 ? Z4.ytd + Z4.rem : 0;
-const d4a = y4 > 0 ? (q.ytdL / y4 - 1) * 100 : 0, d4b = t4 > 0 ? (q.tot1 / t4 - 1) * 100 : 0;
 const cls = v => Math.abs(v) < 0.5 ? 'eq' : ((v > 0) === (m.good > 0) ? 'up' : 'dn');
 const dl2 = (v, lab2) => '<div><b class="' + cls(v) + '">' + (Math.abs(v) < 0.5 ? '\u2013' : (v > 0 ? '+' : '\u2212')) + f(Math.abs(v), 1) + ' %</b><span class="lb">' + lab2 + '</span></div>';
 R.getElementById('ys').innerHTML =
@@ -1580,8 +1613,8 @@ R.getElementById('ys').innerHTML =
 '<div class="kst"><div class="krow"><span class="l">ERWARTET</span><span class="v">' + kw(q.exp) + '</span></div><div class="cmp">' + (q.tot1 > 0 ? dl2(dz, 'GEGEN\u00dcBER GESAMTJAHR ' + CY) : '') + '</div></div>' +
 '<div class="ydiv"></div>' +
 '<div class="ycap">' + CY + ' \u00b7 vorjahr</div>' +
-'<div class="kst"><div class="krow"><span class="l">GLEICHER ZEITRAUM</span><span class="v">' + kw(q.ytdL) + '</span></div><div class="cmp">' + (y4 > 0 ? dl2(d4a, 'GEGEN\u00dcBER ' + (CY - 1)) : '') + '</div></div>' +
-'<div class="kst"><div class="krow"><span class="l">GESAMTJAHR</span><span class="v">' + kw(q.tot1) + '</span></div><div class="cmp">' + (t4 > 0 ? dl2(d4b, 'GEGEN\u00dcBER GESAMTJAHR ' + (CY - 1)) : '') + '</div></div>';
+'<div class="kst"><div class="krow"><span class="l">GLEICHER ZEITRAUM</span><span class="v">' + kw(q.ytdL) + '</span></div></div>' +
+'<div class="kst"><div class="krow"><span class="l">GESAMTJAHR</span><span class="v">' + kw(q.tot1) + '</span></div></div>';
 const mo = new Date().getMonth(), mx = Math.max(1, ...q.m1, ...q.m2), lab = 'JFMAMJJASOND';
 let b = '';
 for (let i = 0; i < 12; i++) {
