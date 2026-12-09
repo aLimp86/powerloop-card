@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.1 — 2026-12-09
+
+### Fixed
+
+- Switching between live and day/month/year fades cleanly now: the feed-in revenue fades out with its old values first, then the main consumer fades in (and the other way round).
+- Feed-in revenue sits 12 px lower on the outer track.
+
 ## 3.2.0 — 2026-12-09
 
 ### Added
