@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.1.1 — 2026-12-09
+
+### Fixed
+
+- Ring values are no longer rounded to whole kWh. The values around the ring keep their decimals (`0,41 kWh` instead of `1,0 kWh`) and always add up to the value in the centre.
+- The centre value (house consumption) uses the same decimals as the ring, so the three segments and the total match.
+
+### Added
+
+- Battery, self-sufficiency and self-consumption follow one value scale: red below ~25 %, orange around 50 %, green/teal towards 100 %. The percentage text and the ring arcs use the same colour; the PV value keeps its orange.
+
+### Internal
+
+- Version string in the console banner updated.
+
 ## 3.1.0 — 2026-12-09
 
 ### Fixed
