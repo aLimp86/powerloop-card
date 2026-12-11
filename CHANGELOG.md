@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.7 — 2026-12-11
+
+### Fixed
+
+- Initial load: labels, values and icons now stay hidden until their final ring positions are known. They no longer appear stacked at the top edge and then disappear.
+
 ## 3.2.6 — 2026-12-11
 
 ### Fixed
