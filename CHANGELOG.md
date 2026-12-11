@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.3 — 2026-12-11
+
+### Fixed
+
+- Live view: a change in the PV/grid/battery mix now glides through the ring instead of snapping. The labels follow the same eased mix, and the coloured ring gradient follows every frame (it previously jumped to the new values on each sensor update and refreshed only five times a second).
+- Ring labels that keep out of each other's way no longer jump sideways; their offset is eased too.
+- Switching from Tag/Monat/Jahr to Live keeps the main consumer tile hidden until the old ring values have faded out, then fades it in. Switching away from Live fades the tile out before its value changes.
+- When a signed grid sensor is configured together with separate import/export sensors, the signed sensor now wins. Grid import/export, the calculated house consumption and the battery flow then come from the same, current reading instead of a stale split sensor.
+
 ## 3.2.2 — 2026-12-09
 
 ### Changed
