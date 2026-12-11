@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.5 — 2026-12-11
+
+### Changed
+
+- Year view: the displayed category totals are rounded with a largest-remainder distribution, so their one-decimal values add up exactly to the centre total (for example 3.5 + 3.2 + 2.0 = 8.7 MWh).
+- Energy values (W, kW, kWh, MWh) are rounded to at most one decimal place, including the centre house-consumption value. Monetary amounts and prices keep two decimals.
+
 ## 3.2.4 — 2026-12-11
 
 ### Fixed
