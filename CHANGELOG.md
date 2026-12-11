@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.2.6 — 2026-12-11
+
+### Fixed
+
+- On first load, the labels and icons are placed directly at their final ring positions instead of sliding in while the ring builds.
+- Month and day views: the displayed category totals are rounded with a largest-remainder distribution, so their values add up exactly to the centre total, just like the year view already did.
+
 ## 3.2.5 — 2026-12-11
 
 ### Changed
