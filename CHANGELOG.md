@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.2.4 — 2026-12-11
+
+### Fixed
+
+- Live view: when an overlay label fades out because its share drops to zero, it now stays at its last position while fading instead of sliding to a new angle. Hidden labels also stop pushing the remaining labels aside. This makes the final fade-out of grid import (or battery) soft instead of a visible slide.
+- Switching between Live, Tag, Monat and Jahr now eases the ring background and the particle colours instead of jumping to the new mix on the first frame. The conic gradient follows the same smoothed distribution as live changes, and the particle cross-fade lasts as long as the label transition.
+- Ring labels follow their segment centre with less positional lag. Collision offsets are released immediately instead of after a 900 ms hold, and a resize recalculates them for the new geometry. A label no longer keeps an old exclusion-zone offset while the ring grows and then flies back to its real position.
+- Sources that are not active in the selected view keep moving with their shrinking segment and dissolve over 0.8 s while their ring share runs linearly to exactly 0. No frozen tail and no final jump.
+- The label flight along the ring orbit now uses a stronger ease-in-out curve (quintic): it starts gently, moves noticeably faster through the middle, and brakes softly at the destination.
+- When a value changes unit (for example W to kWh or MWh), the new unit is applied early in the transition and the label's measured width and height are eased while it is still flying. The size is settled before it reaches the destination, so its position no longer jumps.
+- When switching between any two views, visible labels fly along the ring orbit to their destination and stay visible on the way. Labels that were not visible before are placed at the destination immediately and fade in there earlier, so they no longer drift into place. The extra fade-out/fade-in during the flight is gone; categories that disappear still fade normally.
+- When switching into Live, the main consumer tile is fully shown at the end of the transition instead of starting a delayed CSS fade afterwards. Overlay labels keep clear of its reserved area.
+- Labels fly to their destination more slowly. The ring background reaches its final weights first, so the values now arrive after the background instead of arriving while it is still settling.
+- After a view switch, the ring distribution is snapped to its final weights before the label hold is released, so the labels no longer drift slightly once they have arrived.
+- A newly appearing label now checks its destination against all other visible labels, not only those earlier in the list, so it no longer overlaps an existing value near 12 o'clock.
+- Segments thinner than 1.5 % now shrink and blend continuously instead of disappearing at a hard threshold, so their feathered edge is kept until the segment is fully gone.
+
 ## 3.2.3 — 2026-12-11
 
 ### Fixed
