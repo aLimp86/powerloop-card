@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.8 — 2026-12-12
+
+### Changed
+
+- Reduced the safety margin around the main-consumer tile, so overlay labels can sit closer to it while still avoiding the tile itself.
+
 ## 3.2.7 — 2026-12-11
 
 ### Fixed
