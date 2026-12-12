@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.9 — 2026-12-12
+
+### Changed
+
+- The main-consumer safety zone now uses its inner visual box without extra padding, and the collision search resolves finer steps. Overlay labels can sit directly under or next to the main consumer instead of being pushed away.
+
 ## 3.2.8 — 2026-12-12
 
 ### Changed
