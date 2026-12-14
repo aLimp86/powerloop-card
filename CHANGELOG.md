@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.10 — 2026-12-14
+
+### Changed
+
+- Newly appearing ring labels fade in faster: the fade starts earlier and uses a shorter 0.18 s opacity transition.
+
 ## 3.2.9 — 2026-12-12
 
 ### Changed
