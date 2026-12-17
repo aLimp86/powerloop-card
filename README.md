@@ -13,6 +13,8 @@ That is the whole setup.
 
 ![PowerLoop Card](docs/preview.gif)
 
+![PowerLoop Card – light mode](docs/preview-light.png)
+
 ---
 
 ## One-click setup
