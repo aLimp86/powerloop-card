@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.11 — 2026-12-17
+
+### Fixed
+
+- A category with a very small but non-zero share now keeps its value label and gets a minimum segment width of 2 % on the ring, so it stays visible (for example 1 kWh battery in month view or 0.1 kWh in day view). Only categories whose target share is actually zero are dissolved and hidden.
+
 ## 3.2.10 — 2026-12-14
 
 ### Changed
