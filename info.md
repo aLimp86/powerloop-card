@@ -6,7 +6,7 @@ Add the card and it shows live consumption and the energy mix immediately. One m
 
 Nothing is invented: without a price the card shows `–` instead of fake costs.
 
-![PowerLoop Card](docs/preview.png)
+![PowerLoop Card](docs/preview.gif)
 
 ```yaml
 type: custom:powerloop-card
