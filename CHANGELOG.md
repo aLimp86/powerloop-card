@@ -4,12 +4,13 @@
 
 ### Changed
 
-- **Light-mode contrast & colour:** semantic colour tokens for light and dark mode. In light mode text and values keep at least 4.5:1 contrast while the orange accent stays vivid (brighter ring particles, arc stroke, icons, chart lines and bars); selected pills are solid in their semantic colour with white text. The dark red was brightened slightly.
-- **Typography and touch targets:** minimum label size 11 px, larger segmented controls, mode buttons and consumer rows with 44 px touch targets. Focus rings (`:focus-visible`) are visible for keyboard users.
-- **Charts:** the detail charts now have a time axis, value labels, a zero baseline, a last-value marker and accessible descriptions including a screen-reader data table. The cost chart gets readable axes, larger labels and a loading state; the year bars distinguish current and previous year by fill pattern as well as colour.
-- **Year comparison:** instant cached display (localStorage, 24 h) with background refresh and a skeleton loading state; missing values are announced per month.
-- **Accessibility:** segmented controls expose `aria-pressed`, groups have labels, the ring provides a screen-reader summary, and the consumer chart supports keyboard navigation (arrow keys, Home/End, Esc) with an aria-live tooltip. The ring animation respects `prefers-reduced-motion` and pauses in background tabs.
-- **Mobile:** cards use their natural content height on narrow viewports instead of a fixed row height; the ring and all cards scale without horizontal overflow.
+- **Contrast & colour:** semantic colour tokens for light and dark mode. Text and values keep at least 4.5:1 contrast in both modes; light mode keeps a vivid orange accent (ring particles, arc stroke, icons, chart lines and bars). Selected pills are solid in their semantic colour in both modes, with white text in light mode and dark text on the bright colours in dark mode.
+- **Typography & scaling:** label sizes use `rem`/`clamp` (minimum 12 px) and canvas chart labels follow the root font size. Segmented controls, mode buttons and consumer rows have 44 px touch targets and visible `:focus-visible` rings. When the system text size is enlarged, cards switch to their natural content height so nothing is clipped.
+- **Charts:** detail charts show axes, value labels, a zero line and markers that differ by shape as well as colour; multi-series lines use dash patterns. Detail and cost charts support pointer and keyboard exploration (arrow keys, Home/End, Esc) with an aria-live tooltip, and have visible loading/empty states. Year bars get a y-axis with ticks, a focus/hover tooltip per month, solid vs. hatched bars, a legend with totals and scale, and a data table. The consumer chart supports keyboard navigation and an aria-live tooltip; all charts provide summaries and screen-reader tables.
+- **System settings:** `prefers-contrast: more` uses stronger tokens and borders, `prefers-reduced-transparency` removes translucent gradients, and `forced-colors` shows the data tables instead of canvas/SVG charts. The ring animation respects `prefers-reduced-motion` and pauses in background tabs.
+- **Year comparison:** instant cached display (localStorage, 24 h) with background refresh and a skeleton loading state.
+- **Mobile & large text:** cards use their natural content height up to 768 px viewport width or when the root font size is enlarged, instead of a fixed row height; no horizontal overflow. The details header total is hidden in that mode because it is repeated in the card.
+- **Card editor:** themed colours, focus rings, 44 px controls and readable font sizes.
 - **Details card, battery tab:** optional theoretical usable battery SOC (`soc_theory`), see PowerLoop Extra 2.3.0.
 
 ## 3.2.11 — 2026-12-17
