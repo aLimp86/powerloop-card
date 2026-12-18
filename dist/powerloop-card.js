@@ -669,7 +669,7 @@ button{font-family:inherit}
 #mp button.on[data-m="sell"]{color:var(--pl-ok);background:rgba(var(--pl-ok-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-ok-rgb),.46)}
 #tseg button.on[data-t="cost"]{color:var(--pl-money);background:rgba(var(--pl-money-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-money-rgb),.46)}
 /* Consumer card: soft indigo accent and subtle tinted glass surface */
-:host([data-sec="cons"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-cons-rgb),.055),rgba(var(--pl-cons-rgb),.018) 52%,rgba(var(--pl-cons-rgb),.006)),var(--pl-card-bg)!important;border-color:rgba(var(--pl-cons-rgb),.16)!important}
+:host([data-sec="cons"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-cons-rgb),.04),rgba(var(--pl-cons-rgb),.014) 52%,rgba(var(--pl-cons-rgb),.004)),var(--pl-card-bg)!important;border-color:rgba(var(--pl-cons-rgb),.12)!important}
 @media (prefers-contrast: more){:host([data-sec="cons"]) .cnt{border-color:rgba(var(--pl-cons-rgb),.55)!important}}
 @media (prefers-reduced-transparency: reduce){:host([data-sec="cons"]) .cnt{background:var(--pl-card-bg-solid)!important}}
 @media (forced-colors: active){:host([data-sec="cons"]) .cnt{background:Canvas!important;border-color:CanvasText!important}}
@@ -677,6 +677,15 @@ button{font-family:inherit}
 :host(.ring) .hero{box-shadow:var(--pl-card-shadow),inset 0 0 26px -16px var(--ring-glow,transparent)!important}
 @media (prefers-reduced-transparency: reduce){:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}}
 @media (forced-colors: active){:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}:host(.ring) .hero{box-shadow:none!important}}
+/* Ultra-subtle card tint matching the selected category tab colour */
+:host([data-sec="details"][data-tint="pv"]) .cnt,:host([data-sec="year"][data-tint="pv"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-pv-viv-rgb),.04),rgba(var(--pl-pv-viv-rgb),.012) 52%,rgba(var(--pl-pv-viv-rgb),.003)),var(--pl-card-bg)!important}
+:host([data-sec="details"][data-tint="nz"]) .cnt,:host([data-sec="year"][data-tint="buy"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-grid-rgb),.035),rgba(var(--pl-grid-rgb),.01) 52%,rgba(var(--pl-grid-rgb),.003)),var(--pl-card-bg)!important}
+:host([data-sec="details"][data-tint="ba"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-batt-rgb),.035),rgba(var(--pl-batt-rgb),.01) 52%,rgba(var(--pl-batt-rgb),.003)),var(--pl-card-bg)!important}
+:host([data-sec="year"][data-tint="load"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-load-rgb),.035),rgba(var(--pl-load-rgb),.01) 52%,rgba(var(--pl-load-rgb),.003)),var(--pl-card-bg)!important}
+:host([data-sec="year"][data-tint="sell"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-ok-rgb),.035),rgba(var(--pl-ok-rgb),.01) 52%,rgba(var(--pl-ok-rgb),.003)),var(--pl-card-bg)!important}
+:host([data-sec="tech"][data-tint="cost"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-money-rgb),.035),rgba(var(--pl-money-rgb),.01) 52%,rgba(var(--pl-money-rgb),.003)),var(--pl-card-bg)!important}
+@media (prefers-reduced-transparency: reduce){:host([data-sec][data-tint]) .cnt{background:var(--pl-card-bg-solid)!important}}
+@media (forced-colors: active){:host([data-sec][data-tint]) .cnt{background:Canvas!important;border-color:CanvasText!important}}
 `;
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
@@ -980,7 +989,7 @@ return { l: b.left - r.left - P - I, t: b.top - r.top - P - I, r: b.right - r.le
 _build() {
 installTr(this);
 this._autoTheme(true);
-this._built = true; const c = this._c, sec = this._sec || 'ring'; this.classList.toggle('cons', sec === 'cons'); this.classList.toggle('ring', sec === 'ring'); if (this.dataset) { this.dataset.sec = sec; if (sec === 'details') this.dataset.tint = this._ptab || 'all'; else if (sec === 'year') this.dataset.tint = this._ym || 'pv'; }
+this._built = true; const c = this._c, sec = this._sec || 'ring'; this.classList.toggle('cons', sec === 'cons'); this.classList.toggle('ring', sec === 'ring'); if (this.dataset) { this.dataset.sec = sec; if (sec === 'details') this.dataset.tint = this._ptab || 'all'; else if (sec === 'year') this.dataset.tint = this._ym || 'pv'; else if (sec === 'tech') this.dataset.tint = 'base'; }
 const hico = sec === 'cons' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.7 12 3.6l8.4 7.1"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5h4v5"/></svg>' : sec === 'money' ? ICON.eu : sec === 'year' ? ICON.ch : ICON.pv;
 const hcol = sec === 'cons' ? 'var(--pl-cons)' : sec === 'money' ? 'var(--pl-money)' : sec === 'year' ? 'var(--secondary-text-color)' : 'var(--pl-pv)';
 const htl = c.title || (sec === 'cons' ? 'Verbraucher' : sec === 'money' ? 'Kostenbilanz' : sec === 'year' ? 'Jahresvergleich' : sec === 'tech' ? 'Anlage' : 'Details');
@@ -1148,6 +1157,7 @@ this._ui();
 R.querySelectorAll('#tseg button').forEach(b => b.addEventListener('click', () => {
 R.querySelectorAll('#tseg button').forEach(x => x.classList.toggle('on', x === b));
 R.querySelectorAll('.ttab>.pan').forEach(p => p.classList.toggle('act', p.dataset.t === b.dataset.t));
+if (this.dataset) this.dataset.tint = b.dataset.t;
 }));
 if (c.year && sec === 'year') {
 R.getElementById('mp').innerHTML = MET.map(m => '<button data-m="' + m.k + '">' + m.s + '</button>').join('');
