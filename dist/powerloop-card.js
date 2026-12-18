@@ -179,7 +179,7 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 #mp button.on[data-m="sell"]{color:var(--pl-ok);background:rgba(var(--pl-ok-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-ok-rgb),.55)}
 .ycatseg{margin:12px 0 0}
 .segcats{max-width:100%}
-.segcats button{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;gap:4px;padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:0;white-space:nowrap}
+.segcats button{box-sizing:border-box;min-height:44px;min-width:52px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:0;white-space:nowrap}
 .segcats button i{width:6px;height:6px;border-radius:2px;display:inline-block;flex:0 0 auto}
 .ycap{margin:0 0 11px;font-size:var(--pl-fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--secondary-text-color)}
 .ygrp{margin-top:11px}
