@@ -4,7 +4,7 @@
 
 ### Changed
 
-- **Light-mode contrast:** semantic colour tokens for light and dark mode. In light mode the coloured values, labels and active states use darker tones (at least 4.5:1 on the card background); the dark red was brightened slightly.
+- **Light-mode contrast & colour:** semantic colour tokens for light and dark mode. In light mode text and values keep at least 4.5:1 contrast while the orange accent stays vivid (brighter ring particles, arc stroke, icons, chart lines and bars); selected pills are solid in their semantic colour with white text. The dark red was brightened slightly.
 - **Typography and touch targets:** minimum label size 11 px, larger segmented controls, mode buttons and consumer rows with 44 px touch targets. Focus rings (`:focus-visible`) are visible for keyboard users.
 - **Charts:** the detail charts now have a time axis, value labels, a zero baseline, a last-value marker and accessible descriptions including a screen-reader data table. The cost chart gets readable axes, larger labels and a loading state; the year bars distinguish current and previous year by fill pattern as well as colour.
 - **Year comparison:** instant cached display (localStorage, 24 h) with background refresh and a skeleton loading state; missing values are announced per month.
