@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.3.0 – 2026-12-18
+
+### Changed
+
+- **Light-mode contrast:** semantic colour tokens for light and dark mode. In light mode the coloured values, labels and active states use darker tones (at least 4.5:1 on the card background); the dark red was brightened slightly.
+- **Typography and touch targets:** minimum label size 11 px, larger segmented controls, mode buttons and consumer rows with 44 px touch targets. Focus rings (`:focus-visible`) are visible for keyboard users.
+- **Charts:** the detail charts now have a time axis, value labels, a zero baseline, a last-value marker and accessible descriptions including a screen-reader data table. The cost chart gets readable axes, larger labels and a loading state; the year bars distinguish current and previous year by fill pattern as well as colour.
+- **Year comparison:** instant cached display (localStorage, 24 h) with background refresh and a skeleton loading state; missing values are announced per month.
+- **Accessibility:** segmented controls expose `aria-pressed`, groups have labels, the ring provides a screen-reader summary, and the consumer chart supports keyboard navigation (arrow keys, Home/End, Esc) with an aria-live tooltip. The ring animation respects `prefers-reduced-motion` and pauses in background tabs.
+- **Mobile:** cards use their natural content height on narrow viewports instead of a fixed row height; the ring and all cards scale without horizontal overflow.
+- **Details card, battery tab:** optional theoretical usable battery SOC (`soc_theory`), see PowerLoop Extra 2.3.0.
+
 ## 3.2.11 — 2026-12-17
 
 ### Fixed
