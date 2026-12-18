@@ -188,14 +188,14 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .ygrp .kst .v small{font-size:var(--pl-fs-sm)}
 .ygrp .kst .cmp{min-height:16px;margin-top:1px}
 .ydiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0}
-.yr .ybars{height:clamp(108px,6.75rem,216px);margin-top:0}
+.yr .ybars{height:clamp(96px,6rem,204px);margin-top:0}
 .yr .ybrw{margin-top:10px}
 .ybars::before{content:'';position:absolute;left:0;right:0;top:calc((100% - var(--pl-ymonth))/2);border-top:1px dashed var(--pl-track);pointer-events:none;z-index:0}
 .ybars::after{content:'';position:absolute;left:0;right:0;top:0;border-top:1px solid var(--pl-track);pointer-events:none;z-index:0}
 .ybars>.mg,.ybars>.ysk{position:relative;z-index:1}
 .yr .ylg{margin-top:8px}
-.ysegwrap{display:flex;justify-content:center;margin:11px 0 2px}
-@container card (min-width:381px){.yr .ybars{height:clamp(122px,7.625rem,244px)}}
+.ysegwrap{display:flex;justify-content:center;margin:10px 0 6px}
+@container card (min-width:381px){.yr .ybars{height:clamp(102px,6.375rem,218px)}}
 .panels{display:grid;gap:12px;margin-top:0}
 .pan.money{min-width:0}
 .pan.money .kst,.pan.money .krow,.pan.money .cmp,.pan.money .kstats{min-width:0}
@@ -536,7 +536,7 @@ button{font-family:inherit}
 :host([data-pl-big]) .rw > #ringsum{display:block!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:4px 2px!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font-size:var(--pl-fs-sm);line-height:1.55;color:var(--primary-text-color)}
 /* Unified card surface: header sits inside the card background (non-ring cards) */
 :host(:not(.ring)) ha-card{padding:0}
-:host(:not(.ring)) .cnt{box-sizing:border-box;padding:8px 14px 12px;border-radius:24px;border:1px solid rgba(128,128,128,.22);background:var(--ha-card-background,var(--card-background-color,#fff));transition:background .3s ease,border-color .3s ease;overflow:hidden}
+:host(:not(.ring)) .cnt{box-sizing:border-box;padding:8px 14px 16px;border-radius:24px;border:1px solid rgba(128,128,128,.22);background:var(--ha-card-background,var(--card-background-color,#fff));transition:background .3s ease,border-color .3s ease;overflow:hidden}
 :host(:not(.ring)) .hdr{margin-bottom:2px}
 :host([data-sec="details"]) .hdr .r,:host([data-sec="tech"]) .hdr .r{display:none}
 :host([data-sec="details"]) .cnt{background:linear-gradient(160deg,rgba(128,128,128,.16),rgba(128,128,128,.04)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(128,128,128,.30)}

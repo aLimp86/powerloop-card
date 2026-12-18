@@ -4,6 +4,7 @@
 
 ### Changed
 
+- **Bottom navigation:** the bottom period/year selectors keep a minimum gap to the card edge (about 19–26 px in tested layouts); the year comparison card has slightly flatter bars and a bottom margin so its year selector no longer nearly overlaps the card border.
 - **Ring:** the feed-in revenue label (EINSPEISEVERGÜTUNG) sits lower with a clear gap below the header divider; its collision exclusion zone follows the new position.
 - **Card layout:** the header now sits inside the card background on every card. All cards share a neutral, theme-adaptive frosted-glass surface (translucent, subtle border/shadow); accents stay on icons, values, active controls and charts. A subtle divider under the header separates it from the content, and the consumer list scrollbar uses the card-colour palette instead of the dark default. The consumer card accent changed from magenta to slate blue.
 - **Consumer card:** removed the last magenta tints (chart panel background, chart divider and legacy list selection styles); every accent in the consumer card now uses the slate-blue palette.
