@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.2 – 2026-12-18
+
+### Fixed
+
+- **Spacing:** unified outer padding and bottom gaps across all cards. The 2023/2024/2025 year selector keeps the same clear gap to the card edge at every width; the year bars and legend adapt in narrow grid columns without overflowing, and the cost card bottom navigation is anchored consistently.
+
 ## 4.0.1 – 2026-12-18
 
 ### Fixed
