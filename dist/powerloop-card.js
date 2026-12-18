@@ -565,7 +565,6 @@ button{font-family:inherit}
 }
 /* Neutral frosted-glass card surface for all cards; accents stay on icons/values */
 :host(:not(.ring)) .cnt,:host(.ring) .hero{background:var(--pl-card-bg)!important;border:1px solid var(--pl-card-border)!important;box-shadow:var(--pl-card-shadow)!important}
-:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}
 .clist{scrollbar-color:var(--pl-scroll) transparent}
 .clist::-webkit-scrollbar{width:8px;height:8px}
 .clist::-webkit-scrollbar-track{background:transparent}
@@ -674,6 +673,10 @@ button{font-family:inherit}
 @media (prefers-contrast: more){:host([data-sec="cons"]) .cnt{border-color:rgba(var(--pl-cons-rgb),.55)!important}}
 @media (prefers-reduced-transparency: reduce){:host([data-sec="cons"]) .cnt{background:var(--pl-card-bg-solid)!important}}
 @media (forced-colors: active){:host([data-sec="cons"]) .cnt{background:Canvas!important;border-color:CanvasText!important}}
+/* Ring: restore category-tinted background, glow and gradient border */
+:host(.ring) .hero{box-shadow:var(--pl-card-shadow),inset 0 0 26px -16px var(--ring-glow,transparent)!important}
+@media (prefers-reduced-transparency: reduce){:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}}
+@media (forced-colors: active){:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}:host(.ring) .hero{box-shadow:none!important}}
 `;
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
