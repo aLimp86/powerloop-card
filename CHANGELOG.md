@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.0.17 – 2026-12-18
+
+### Fixed
+
+- **Global classic switch in light themes:** theme detection for classic mode now reads the Home Assistant theme text colour from the document instead of the card’s overridden classic `--primary-text-color`, so all cards consistently switch to the light classic palette (`#fefaf8`, black text) when the active HA theme is light and to the dark classic palette (`#1f2027`, white text) when it is dark. The switch card uses the same detection.
+
+## 4.0.16 – 2026-12-18
+
+### Added
+
+- **Global classic design switch:** new `custom:powerloop-theme-switch` card (placed in the PV dashboard) toggles the classic pre-theme design for **all** PowerLoop cards at once (ring, details, money, year, tech, consumer). State is stored per browser (`localStorage`) and broadcast live, so every card switches immediately without reload. Classic mode now covers fixed orange/blue/teal data palette, classic opaque card surfaces `#1f2027` / `#fefaf8`, classic borders/shadows, neutral white/black/grey typography, neutral selection pills across all cards, and existing per-card classic/background options still work.
+
 ## 4.0.15 – 2026-12-18
 
 ### Added
