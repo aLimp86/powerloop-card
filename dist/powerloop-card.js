@@ -99,8 +99,8 @@ const MET = [
 { k: 'sell', n: 'Einspeisung', s: 'Einspeisung', c: '#66bb6a', good: 1 }
 ];
 const CSS = `:host{display:block}
-:host{--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-grid:#4d8dff;--pl-batt:#26a69a;--pl-load:#42a5f5;--pl-cons:#e879f9;--pl-money:#a78bfa;--pl-ok:#66bb6a;--pl-bad:#f87171;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:232,121,249;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:248,113,113;--pl-focus:#93c5fd;--pl-bar:#9aa8c4;--pl-s1:#fbbf24;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(128,128,128,.2);--pl-on-accent:#14151a;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px)}
-:host([data-pl-theme="light"]){--pl-pv:#c64508;--pl-pv-line:#ea580c;--pl-pv-viv:#ff7a00;--pl-grid:#1d4ed8;--pl-batt:#0f766e;--pl-load:#0369a1;--pl-cons:#a21caf;--pl-money:#6d28d9;--pl-ok:#15803d;--pl-bad:#b91c1c;--pl-pv-rgb:198,69,8;--pl-pv-viv-rgb:255,122,0;--pl-grid-rgb:29,78,216;--pl-batt-rgb:15,118,110;--pl-load-rgb:3,105,161;--pl-cons-rgb:162,28,175;--pl-money-rgb:109,40,217;--pl-ok-rgb:21,128,61;--pl-bad-rgb:185,28,28;--pl-focus:#1d4ed8;--pl-bar:#64748b;--pl-s1:#ea580c;--pl-s2:#c2410c;--pl-s3:#9a3412;--pl-track:rgba(100,116,139,.22);--pl-on-accent:#ffffff}
+:host{--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-grid:#4d8dff;--pl-batt:#26a69a;--pl-load:#42a5f5;--pl-cons:#e879f9;--pl-money:#a78bfa;--pl-ok:#66bb6a;--pl-bad:#f87171;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:232,121,249;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:248,113,113;--pl-focus:#93c5fd;--pl-bar:#9aa8c4;--pl-s1:#fbbf24;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(128,128,128,.2);--pl-on-accent:#14151a;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px);--pl-card-bg:rgba(30,31,40,.58);--pl-card-bg-solid:#1f2027;--pl-card-border:rgba(255,255,255,.14);--pl-card-shadow:0 10px 30px rgba(0,0,0,.20);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(255,255,255,.32);--pl-scroll-hover:rgba(255,255,255,.5)}
+:host([data-pl-theme="light"]){--pl-pv:#c64508;--pl-pv-line:#ea580c;--pl-pv-viv:#ff7a00;--pl-grid:#1d4ed8;--pl-batt:#0f766e;--pl-load:#0369a1;--pl-cons:#a21caf;--pl-money:#6d28d9;--pl-ok:#15803d;--pl-bad:#b91c1c;--pl-pv-rgb:198,69,8;--pl-pv-viv-rgb:255,122,0;--pl-grid-rgb:29,78,216;--pl-batt-rgb:15,118,110;--pl-load-rgb:3,105,161;--pl-cons-rgb:162,28,175;--pl-money-rgb:109,40,217;--pl-ok-rgb:21,128,61;--pl-bad-rgb:185,28,28;--pl-focus:#1d4ed8;--pl-bar:#64748b;--pl-s1:#ea580c;--pl-s2:#c2410c;--pl-s3:#9a3412;--pl-track:rgba(100,116,139,.22);--pl-on-accent:#ffffff;--pl-card-bg:rgba(255,255,255,.56);--pl-card-bg-solid:#f6f7fb;--pl-card-border:rgba(255,255,255,.72);--pl-card-shadow:0 10px 28px rgba(40,55,85,.10);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(71,85,105,.35);--pl-scroll-hover:rgba(51,65,85,.55)}
 ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-border-radius,20px);padding:4px;color:var(--primary-text-color)}
 :host(.ring) ha-card{padding:0}
 :host(.ring) .hdr{padding:0 4px}
@@ -559,6 +559,25 @@ button{font-family:inherit}
 }
 @media (forced-colors: active){
 :host(:not(.ring)) .cnt{background:Canvas!important;border:1px solid CanvasText!important}
+}
+/* Neutral frosted-glass card surface for all cards; accents stay on icons/values */
+:host(:not(.ring)) .cnt,:host(.ring) .hero{background:var(--pl-card-bg)!important;border:1px solid var(--pl-card-border)!important;box-shadow:var(--pl-card-shadow)!important;backdrop-filter:var(--pl-card-blur);-webkit-backdrop-filter:var(--pl-card-blur)}
+:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}
+.clist{scrollbar-color:var(--pl-scroll) transparent}
+.clist::-webkit-scrollbar{width:8px;height:8px}
+.clist::-webkit-scrollbar-track{background:transparent}
+.clist::-webkit-scrollbar-thumb{background:var(--pl-scroll);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+.clist::-webkit-scrollbar-thumb:hover{background:var(--pl-scroll-hover);background-clip:padding-box}
+@media (prefers-contrast: more){
+ :host{--pl-card-bg:rgba(28,29,36,.9);--pl-card-border:rgba(255,255,255,.5);--pl-scroll:rgba(255,255,255,.6);--pl-scroll-hover:#fff}
+ :host([data-pl-theme="light"]){--pl-card-bg:rgba(255,255,255,.92);--pl-card-border:rgba(71,85,105,.6);--pl-scroll:rgba(51,65,85,.65);--pl-scroll-hover:#1e293b}
+}
+@media (prefers-reduced-transparency: reduce){
+ :host(:not(.ring)) .cnt,:host(.ring) .hero{background:var(--pl-card-bg-solid)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media (forced-colors: active){
+ :host(:not(.ring)) .cnt,:host(.ring) .hero{background:Canvas!important;border:1px solid CanvasText!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+ .clist{scrollbar-color:auto}
 }
 `;
 class PowerLoopCard extends HTMLElement {
