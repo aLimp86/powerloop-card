@@ -7,7 +7,7 @@
 const VERSION = '3.3.0';
 
 let LANG = 'de';
-const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "ÜBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GERÄTE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GRÖSSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERGÜTUNG": "FEED-IN TARIFF", "ERTRÄGE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERLÖS": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT · AUFTEILUNG DER LAST": "NOW · LOAD BREAKDOWN", "BEREIT": "IDLE", "RUHT": "IDLE", "LÄDT": "CHARGING", "LÄDT …": "CHARGING…", "ENTLÄDT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER WÄHLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN …": "LOADING DATA…", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "€/Jahr": "€/year", "€/JAHR": "€/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Vergütung (€)": "Cost & feed-in (€)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte für Skalen": "Reference values for scales", "Anlage (Kartentyp „Anlage“)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp „Verbraucher“)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Zähler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Zähler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazität": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Zähler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard – die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard – the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard – bitte im Feld „Hausverbrauch“ selbst auswählen.": "House consumption is not part of the Energy dashboard – please pick it in the “House consumption” field.", "PV wird aus den Strings summiert – ein eigener Gesamtsensor ist nicht nötig.": "PV is summed from the strings – no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte für Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung – Titel, Sprache und der Zeitraum-Schalter.": "Display only – title, language and the period switch.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird für Kosten, Ersparnis und Vergütung gebraucht – Zahl oder Entität. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in – a number or an entity. Without a price the card shows no cost figures.", "Nur nötig, wenn du eigene Tageszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur nötig, wenn du eigene Monatszähler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazität für Ladezeit und Winter-Reserve. Status und Modi gelten nur für die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional – leere Felder werden ausgeblendet.": "Everything optional – empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional – der Ring zeigt den größten Verbraucher, die Verbraucherkarte alle.": "Optional – the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-Übersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Geräteliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeisevergütung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0–1)": "Winter reserve (0–1)", "Gespart – aktuell": "Saved – current", "Gespart – heute": "Saved – today", "Gespart – Monat": "Saved – month", "Gespart – Jahr": "Saved – year", "Gespart – gesamt": "Saved – total", "Vergütung – aktuell": "Feed-in – current", "Vergütung – heute": "Feed-in – today", "Vergütung – Monat": "Feed-in – month", "Vergütung – Jahr": "Feed-in – year", "Vergütung – gesamt": "Feed-in – total", "PV-Erzeugung – mehrere Statistik-IDs": "PV generation – several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazität (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung – Summe mehrerer Sensoren": "PV total – sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Gerät": "Device", "Eintrag": "entry", "Entität": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Einträge.": "No entries yet.", "Standardmäßig wird die Sprache von Home Assistant verwendet.": "Home Assistant’s language is used by default."};
+const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "\u00dcBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GER\u00c4TE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GR\u00d6SSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERG\u00dcTUNG": "FEED-IN TARIFF", "ERTR\u00c4GE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERL\u00d6S": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT \u00b7 AUFTEILUNG DER LAST": "NOW \u00b7 LOAD BREAKDOWN", "BEREIT": "IDLE", "RUHT": "IDLE", "L\u00c4DT": "CHARGING", "L\u00c4DT \u2026": "CHARGING\u2026", "ENTL\u00c4DT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER W\u00c4HLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN \u2026": "LOADING DATA\u2026", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "\u20ac/Jahr": "\u20ac/year", "\u20ac/JAHR": "\u20ac/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Verg\u00fctung (\u20ac)": "Cost & feed-in (\u20ac)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte f\u00fcr Skalen": "Reference values for scales", "Anlage (Kartentyp \u201eAnlage\u201c)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp \u201eVerbraucher\u201c)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Z\u00e4hler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Z\u00e4hler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazit\u00e4t": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Z\u00e4hler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard \u2013 the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 bitte im Feld \u201eHausverbrauch\u201c selbst ausw\u00e4hlen.": "House consumption is not part of the Energy dashboard \u2013 please pick it in the \u201cHouse consumption\u201d field.", "PV wird aus den Strings summiert \u2013 ein eigener Gesamtsensor ist nicht n\u00f6tig.": "PV is summed from the strings \u2013 no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte f\u00fcr Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung \u2013 Titel, Sprache und der Zeitraum-Schalter.": "Display only \u2013 title, language and the period switch.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird f\u00fcr Kosten, Ersparnis und Verg\u00fctung gebraucht \u2013 Zahl oder Entit\u00e4t. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in \u2013 a number or an entity. Without a price the card shows no cost figures.", "Nur n\u00f6tig, wenn du eigene Tagesz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur n\u00f6tig, wenn du eigene Monatsz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazit\u00e4t f\u00fcr Ladezeit und Winter-Reserve. Status und Modi gelten nur f\u00fcr die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional \u2013 leere Felder werden ausgeblendet.": "Everything optional \u2013 empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional \u2013 der Ring zeigt den gr\u00f6\u00dften Verbraucher, die Verbraucherkarte alle.": "Optional \u2013 the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-\u00dcbersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Ger\u00e4teliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeiseverg\u00fctung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0\u20131)": "Winter reserve (0\u20131)", "Gespart \u2013 aktuell": "Saved \u2013 current", "Gespart \u2013 heute": "Saved \u2013 today", "Gespart \u2013 Monat": "Saved \u2013 month", "Gespart \u2013 Jahr": "Saved \u2013 year", "Gespart \u2013 gesamt": "Saved \u2013 total", "Verg\u00fctung \u2013 aktuell": "Feed-in \u2013 current", "Verg\u00fctung \u2013 heute": "Feed-in \u2013 today", "Verg\u00fctung \u2013 Monat": "Feed-in \u2013 month", "Verg\u00fctung \u2013 Jahr": "Feed-in \u2013 year", "Verg\u00fctung \u2013 gesamt": "Feed-in \u2013 total", "PV-Erzeugung \u2013 mehrere Statistik-IDs": "PV generation \u2013 several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazit\u00e4t (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung \u2013 Summe mehrerer Sensoren": "PV total \u2013 sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Ger\u00e4t": "Device", "Eintrag": "entry", "Entit\u00e4t": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Eintr\u00e4ge.": "No entries yet.", "Standardm\u00e4\u00dfig wird die Sprache von Home Assistant verwendet.": "Home Assistant\u2019s language is used by default.", "ZEITRAUM": "PERIOD", "BEREICH": "AREA", "ZEITRAUM KOSTENBILANZ": "COST PERIOD", "ANLAGENANSICHT": "PLANT VIEW", "KENNZAHL": "METRIC", "VERGLEICHSJAHR": "COMPARISON YEAR", "ZEITRAUM VERBRAUCH": "CONSUMPTION PERIOD", "LIVE": "LIVE", "WERT": "VALUE", "ZEIT": "TIME", "LEISTUNG": "POWER", "LEISTUNGSVERLAUF": "POWER HISTORY", "NETZBEZUG UND EINSPEISUNG": "GRID IMPORT AND EXPORT", "NETZLEISTUNG": "GRID POWER", "BATTERIELEISTUNG": "BATTERY POWER", "VERBRAUCHSVERLAUF": "CONSUMPTION HISTORY", "MIT DEN PFEILTASTEN WERTE ABFRAGEN.": "USE THE ARROW KEYS TO INSPECT VALUES.", "PFEILTASTEN: WERTE": "ARROW KEYS: VALUES", "LETZTE 24 STUNDEN": "LAST 24 HOURS", "LETZTE 7 TAGE": "LAST 7 DAYS", "MAXIMAL": "MAX", "MAXIMUM": "MAXIMUM", "MINIMUM": "MINIMUM", "ZULETZT": "LATEST", "UM": "AT", "BEI": "AT", "NOCH KEINE DATEN": "NO DATA YET", "NOCH KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS YET", "KEINE DATEN IN DEN LETZTEN 24 STUNDEN": "NO DATA IN THE LAST 24 HOURS", "KEINE DATEN VERF\u00dcGBAR": "NO DATA AVAILABLE", "KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS", "KEIN GER\u00c4T GEW\u00c4HLT": "NO DEVICE SELECTED", "UNBEKANNT": "UNKNOWN", "PRO STUNDE": "PER HOUR", "PRO TAG": "PER DAY", "PRO MONAT": "PER MONTH", "PRO JAHR": "PER YEAR", "MONATSVERGLEICH": "MONTHLY COMPARISON", "SKALA 0 BIS": "SCALE 0 TO", "DATEN ERST AB MONAT": "DATA ONLY FROM MONTH", "VOLLST\u00c4NDIG": "COMPLETE", "DATEN KONNTEN NICHT GELADEN WERDEN": "DATA COULD NOT BE LOADED", "ENTFERNEN": "REMOVE", "SALDO": "BALANCE", "AUFTEILUNG DER LAST": "LOAD BREAKDOWN", "TAG ": "DAY", "WOCHE": "WEEK", "PFEILTASTEN": "ARROW KEYS", "GEGEN": "VS", "DATEN": "DATA", "UND": "AND", "SKALA": "SCALE", "MONATSWERTE IN KWH": "MONTHLY VALUES IN KWH"};
 const EN_LC = {};
 Object.keys(EN).forEach(k => { EN_LC[k.toLowerCase()] = EN[k]; });
 const RULES = [
@@ -99,7 +99,7 @@ const MET = [
 { k: 'sell', n: 'Einspeisung', s: 'Einspeisung', c: '#66bb6a', good: 1 }
 ];
 const CSS = `:host{display:block}
-:host{--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-grid:#4d8dff;--pl-batt:#26a69a;--pl-load:#42a5f5;--pl-cons:#e879f9;--pl-money:#a78bfa;--pl-ok:#66bb6a;--pl-bad:#f87171;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:232,121,249;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:248,113,113;--pl-focus:#93c5fd;--pl-bar:#9aa8c4;--pl-s1:#fbbf24;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(128,128,128,.2);--pl-on-accent:#14151a;--pl-fs-xs:clamp(12px,.78rem,15px);--pl-fs-sm:clamp(12.5px,.82rem,16px);--pl-fs-md:clamp(13.5px,.88rem,17px)}
+:host{--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-grid:#4d8dff;--pl-batt:#26a69a;--pl-load:#42a5f5;--pl-cons:#e879f9;--pl-money:#a78bfa;--pl-ok:#66bb6a;--pl-bad:#f87171;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:232,121,249;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:248,113,113;--pl-focus:#93c5fd;--pl-bar:#9aa8c4;--pl-s1:#fbbf24;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(128,128,128,.2);--pl-on-accent:#14151a;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px)}
 :host([data-pl-theme="light"]){--pl-pv:#c64508;--pl-pv-line:#ea580c;--pl-pv-viv:#ff7a00;--pl-grid:#1d4ed8;--pl-batt:#0f766e;--pl-load:#0369a1;--pl-cons:#a21caf;--pl-money:#6d28d9;--pl-ok:#15803d;--pl-bad:#b91c1c;--pl-pv-rgb:198,69,8;--pl-pv-viv-rgb:255,122,0;--pl-grid-rgb:29,78,216;--pl-batt-rgb:15,118,110;--pl-load-rgb:3,105,161;--pl-cons-rgb:162,28,175;--pl-money-rgb:109,40,217;--pl-ok-rgb:21,128,61;--pl-bad-rgb:185,28,28;--pl-focus:#1d4ed8;--pl-bar:#64748b;--pl-s1:#ea580c;--pl-s2:#c2410c;--pl-s3:#9a3412;--pl-track:rgba(100,116,139,.22);--pl-on-accent:#ffffff}
 ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-border-radius,20px);padding:4px;color:var(--primary-text-color)}
 :host(.ring) ha-card{padding:0}
@@ -111,16 +111,16 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .ttl .ic{display:flex;align-items:center;color:var(--pl-pv-line)}
 .ttl svg{width:15px;height:15px;flex:none;color:inherit}
 .ttl span{font-size:var(--pl-fs-xs);letter-spacing:.14em;color:var(--secondary-text-color);white-space:nowrap;text-transform:uppercase}
-.ttl b{font-size:14px;font-weight:600;color:var(--primary-text-color);white-space:nowrap}.r{margin-left:auto}.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.segwrap{display:flex;justify-content:center;margin:14px 0 2px}
-.seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22)}
+.ttl b{font-size:max(11px,0.875rem);font-weight:600;color:var(--primary-text-color);white-space:nowrap}.r{margin-left:auto}.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.segwrap{display:flex;justify-content:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:14px 0 2px}.segwrap::-webkit-scrollbar{display:none}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);margin:0 auto;flex:0 0 auto}
 .seg button{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;font-size:var(--pl-fs-sm);letter-spacing:.14em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .22s,color .22s,box-shadow .22s}
 .seg button:hover{color:var(--primary-text-color)}
 .seg button.on{color:var(--pl-pv);font-weight:600;background:rgba(var(--pl-pv-viv-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-pv-viv-rgb),.55)}
 .sun{display:flex;align-items:center;gap:8px;padding:4px 2px}
 .sun svg{width:15px;height:15px;flex:none;color:var(--pl-pv-line)}
 .sun span{font-size:var(--pl-fs-xs);letter-spacing:.14em;color:var(--secondary-text-color);white-space:nowrap}
-.sun b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--primary-text-color)}
+.sun b{font-size:max(11px,0.875rem);font-weight:600;font-variant-numeric:tabular-nums;color:var(--primary-text-color)}
 .cnt{max-width:1400px;margin:0 auto;container-type:inline-size;container-name:card;overflow:hidden}
 .cnt small{margin-left:.26em}
 .rw{position:relative;margin:6px auto 4px;width:100%;aspect-ratio:1/.78;max-height:860px}canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
@@ -131,7 +131,7 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .ov{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none;will-change:transform;transition:opacity .6s ease;line-height:1}
 .ov .ic{display:flex;align-items:center;justify-content:center}
 .ov svg{display:block;width:18px;height:18px;flex:none}
-.ov b{display:block;font-weight:600;font-size:15px;line-height:1.05;letter-spacing:.01em}
+.ov b{display:block;font-weight:600;font-size:max(11px,0.9375rem);line-height:1.05;letter-spacing:.01em}
 .ov small{display:inline-block;font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color,#8d97ab);vertical-align:baseline}
 .ov.pv{color:var(--pl-pv)}.ov.gr{color:var(--pl-grid)}.ov.ba{color:var(--pl-batt)}
 .ov.fade{opacity:0;transition:opacity .42s ease}
@@ -149,16 +149,16 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .kbot .tl{min-height:0}
 .kbolt svg{width:1.15em;height:1.15em;color:var(--pl-batt);vertical-align:-.16em;margin-left:.35em}
 .ktop .tl{min-height:0}
-.kbv{margin-top:6px;font-size:24px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kbv small{font-size:14px;font-weight:400;color:var(--secondary-text-color,#8d97ab)}
+.kbv{margin-top:6px;font-size:max(11px,1.5rem);font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kbv small{font-size:max(11px,0.875rem);font-weight:400;color:var(--secondary-text-color,#8d97ab)}
 @container card (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
-@container card (max-width:520px){.ttl{flex-direction:column;align-items:flex-start;gap:1px}.ttl .ic{display:none}.ttl span{font-size:var(--pl-fs-xs);letter-spacing:.08em}.ttl b{font-size:13px}.hdr{gap:6px}.ttlcard .sun{gap:6px}.ttlcard .sun span{font-size:var(--pl-fs-xs);letter-spacing:.06em}.ttlcard .sun b{font-size:13px}.ktop{grid-template-columns:1fr 1fr;gap:6px 10px}.ktop>div:nth-child(1){grid-column:1;grid-row:1}.ktop>div:nth-child(3){grid-column:2;grid-row:1}.ktop>div:nth-child(2){grid-column:1 / span 2;grid-row:2;padding-top:4px}.ktc .kbs{font-size:var(--pl-fs-xs)}.kbot{grid-template-columns:1fr 1fr;gap:6px 10px}.ktop{padding:2px 2px 0}.kbot{padding:9px 2px 4px}.ktop .tl,.kbot .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;min-height:2.2em}.kbv{font-size:19px}.seg button{padding:0 11px;font-size:var(--pl-fs-xs);letter-spacing:.08em;min-height:44px}.segwrap{margin:10px 0 0}.sun span{font-size:var(--pl-fs-xs);letter-spacing:.06em}.sun b{font-size:13px}.ov b{font-size:12.5px}.ov small{font-size:var(--pl-fs-xs)}.ov svg{width:15px;height:15px}}.tl{font-size:var(--pl-fs-sm);letter-spacing:.16em;color:var(--secondary-text-color);min-height:2.9em}
+@container card (max-width:520px){.ttl{flex-direction:column;align-items:flex-start;gap:1px}.ttl .ic{display:none}.ttl span{font-size:var(--pl-fs-xs);letter-spacing:.08em}.ttl b{font-size:max(11px,0.8125rem)}.hdr{gap:6px}.ttlcard .sun{gap:6px}.ttlcard .sun span{font-size:var(--pl-fs-xs);letter-spacing:.06em}.ttlcard .sun b{font-size:max(11px,0.8125rem)}.ktop{grid-template-columns:1fr 1fr;gap:6px 10px}.ktop>div:nth-child(1){grid-column:1;grid-row:1}.ktop>div:nth-child(3){grid-column:2;grid-row:1}.ktop>div:nth-child(2){grid-column:1 / span 2;grid-row:2;padding-top:4px}.ktc .kbs{font-size:var(--pl-fs-xs)}.kbot{grid-template-columns:1fr 1fr;gap:6px 10px}.ktop{padding:2px 2px 0}.kbot{padding:9px 2px 4px}.ktop .tl,.kbot .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;min-height:2.2em}.kbv{font-size:max(11px,1.1875rem)}.seg button{padding:0 11px;font-size:var(--pl-fs-xs);letter-spacing:.08em;min-height:44px}.segwrap{margin:10px 0 0}.sun span{font-size:var(--pl-fs-xs);letter-spacing:.06em}.sun b{font-size:max(11px,0.8125rem)}.ov b{font-size:max(11px,0.7812rem)}.ov small{font-size:var(--pl-fs-xs)}.ov svg{width:15px;height:15px}}.tl{font-size:var(--pl-fs-sm);letter-spacing:.16em;color:var(--secondary-text-color);min-height:2.9em}
 .yr{padding:16px 18px;border-radius:16px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.2)}
-.st{min-width:0}.st .l{font-size:var(--pl-fs-sm);letter-spacing:.12em;color:var(--secondary-text-color)}.st .v{margin-top:4px;font-size:24px;font-weight:600;white-space:nowrap}.st .v small{font-size:13px;font-weight:400;color:var(--secondary-text-color)}.st .d{margin-top:3px;font-size:14px;min-height:18px}
+.st{min-width:0}.st .l{font-size:var(--pl-fs-sm);letter-spacing:.12em;color:var(--secondary-text-color)}.st .v{margin-top:4px;font-size:max(11px,1.5rem);font-weight:600;white-space:nowrap}.st .v small{font-size:max(11px,0.8125rem);font-weight:400;color:var(--secondary-text-color)}.st .d{margin-top:3px;font-size:max(11px,0.875rem);min-height:18px}
 .ybars{display:flex;gap:6px;height:clamp(96px,15vw,150px);margin-top:16px;align-items:stretch;border-bottom:1px solid var(--pl-track);position:relative}
 .ybrw{display:flex;align-items:stretch;gap:8px;margin-top:16px}
 .ybrw .ybars{margin-top:0;flex:1;min-width:0}
-.yax{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-bottom:24px;min-width:58px;font-size:var(--pl-fs-xs);line-height:1;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;white-space:nowrap}
+.yax{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-bottom:var(--pl-ymonth);min-width:58px;font-size:var(--pl-fs-xs);line-height:1;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;white-space:nowrap}
 .yax .sk{width:38px;height:10px}.mg{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
 .mg[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%) translateY(4px);background:rgba(24,24,28,.94);color:#f2f2f4;font-size:var(--pl-fs-xs);font-weight:500;letter-spacing:0;line-height:1.35;padding:6px 10px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12)}
 .mg[data-tip]:hover::after,.mg[data-tip]:focus::after{opacity:1;transform:translateX(-50%)}
@@ -182,27 +182,27 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .segcats button i{width:6px;height:6px;border-radius:2px;display:inline-block;flex:0 0 auto}
 .ycap{margin:0 0 11px;font-size:var(--pl-fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--secondary-text-color)}
 .ygrp{margin-top:11px}
-.ygrp .kst{height:52px;min-height:0}
+.ygrp .kst{height:auto;min-height:44px}
 .ygrp .kst .krow{min-height:29px}
-.ygrp .kst .v{font-size:25px;line-height:1.15}
+.ygrp .kst .v{font-size:max(11px,1.5625rem);line-height:1.15}
 .ygrp .kst .v small{font-size:var(--pl-fs-sm)}
 .ygrp .kst .cmp{min-height:16px;margin-top:1px}
 .ydiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0}
-.yr .ybars{height:108px;margin-top:0}
+.yr .ybars{height:clamp(108px,6.75rem,216px);margin-top:0}
 .yr .ybrw{margin-top:10px}
-.ybars::before{content:'';position:absolute;left:0;right:0;top:calc((100% - 24px)/2);border-top:1px dashed var(--pl-track);pointer-events:none;z-index:0}
+.ybars::before{content:'';position:absolute;left:0;right:0;top:calc((100% - var(--pl-ymonth))/2);border-top:1px dashed var(--pl-track);pointer-events:none;z-index:0}
 .ybars::after{content:'';position:absolute;left:0;right:0;top:0;border-top:1px solid var(--pl-track);pointer-events:none;z-index:0}
 .ybars>.mg,.ybars>.ysk{position:relative;z-index:1}
 .yr .ylg{margin-top:8px}
 .ysegwrap{display:flex;justify-content:center;margin:11px 0 2px}
-@container card (min-width:381px){.yr .ybars{height:122px}}
+@container card (min-width:381px){.yr .ybars{height:clamp(122px,7.625rem,244px)}}
 .panels{display:grid;gap:12px;margin-top:0}
 .pan.money{min-width:0}
 .pan.money .kst,.pan.money .krow,.pan.money .cmp,.pan.money .kstats{min-width:0}
 .pan.money .krow .l{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pan.money .cmp>div{min-width:0;overflow:hidden}
 .pan.money .cmp .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@container card (max-width:400px){.pan.money .krow .l{font-size:var(--pl-fs-xs);letter-spacing:.03em}.pan.money .kst .v{font-size:20px}.pan.money .kgt{font-size:var(--pl-fs-xs);letter-spacing:.08em}}
+@container card (max-width:400px){.pan.money .krow .l{font-size:var(--pl-fs-xs);letter-spacing:.03em}.pan.money .kst .v{font-size:max(11px,1.25rem)}.pan.money .kgt{font-size:var(--pl-fs-xs);letter-spacing:.08em}}
 @container card (max-width:340px){.pan.money .seg button{padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:.01em;min-height:44px}.pan.money .seg{gap:2px}.pan.money .segwrap{overflow-x:auto;scrollbar-width:none}.ptabwrap .seg button{padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:.01em;min-height:44px}.ptabwrap .seg{gap:2px}.ptabwrap .segwrap{overflow-x:auto;scrollbar-width:none}}
 .psegwrap{display:flex;justify-content:center;margin:10px 0 6px}
 @container card (min-width:821px){.ptab .brow{grid-template-columns:240px 1fr;gap:24px}}
@@ -217,10 +217,10 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 @container card (min-width:381px){.ttab{min-height:480px}}
 .ttab>.pan{grid-area:1/1;visibility:hidden;pointer-events:none;padding:4px 2px 0;background:transparent;border-color:transparent}
 .ttab>.pan.act{visibility:visible;pointer-events:auto}
-.tcard .kst{height:44px;min-height:0}
+.tcard .kst{height:auto;min-height:44px}
 .tcard .kst .krow{min-height:28px}
 .tcard .kst .l{font-size:var(--pl-fs-xs);letter-spacing:.08em}
-.tcard .kst .v{font-size:22px;line-height:1.2}
+.tcard .kst .v{font-size:max(11px,1.375rem);line-height:1.2}
 .tcard .kst .v small{font-size:var(--pl-fs-xs);margin-left:.22em}
 .tcard .kst .v.txt{font-size:var(--pl-fs-xs);font-weight:600;white-space:nowrap}
 .tcard .kgt{margin:0 0 11px}
@@ -241,20 +241,20 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 :host(.cons) .cnt{display:flex;flex-direction:column;height:100%}
 :host(.cons) .cpanel{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
 :host(.cons) .clist{flex:1 1 auto}
-.clist .crow{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid rgba(128,128,128,.12);cursor:pointer;border-radius:8px;padding:6px 8px;margin:0;touch-action:manipulation;transition:background .18s}.clist .crow:hover{background:rgba(128,128,128,.08)}
+.clist .crow{position:relative;display:flex;flex:0 0 auto;align-items:baseline;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid rgba(128,128,128,.12);cursor:pointer;border-radius:8px;padding:6px 8px;margin:0;touch-action:manipulation;transition:background .18s}.clist .crow:hover{background:rgba(128,128,128,.08)}
 .clist .crow.sel{background:rgba(var(--pl-cons-rgb),.12)}
 .clist .crow.sel .l{color:var(--primary-text-color)}
 .clist .crow.sel .cb b{background:linear-gradient(90deg,var(--pl-cons),rgba(var(--pl-cons-rgb),.45))}
 .clist .crow:last-child{border-bottom:none}
-.clist .crow .l{font-size:var(--pl-fs-xs);letter-spacing:.08em;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.clist .crow .v{font-size:17px;font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.clist .crow .cb{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:rgba(var(--pl-cons-rgb),.14);overflow:hidden}.clist .crow .cb b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pl-cons),rgba(var(--pl-cons-rgb),.5))}.cpanel .kgt{color:var(--pl-cons)}
+.clist .crow .l{font-size:var(--pl-fs-xs);letter-spacing:.08em;color:var(--secondary-text-color);white-space:normal;overflow-wrap:anywhere}
+.clist .crow .v{font-size:max(11px,1.0625rem);font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.clist .crow .cb{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:rgba(var(--pl-cons-rgb),.14);overflow:hidden}.clist .crow .cb b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pl-cons),rgba(var(--pl-cons-rgb),.5))}.cpanel .kgt{color:var(--pl-cons)}
 
 .kdiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0 12px}
 .kst{min-height:66px}
 .kst+.kst{margin-top:2px}
 .kst .krow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:29px}
-.kst .l{font-size:var(--pl-fs-xs);letter-spacing:.12em;color:var(--secondary-text-color);white-space:nowrap}
-.kst .v{font-size:22px;font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.kst .l{font-size:var(--pl-fs-xs);letter-spacing:.12em;color:var(--secondary-text-color);white-space:normal;overflow-wrap:anywhere}
+.kst .v{font-size:max(11px,1.375rem);font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .kst .v small{font-size:var(--pl-fs-sm);font-weight:400;color:var(--secondary-text-color);margin-left:.26em}
 .kwrap{margin-top:22px;padding-top:14px;border-top:1px solid rgba(128,128,128,.2)}
 .khead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -262,7 +262,7 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .kleg{display:flex;align-items:center;gap:5px;font-size:var(--pl-fs-xs);letter-spacing:.02em;color:var(--secondary-text-color);white-space:nowrap}
 .kleg i{width:7px;height:7px;border-radius:2px;display:inline-block}
 .kleg i.up{background:var(--pl-ok)}.kleg i.dn{background:var(--pl-bad);margin-left:8px}
-.kchart{position:relative;height:128px}
+.kchart{position:relative;height:clamp(128px,8rem,248px)}
 .klv{display:none;flex-direction:column;justify-content:center;gap:13px;height:100%}
 .klvbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,.10);opacity:.38}
 .klvbar i{display:block;height:100%;transition:width .4s ease}
@@ -272,13 +272,13 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .klvemp{font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.04em;opacity:.62}
 .kchart canvas{display:block;width:100%;height:100%;cursor:crosshair;outline:none}
 .kchart canvas:focus-visible{outline:2px solid var(--pl-focus);outline-offset:-2px;border-radius:8px}
-@container card (max-width:380px){.kchart{height:118px}.kst .v{font-size:21px}.kst .l{font-size:var(--pl-fs-xs)}.ygrp .kst .v,.tcard .kst .v{font-size:21px}.stats6 .v,.stats4 .v{font-size:21px}}
+@container card (max-width:380px){.kchart{height:clamp(118px,7.4rem,228px)}.kst .v{font-size:max(11px,1.3125rem)}.kst .l{font-size:var(--pl-fs-xs)}.ygrp .kst .v,.tcard .kst .v{font-size:max(11px,1.3125rem)}.stats6 .v,.stats4 .v{font-size:max(11px,1.3125rem)}}
 #kseg button.on{color:var(--pl-money);background:rgba(var(--pl-money-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-money-rgb),.55)}
 #kseg button.on:hover{color:var(--pl-money)}
-.kbal{font-size:20px}
+.kbal{font-size:max(11px,1.25rem)}
 .kbalwrap{display:flex;flex-direction:column;align-items:flex-end}
 .cmp{margin-top:2px;font-size:var(--pl-fs-xs);line-height:1.5;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:1px 12px}
-.cmp>div{white-space:nowrap}
+.cmp>div{white-space:normal}
 .cmp b{font-weight:600;font-size:var(--pl-fs-xs)}
 .cmp b.up{color:var(--pl-ok)}.cmp b.dn{color:var(--pl-bad)}.cmp b.eq{color:var(--secondary-text-color)}
 .cmp small,.kcmp small{font-size:var(--pl-fs-xs);margin-left:2px;font-weight:400;color:var(--secondary-text-color)}
@@ -298,8 +298,8 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .allrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 14px;padding:10px 2px;border-bottom:1px solid rgba(128,128,128,.14)}
 .allrow:last-child{border-bottom:none}
 .allrow .l{font-size:var(--pl-fs-sm);letter-spacing:.14em;color:var(--secondary-text-color)}
-.allrow .v{font-size:24px;font-weight:600;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-.allrow .v small{font-size:13px;font-weight:400;color:var(--secondary-text-color)}
+.allrow .v{font-size:max(11px,1.5rem);font-weight:600;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.allrow .v small{font-size:max(11px,0.8125rem);font-weight:400;color:var(--secondary-text-color)}
 .allrow .s{font-size:var(--pl-fs-sm);letter-spacing:.1em;color:var(--secondary-text-color);text-align:right}
 @container card (max-width:380px){.allrow{grid-template-columns:1fr auto;grid-template-areas:"l v" "s s";row-gap:2px}.allrow .l{grid-area:l}.allrow .v{grid-area:v;text-align:right}.allrow .s{grid-area:s;text-align:left;letter-spacing:.06em}}
 .chartbox{position:relative;width:100%;height:102px;margin-top:12px;pointer-events:none}
@@ -310,30 +310,32 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .chmsg[hidden]{display:none}
 .chtip,.ktip{position:absolute;min-width:104px;padding:7px 10px;border-radius:10px;background:rgba(24,24,28,.94);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 24px rgba(0,0,0,.35);font-size:var(--pl-fs-xs);color:#f2f2f4;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;pointer-events:none;z-index:6}
 .chtip.on,.ktip.on{opacity:1;transform:none}
-.chtip .ctt,.ktip .ctt,.ctip .ctt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:3px}
+.chint{position:absolute;right:8px;top:6px;z-index:5;font-size:var(--pl-fs-xs);line-height:1.3;color:#f2f2f4;background:rgba(24,24,28,.92);border:1px solid rgba(255,255,255,.12);padding:3px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .12s;white-space:nowrap}
+.chartbox:focus-within .chint,.kchart:focus-within .chint,.cplot:focus-within .chint,.chint.on{opacity:1!important}
+.chtip .ctt,.ktip .ctt,.ctip .ctt{font-size:max(11px,0.6875rem);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:3px}
 .chtip .tr,.ktip .tr{display:flex;align-items:center;gap:8px;line-height:1.5;white-space:nowrap}
 .chtip .tr b,.ktip .tr b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
 .allk{margin-top:14px}
 .cat{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:7px;vertical-align:1px}
-.cat.pv{background:var(--pl-pv-viv)}.cat.nz{background:var(--pl-grid);border-radius:50%}.cat.ba{background:var(--pl-batt);width:7px;height:7px;border-radius:1px;transform:rotate(45deg)}.cat.nzi{background:var(--pl-grid)}.cat.nze{background:var(--pl-ok)}
+.cat.pv{background:var(--pl-pv-line)}.cat.nz{background:var(--pl-grid);border-radius:50%}.cat.ba{background:var(--pl-batt);width:7px;height:7px;border-radius:1px;transform:rotate(45deg)}.cat.nzi{background:var(--pl-grid)}.cat.nze{background:var(--pl-ok)}
 .cat.s1{background:var(--pl-s1)}.cat.s2{background:var(--pl-s2);border-radius:50%}.cat.s3{background:var(--pl-s3);width:7px;height:7px;border-radius:1px;transform:rotate(45deg)}
 .cmpx{margin-top:2px;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.02em}
 .ptab>.pan{position:relative}
 .pvtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
-.ptab>.pan .pvtop .big2{font-size:34px;line-height:1.05}
+.ptab>.pan .pvtop .big2{font-size:max(11px,2.125rem);line-height:1.05}
 .pvtop .bsub{margin:0;font-size:var(--pl-fs-sm);text-align:right;white-space:nowrap}
 .ptab>.pan:not(.all) .kst{min-height:42px}
 .ptab>.pan:not(.all) .krow{min-height:26px}
-.ptab>.pan:not(.all) .kst .v{font-size:20px}
+.ptab>.pan:not(.all) .kst .v{font-size:max(11px,1.25rem)}
 .ptab>.pan:not(.all) .allk{margin-top:12px}
 .ptab>.pan:not(.all) .allk+.allk{border-top:1px solid rgba(128,128,128,.16);margin-top:10px;padding-top:7px}
 .ptab>.pan:not(.all) .kgt{margin:0 0 4px}
-.ptab>.pan:not(.all) .chartbox{position:absolute;left:0;right:0;bottom:0;height:144px;margin:0;opacity:1;pointer-events:none;z-index:0}
+.ptab>.pan:not(.all) .chartbox{position:absolute;left:0;right:0;bottom:0;height:clamp(144px,9rem,280px);margin:0;opacity:1;pointer-events:none;z-index:0}
 .ptab>.pan:not(.all) .ph,.ptab>.pan:not(.all) .pvtop,.ptab>.pan:not(.all) .allk,.ptab>.pan:not(.all) .ctl{position:relative;z-index:1}
 .ptab>.pan.ba .chartbox{opacity:.5;
 -webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,transparent 100%);
 mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,transparent 100%)}
-.ptab>.pan.all .chartbox{position:absolute;left:0;right:0;bottom:0;height:136px;margin:0;opacity:1;pointer-events:none;z-index:0}
+.ptab>.pan.all .chartbox{position:absolute;left:0;right:0;bottom:0;height:clamp(136px,8.5rem,264px);margin:0;opacity:1;pointer-events:none;z-index:0}
 .ptab>.pan.all .ph,.ptab>.pan.all .allk{position:relative;z-index:1}
 .chartbox canvas{display:block;width:100%;height:100%}
 .hleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:var(--pl-fs-sm);color:var(--secondary-text-color)}
@@ -345,16 +347,16 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .pan.nz{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.14),rgba(var(--pl-grid-rgb),.03)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:rgba(var(--pl-grid-rgb),.26)}
 .ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pt{font-size:var(--pl-fs-sm);letter-spacing:.16em;color:var(--secondary-text-color)}
-.pn{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pn{font-size:max(11px,0.9375rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pn small{font-size:.72em;font-weight:400;color:var(--secondary-text-color)}
-.big2{font-size:38px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.big2{font-size:max(11px,2.375rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
 .big2 small{font-size:.44em;font-weight:400;color:var(--secondary-text-color)}
 .bar{margin-top:10px;height:8px;border-radius:4px;background:rgba(128,128,128,.22);overflow:hidden;position:relative}
 .bar b{position:absolute;top:0;bottom:0;width:2px;background:rgba(10,14,20,.55);display:none}
 .bar i{display:block;height:100%;border-radius:4px;transition:width .5s ease,background .5s ease}
-.bsub{margin-top:8px;font-size:14px;color:var(--secondary-text-color)}
-.bsub2{margin-top:3px;font-size:13px;color:var(--secondary-text-color);font-variant-numeric:tabular-nums}
-@container card (max-width:380px){.stats6 .v,.stats4 .v{font-size:21px}}
+.bsub{margin-top:8px;font-size:max(11px,0.875rem);color:var(--secondary-text-color)}
+.bsub2{margin-top:3px;font-size:max(11px,0.8125rem);color:var(--secondary-text-color);font-variant-numeric:tabular-nums}
+@container card (max-width:380px){.stats6 .v,.stats4 .v{font-size:max(11px,1.3125rem)}}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(128,128,128,.2)}
 .cl{font-size:var(--pl-fs-sm);letter-spacing:.14em;color:var(--secondary-text-color);margin-bottom:4px}
 .mp2{display:flex;flex-wrap:wrap;gap:8px}
@@ -369,7 +371,7 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .side.lf{left:0;text-align:left}
 .side.rt{right:0;text-align:right}
 .side .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;line-height:1.2;min-height:0;color:var(--secondary-text-color);white-space:nowrap}
-.side .kbv{margin-top:2px;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap}
+.side .kbv{margin-top:2px;font-size:max(11px,0.875rem);font-weight:600;line-height:1.1;white-space:nowrap}
 .side .kbv small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}
 .side .tri{font-size:var(--pl-fs-xs);margin-left:2px;vertical-align:1px;line-height:1}
 .side .tri.up{color:var(--pl-ok)}
@@ -377,7 +379,7 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .kc.kfd{opacity:0;transition:opacity .26s ease}
 .rw.nolive .kc.kfd{opacity:1;transition:opacity .35s ease .50s}
 .kc.kfd .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em;line-height:1.2;color:var(--secondary-text-color);white-space:nowrap}
-.kc.kfd .kbv{margin-top:2px;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap}
+.kc.kfd .kbv{margin-top:2px;font-size:max(11px,0.875rem);font-weight:600;line-height:1.1;white-space:nowrap}
 .kc.kfd .kbv small{font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color);margin-left:.15em}
 .kc.kfd .tri{font-size:var(--pl-fs-xs);margin-left:2px;vertical-align:1px;line-height:1}
 .kc.kfd .tri.up{color:var(--pl-ok)}
@@ -385,13 +387,13 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .rw.nolive .kc.k5,.rw.nolive .kc.k3{opacity:0}
 .rw.nolive .kc.k5{transition:opacity .32s ease}
 .rw:not(.nolive) .kc.k5{transition:opacity .35s ease .30s}
-.rw.nolive .ov b{font-size:13px}
+.rw.nolive .ov b{font-size:max(11px,0.8125rem)}
 .rw.nolive .ov small{font-size:var(--pl-fs-xs)}
 .segbot{margin:6px 0 0}
 .kc.k4,.kc.k3,.kc.k1,.kc.k2{display:none}
 .kc.k5{min-height:56px}
 .kc.k5 .tl{font-size:var(--pl-fs-xs);letter-spacing:.08em;line-height:1.2}
-.kc.k5 .kbv{margin-top:3px;font-size:21px;line-height:1.1}
+.kc.k5 .kbv{margin-top:3px;font-size:max(11px,1.3125rem);line-height:1.1}
 .kc.k5 .kbs{margin-top:2px;font-size:var(--pl-fs-xs)}
 .arcs{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .wmx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}.rw.wp #cv{display:none}.rw.wp .ctr{display:none}.rw.wp .ov{visibility:hidden}
@@ -404,7 +406,7 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .agb{fill:var(--pl-pv-viv);opacity:0;pointer-events:none;transition:opacity .35s ease}
 .ag.chg .agb{opacity:1}
 @media (prefers-reduced-motion:reduce){.ag.chg .agw{animation:none}.ag.chg .agwi{opacity:.5}}
-.agl{font-size:var(--pl-fs-xs);letter-spacing:.14em;fill:var(--secondary-text-color,#8d97ab)}.agv{font-size:15px;font-weight:600}
+.agl{font-size:var(--pl-fs-xs);letter-spacing:.14em;fill:var(--secondary-text-color,#8d97ab)}.agv{font-size:max(11px,0.9375rem);font-weight:600}
 .agtm{font-size:var(--pl-fs-xs);letter-spacing:.06em;font-weight:600;fill:var(--pl-batt)}
 .kchart canvas{opacity:1}
 .kleg{opacity:1}
@@ -412,14 +414,14 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .ybars .mb i.p{opacity:1;background-color:rgba(128,128,128,.10);background-image:repeating-linear-gradient(135deg,var(--pl-bar) 0 2px,transparent 2px 4.5px)}
 .ylg{opacity:1}
 .yr .mg span{opacity:1}
-@container card (max-width:520px){.rw{aspect-ratio:1/.92}.agl{font-size:var(--pl-fs-xs);letter-spacing:.06em}.agv{font-size:12.5px}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.01em}.kc .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em}.kc .kbv{font-size:19px}.side .tl,.kc.kfd .tl{font-size:var(--pl-fs-xs)}.ygrid{overflow-x:auto;scrollbar-width:none}}.cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid rgba(232,121,249,.18);background:none;position:relative;display:flex;flex-direction:column;flex:0 0 auto;min-width:0}
-.chdr{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;min-width:0}
+@container card (max-width:520px){.rw{aspect-ratio:1/.92}.agl{font-size:var(--pl-fs-xs);letter-spacing:.06em}.agv{font-size:max(11px,0.7812rem)}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.01em}.kc .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em}.kc .kbv{font-size:max(11px,1.1875rem)}.side .tl,.kc.kfd .tl{font-size:var(--pl-fs-xs)}.ygrid{overflow-x:auto;scrollbar-width:none}}.cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid rgba(232,121,249,.18);background:none;position:relative;display:flex;flex-direction:column;flex:0 0 auto;min-width:0}
+.chdr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:6px;min-width:0}
 .chdr .cl{font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.chdr .cv{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chdr .cv{font-size:max(11px,1rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .crng{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.12);flex:none}
 .crng button{all:unset;cursor:pointer;position:relative;box-sizing:border-box;min-height:32px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font-size:var(--pl-fs-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .2s,color .2s}.crng button::after{content:'';position:absolute;left:-2px;right:-2px;top:-6px;bottom:-6px}
 .crng button.on{color:var(--pl-cons);font-weight:600;background:rgba(var(--pl-cons-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-cons-rgb),.42)}
-.cplot{position:relative;height:126px;flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,rgba(232,121,249,.06),rgba(128,128,128,.015));border:1px solid rgba(128,128,128,.08);overflow:hidden;min-width:0}
+.cplot{position:relative;height:clamp(126px,7.875rem,244px);flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,rgba(232,121,249,.06),rgba(128,128,128,.015));border:1px solid rgba(128,128,128,.08);overflow:hidden;min-width:0}
 .cplot svg{display:block;width:100%;height:100%}
 .cplot .gl{stroke:rgba(128,128,128,.14);stroke-width:1}
 .cplot .ax{fill:var(--secondary-text-color);font-size:var(--pl-fs-xs);font-family:ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -437,7 +439,7 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 button{font-family:inherit}
 .seg button:focus-visible,.mp2 button:focus-visible,.crng button:focus-visible,.clist .crow:focus-visible,.del:focus-visible,.rstbtn:focus-visible,.impbtn:focus-visible,.cplot:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.seg{max-width:100%}
+.seg{max-width:max-content}
 .sk{display:block;border-radius:8px;background:rgba(128,128,128,.16);position:relative;overflow:hidden}
 .sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:plsh 1.4s infinite}
 :host([data-pl-theme="light"]) .sk::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.06),transparent)}
@@ -451,7 +453,7 @@ button{font-family:inherit}
 .ysk .skbars .sk{flex:1;border-radius:4px 4px 0 0}
 .kld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color);pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.sk::after{animation:none!important;display:none}}
-@media (max-width:768px){:host(:not(.ring)){height:auto!important;min-height:0!important}:host(:not(.ring)) ha-card{height:auto!important;min-height:0!important}.cpanel{height:auto!important}.ptab,.ttab{min-height:0!important}.panels,.ptabwrap,.tcard,.yr{flex:0 0 auto!important}.pan.money{flex:0 0 auto!important}.clist{max-height:min(46vh,360px)}.ptab>.pan{padding-bottom:182px}:host([data-sec="details"]) .hdr .r{display:none}.ttlcard .r{display:none}}
+@media (max-width:768px){:host(:not(.ring)){height:auto!important;min-height:0!important}:host(:not(.ring)) ha-card{height:auto!important;min-height:0!important}.cpanel{height:auto!important}.ptab,.ttab{min-height:0!important}.panels,.ptabwrap,.tcard,.yr{flex:0 0 auto!important}.pan.money{flex:0 0 auto!important}.clist{max-height:min(46vh,360px)}.ptab>.pan{padding-bottom:182px}:host([data-sec="details"]) .hdr .r,:host([data-sec="tech"]) .hdr .r{display:none}.ttlcard .r{display:none}}
 /* Selected pills: solid semantic colour with mode-appropriate on-accent text (contrast >= 4.5:1) */
 .seg button.on{color:var(--pl-on-accent);font-weight:600;background:var(--pl-pv);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.10)}
 .seg button.on:hover{color:var(--pl-on-accent)}
@@ -484,7 +486,7 @@ button{font-family:inherit}
 /* Forced colours / Windows high contrast: show data tables instead of canvas/SVG-only charts */
 @media (forced-colors: active){
 .rw #cv{display:none!important}
-.chartbox canvas,.cplot svg,.kchart canvas,.ybars,.ybrw,.ylg,.chov,.chtip,.ktip,.chmsg{display:none!important}
+.chartbox canvas,.cplot svg,.kchart canvas,.ybars,.ybrw,.ylg,.chov,.chtip,.ktip,.chmsg,.chint{display:none!important}
 .chartbox,.cplot,.kchart,.ybrw{position:static!important;box-sizing:border-box!important;height:124px!important;min-height:0!important;max-height:none!important;margin:0 0 6px!important;border:1px solid CanvasText!important;border-radius:8px;padding:6px!important;overflow:hidden!important;opacity:1!important}
 .cplot{height:118px!important}
 .ybrw{height:auto!important;border:0!important;padding:0!important}
@@ -507,9 +509,29 @@ button{font-family:inherit}
 :host([data-pl-autoh]) .pan.money{flex:0 0 auto!important}
 :host([data-pl-autoh]) .clist{max-height:min(46vh,360px)}
 :host([data-pl-autoh]) .ptab>.pan{padding-bottom:10px!important}
-:host([data-pl-autoh]) .ptab>.pan .chartbox{position:static!important;height:140px!important;margin-top:14px!important;opacity:1!important}
-:host([data-pl-autoh][data-sec="details"]) .hdr .r{display:none}
+:host([data-pl-autoh]) .ptab>.pan .chartbox{position:relative!important;height:clamp(140px,8.75rem,272px)!important;margin-top:14px!important;opacity:1!important}
+:host([data-pl-autoh][data-sec="details"]) .hdr .r,:host([data-pl-autoh][data-sec="tech"]) .hdr .r{display:none}
 :host([data-pl-autoh]) .ttlcard .r{display:none}
+/* Large system text (root font > 17.5px): stack and wrap instead of clipping */
+:host([data-pl-big]) .segwrap{overflow-x:visible;justify-content:center}
+:host([data-pl-big]) .seg{flex-wrap:wrap;justify-content:center;border-radius:22px;margin:0 auto;max-width:100%}
+:host([data-pl-big]) .seg button{flex:0 0 auto;padding:0 12px}
+:host([data-pl-big]) .kst .krow{flex-wrap:wrap;gap:2px 12px}
+:host([data-pl-big]) .kst .v{margin-left:auto}
+:host([data-pl-big]) .khead{flex-wrap:wrap;gap:4px}
+:host([data-pl-big]) .ttl b,:host([data-pl-big]) .ttl span,:host([data-pl-big]) .sun span,:host([data-pl-big]) .klab{white-space:normal}
+:host([data-pl-big]) .sun{flex-wrap:wrap;row-gap:0}
+:host([data-pl-big]) .ttl{flex-wrap:wrap;row-gap:2px}
+:host([data-pl-big]) .allrow{grid-template-columns:1fr;gap:2px 8px}
+:host([data-pl-big]) .allrow .v,:host([data-pl-big]) .allrow .s{text-align:left}
+:host([data-pl-big]) .chdr .cv{margin-left:auto}
+:host([data-pl-big]) .chdr .cl{flex:1 1 100%}
+:host([data-pl-big]) .kst .v{white-space:normal}
+:host([data-pl-big]) .clist .crow{flex-wrap:wrap;gap:2px 12px}
+:host([data-pl-big]) .badge,:host([data-pl-big]) .ov{display:none!important}
+:host([data-pl-big]) .rw{aspect-ratio:auto!important;max-height:none!important;height:auto!important;margin:8px auto 10px!important;display:block!important}
+:host([data-pl-big]) .rw > *{display:none!important}
+:host([data-pl-big]) .rw > #ringsum{display:block!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:4px 2px!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font-size:var(--pl-fs-sm);line-height:1.55;color:var(--primary-text-color)}
 `;
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
@@ -616,7 +638,7 @@ _ariaSync() {
 }
 _syncAria() {
  const R = this.shadowRoot; if (!R) return;
- const L = { mseg: 'Zeitraum', pseg: 'Bereich', kseg: 'Zeitraum Kostenbilanz', tseg: 'Anlagenansicht', mp: 'Kennzahl', cyp: 'Vergleichsjahr', crng: 'Zeitraum Verbrauch', alg: 'Lademodus', bkp: 'Backup-Modus' };
+ const L = { mseg: T('Zeitraum'), pseg: T('Bereich'), kseg: T('Zeitraum Kostenbilanz'), tseg: T('Anlagenansicht'), mp: T('Kennzahl'), cyp: T('Vergleichsjahr'), crng: T('Zeitraum Verbrauch'), alg: T('Lademodus'), bkp: T('Backup-Modus') };
  R.querySelectorAll('button').forEach(b => { if (b.getAttribute('type') !== 'button') b.setAttribute('type', 'button'); });
  R.querySelectorAll('.seg, .mp2, .crng').forEach(g => {
   if (!g.getAttribute('role')) g.setAttribute('role', 'group');
@@ -627,7 +649,7 @@ _syncAria() {
   if (r.getAttribute('role') !== 'button') { r.setAttribute('role', 'button'); r.setAttribute('tabindex', '0'); }
   const on = r.classList.contains('sel');
   if (r.getAttribute('aria-pressed') !== String(on)) r.setAttribute('aria-pressed', on ? 'true' : 'false');
-  if (!r.getAttribute('aria-label')) r.setAttribute('aria-label', ((r.querySelector('.l') || {}).textContent || '') + ' ' + ((r.querySelector('.v') || {}).textContent || '') + ' – Verlauf anzeigen');
+  if (!r.getAttribute('aria-label')) r.setAttribute('aria-label', ((r.querySelector('.l') || {}).textContent || '') + ' ' + ((r.querySelector('.v') || {}).textContent || '') + ' – ' + T('Verlauf anzeigen'));
  });
 }
 _obsAria() {
@@ -662,22 +684,32 @@ _fitMobile() {
 _fitApply() {
  try {
   let rfs = 16; try { rfs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; } catch (e) {}
-  const on = (this._fitMq ? this._fitMq.matches : false) || rfs > 17.5;
-  if (this.dataset) { if (on) this.dataset.plAutoh = '1'; else delete this.dataset.plAutoh; }
+  const big = rfs > 17.5, on = (this._fitMq ? this._fitMq.matches : false) || big;
+  if (this.dataset) { if (big) this.dataset.plBig = '1'; else delete this.dataset.plBig; }
   const hc = this.closest && this.closest('hui-card');
-  if (!hc) return;
-  const cardEl = hc.parentElement, wrap = cardEl && cardEl.parentElement, cont = wrap && wrap.parentElement;
-  if (!cardEl || !cont) return;
-  const sr = cardEl.getRootNode();
-  if (sr && sr !== document && !sr.__plFit) {
-   sr.__plFit = true;
-   const st = document.createElement('style');
-   st.textContent = '.container.pl-autoh{grid-template-rows:none!important}.card.pl-autoh{height:auto!important;grid-row:auto!important;min-height:0!important}';
-   (sr.head || sr).appendChild(st);
+  const cardEl = hc && hc.parentElement, wrap = cardEl && cardEl.parentElement, cont = wrap && wrap.parentElement;
+  if (!cardEl || !cont) { if (this.dataset) { if (on) this.dataset.plAutoh = '1'; else delete this.dataset.plAutoh; } return; }
+  if (this._fitCards && (this._fitCards.cardEl !== cardEl || this._fitCards.cont !== cont)) this._fitRestore();
+  if (!this._fitCards) this._fitCards = { cardEl, cont, cardH: cardEl.style.height, cardRow: cardEl.style.gridRow, cardMin: cardEl.style.minHeight, contRows: cont.style.gridTemplateRows };
+  const F = this._fitCards;
+  if (on) {
+   if (F.cardEl.style.height !== 'auto') F.cardEl.style.height = 'auto';
+   if (F.cardEl.style.gridRow !== 'auto') F.cardEl.style.gridRow = 'auto';
+   if (F.cardEl.style.minHeight !== '0px') F.cardEl.style.minHeight = '0';
+   if (F.cont.style.gridTemplateRows !== 'none') F.cont.style.gridTemplateRows = 'none';
+  } else if (F.cardEl.style.height === 'auto') {
+   F.cardEl.style.height = F.cardH || ''; F.cardEl.style.gridRow = F.cardRow || ''; F.cardEl.style.minHeight = F.cardMin || ''; F.cont.style.gridTemplateRows = F.contRows || '';
   }
-  cardEl.classList.toggle('pl-autoh', on);
-  cont.classList.toggle('pl-autoh', on);
+  if (this.dataset) { if (on) this.dataset.plAutoh = '1'; else delete this.dataset.plAutoh; }
  } catch (e) {}
+}
+_fitRestore() {
+ const F = this._fitCards; if (!F) return;
+ try {
+  if (F.cardEl && F.cardEl.style) { F.cardEl.style.height = F.cardH || ''; F.cardEl.style.gridRow = F.cardRow || ''; F.cardEl.style.minHeight = F.cardMin || ''; }
+  if (F.cont && F.cont.style) F.cont.style.gridTemplateRows = F.contRows || '';
+ } catch (e) {}
+ this._fitCards = null;
 }
 _renderInvalid() {
 this._badBuilt = true;
@@ -697,7 +729,7 @@ static getConfigElement() { return document.createElement('powerloop-card-editor
 getConfigElement() { return document.createElement('powerloop-card-editor'); }
 getCardSize() { const s = this._sec || 'ring'; return s === 'details' ? 12 : 10; }
 connectedCallback() { this._reducedSetup(); this._initThemeWatch(); this._autoTheme(true); this._obsAria(); this._fitMobile(); if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) this._reObserve(); this._watchSeen(); }
-disconnectedCallback() { this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._mt); if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} }
+disconnectedCallback() { this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._mt); if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} }
 _autoMini() {
 if (this._autoTried || !this._h || !this._c) return;
 if (this._c._auto !== true) return;
@@ -977,13 +1009,14 @@ R.querySelectorAll('#mp button').forEach(b => b.addEventListener('click', () => 
 }
 if (sec === 'cons') {
 this._pro = new ResizeObserver(() => { if (this._sec === 'cons') this._consDraw(); });
-const cp0 = R.querySelector('.cplot'); if (cp0) this._pro.observe(cp0);
+const cp0 = R.querySelector('.cplot'); if (cp0) { this._pro.observe(cp0); this._chint(cp0); }
 }
 if (sec === 'money') {
 this._kro = new ResizeObserver(() => this._kdraw());
 const kc = R.querySelector('.kchart'); if (kc) this._kro.observe(kc);
 const kcv = R.getElementById('kcv');
 if (kcv && !kcv._plBound) { kcv._plBound = true; kcv.addEventListener('pointermove', e => this._kHoverAt(e)); kcv.addEventListener('pointerleave', () => this._kHideHover()); kcv.addEventListener('blur', () => this._kHideHover()); kcv.addEventListener('keydown', e => this._kKey(e)); }
+this._chint(kc);
 }
 this._ro = new ResizeObserver(en => {
 const aw = Math.floor(en[0].contentRect.width); if (aw < 140) return;
@@ -1236,7 +1269,9 @@ const bo = d.bkpSt && d.bkpSt.attributes ? d.bkpSt.attributes.options : null;
 this._pills('alg', c.charge_mode, ao, d.algSt && d.algSt.state || '', { battery_care: 'Pflege', fast_charge: 'Schnell', weather_forecast: 'Prognose' });
 this._pills('bkp', c.backup_mode, bo, d.bkpSt && d.bkpSt.state || '', { on: 'Ein', simple: 'Einfach', off: 'Aus' });
 if (sec0 === 'money') this._uiMoney(R, set, f, d);
-if (sec0 === 'ring') { if (this._k5d) { this._k5d = false; if (this._satFn) this._satFn(); } this._arcs(); const sm = R.getElementById('ringsum'); if (sm) { const tx = id => { const e = R.getElementById(id); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }; const pr = []; if (live) { pr.push('Photovoltaik ' + tx('lv1'), 'Netz ' + tx('lv2')); if (this._bShow) pr.push('Batterie ' + tx('lv3')); } else { pr.push('Photovoltaik ' + tx('lv1'), 'Netz ' + tx('lv2'), 'Batterie ' + tx('lv3')); } pr.push('Hausverbrauch ' + tx('big') + ' ' + tx('lbl')); sm.textContent = ({ live: 'Live', day: 'Tag', month: 'Monat', year: 'Jahr' }[mode] || mode) + ': ' + pr.join(', ') + '.'; } }
+if (sec0 === 'ring') { if (this._k5d) { this._k5d = false; if (this._satFn) this._satFn(); } this._arcs(); const sm = R.getElementById('ringsum'); if (sm) { const tx = id => { const e = R.getElementById(id); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }; const pr = []; const pvT = T('Photovoltaik'), grT = T('Netz'), baT = T('Batterie'); if (live) { pr.push(pvT + ' ' + tx('lv1'), grT + ' ' + tx('lv2')); if (this._bShow) pr.push(baT + ' ' + tx('lv3')); } else { pr.push(pvT + ' ' + tx('lv1'), grT + ' ' + tx('lv2'), baT + ' ' + tx('lv3')); } pr.push(T('Hausverbrauch') + ' ' + tx('big') + ' ' + tx('lbl'));
+ const extra = []; if (tx('sdL')) extra.push(T('Gespart') + ' ' + tx('sdL')); if (tx('sdR')) extra.push(T('Kosten') + ' ' + tx('sdR')); if (tx('k1')) extra.push(T('Autarkie') + ' ' + tx('k1')); if (tx('k2')) extra.push(T('Selbstverbrauch') + ' ' + tx('k2'));
+ sm.textContent = T(({ live: 'Live', day: 'Tag', month: 'Monat', year: 'Jahr' }[mode] || mode)) + ': ' + pr.concat(extra).join(', ') + '.'; } }
 this._uiSun(R);
 if (this._mf) this._mfHold();
 }
@@ -1448,10 +1483,10 @@ if (lg) lg.style.display = show ? 'none' : '';
 if (!show || !lv) return;
 const d = this._d; if (!d) return;
 const a = d.live || [0, 0, 0], t = a[0] + a[1] + a[2];
-if (!(t > 1)) { lv.innerHTML = '<div class="klvemp">Momentan keine Last</div>'; return; }
-const cols = [this._hex ? this._hex.pvViv : '#ffa726', this._hex ? this._hex.batt : '#26a69a', this._hex ? this._hex.grid : '#4d8dff'], names = ['PV', 'Batterie', 'Netz'];
+if (!(t > 1)) { lv.innerHTML = '<div class="klvemp">' + T('Momentan keine Last') + '</div>'; return; }
+const cols = [this._hex ? this._hex.pvViv : '#ffa726', this._hex ? this._hex.batt : '#26a69a', this._hex ? this._hex.grid : '#4d8dff'], names = [T('PV'), T('Batterie'), T('Netz')];
 const pc = a.map(x => Math.round(x / t * 100));
-lv.innerHTML = '<div class="klvbar" role="img" aria-label="Aufteilung der Last: ' + a.map((x, i) => names[i] + ' ' + pc[i] + ' %').join(', ') + '">' + a.map((x, i) => '<i style="width:' + (x / t * 100) + '%;background:' + cols[i] + '"></i>').join('') + '</div>' +
+lv.innerHTML = '<div class="klvbar" role="img" aria-label="' + T('Aufteilung der Last') + ': ' + a.map((x, i) => names[i] + ' ' + pc[i] + ' %').join(', ') + '">' + a.map((x, i) => '<i style="width:' + (x / t * 100) + '%;background:' + cols[i] + '"></i>').join('') + '</div>' +
 '<div class="klvleg">' + a.map((x, i) => '<span><b style="background:' + cols[i] + '"></b>' + names[i] + ' ' + pc[i] + '%</span>').join('') + '</div>';
 }
 async _kcLoad(km) {
@@ -1522,7 +1557,7 @@ const g = cv.getContext('2d'); if (!g) return;
 g.setTransform(dpr, 0, 0, dpr, 0, 0);
 g.clearRect(0, 0, w, hh);
 const D = this._kcD;
-const ld = R.getElementById('kld'); if (ld) ld.style.display = ((this._km || 'live') === 'live' || (D && D.v && D.v.length)) ? 'none' : '';
+const ld = R.getElementById('kld'); if (ld) { ld.textContent = T('Daten werden geladen \u2026'); ld.style.display = ((this._km || 'live') === 'live' || (D && D.v && D.v.length)) ? 'none' : ''; }
 const tipE = R.getElementById('kctip');
 if (!D || !D.v || !D.v.length) { if (tipE) tipE.classList.remove('on'); this._kL = null; return; }
 cv.setAttribute('role', 'img');
@@ -1530,8 +1565,8 @@ if (this._kHover !== null && this._kHover !== undefined && (this._kHover < 0 || 
 const cs = getComputedStyle(this);
 const sec = (cs.getPropertyValue('--secondary-text-color') || '').trim() || '#8a8a8a';
 const divc = (cs.getPropertyValue('--divider-color') || '').trim() || 'rgba(128,128,128,.28)';
-const baseFs = parseFloat(cs.fontSize) || 16; const fsp = Math.max(12, Math.min(17, Math.round(baseFs * 0.8)));
-const padL = 56, padR = 8, padT = 18, padB = 24, ph = hh - padT - padB, pw = w - padL - padR;
+const baseFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || parseFloat(cs.fontSize) || 16; const fsp = Math.max(12, Math.round(baseFs * 0.8));
+const padL = Math.max(56, Math.round(fsp * 4.3)), padR = 8, padT = Math.max(18, Math.round(fsp * 1.3)), padB = Math.max(24, Math.round(fsp * 1.8)), ph = hh - padT - padB, pw = w - padL - padR;
 if (pw < 30) return;
 let mx = 0, mn = 0;
 for (let i = 0; i < D.v.length; i++) { if (D.v[i] > mx) mx = D.v[i]; if (D.v[i] < mn) mn = D.v[i]; }
@@ -1589,13 +1624,13 @@ for (let i = 0; i < n; i++) {
  g.fillText(String(D.lb[i]), px, hh - padB + 5);
 }
 this._kL = { cv, D, ox, bw, gap, n, padL, padR, padT, padB, zy, ph, pw, w, hh, fsp };
-const kmN = ({ live: 'Live', day: 'Tag', month: 'Monat', year: 'Jahr', gesamt: 'Gesamt' })[D.km] || '';
+const kmN = T(({ live: 'Live', day: 'Tag', month: 'Monat', year: 'Jahr', gesamt: 'Gesamt' })[D.km] || '');
 const fmtV = v => this._f(v, 2) + ' \u20ac';
 let hi = 0, loi = 0;
 for (let i = 1; i < n; i++) { if (D.v[i] > D.v[hi]) hi = i; if (D.v[i] < D.v[loi]) loi = i; }
 const last = D.v[n - 1];
-const unitLb = D.km === 'live' ? 'pro Stunde' : D.km === 'day' ? 'pro Tag' : D.km === 'month' ? 'pro Monat' : D.km === 'year' ? 'pro Monat' : 'pro Jahr';
-const sum = 'Kostenbilanz ' + kmN + ' (' + unitLb + '): Maximum ' + fmtV(D.v[hi]) + ' (' + D.lb[hi] + '), Minimum ' + fmtV(D.v[loi]) + ' (' + D.lb[loi] + '), zuletzt ' + fmtV(last) + '.';
+const unitLb = D.km === 'live' ? T('pro Stunde') : D.km === 'day' ? T('pro Tag') : D.km === 'month' ? T('pro Monat') : D.km === 'year' ? T('pro Monat') : T('pro Jahr');
+const sum = T('Kostenbilanz') + ' ' + kmN + ' (' + unitLb + '): ' + T('Maximum') + ' ' + fmtV(D.v[hi]) + ' (' + D.lb[hi] + '), ' + T('Minimum') + ' ' + fmtV(D.v[loi]) + ' (' + D.lb[loi] + '), ' + T('zuletzt') + ' ' + fmtV(last) + '.';
 cv.setAttribute('aria-label', sum);
 const tb = R.getElementById('kctb');
 if (tb) {
@@ -1603,7 +1638,7 @@ if (tb) {
  if (tb._sig !== sig) {
   tb._sig = sig;
   const rows = D.v.map((v, i) => '<tr><td>' + D.lb[i] + '</td><td>' + fmtV(v) + '</td></tr>').slice(0, 400).join('');
-  tb.innerHTML = '<table><caption>Kostenbilanz ' + kmN + ', ' + unitLb + '</caption><thead><tr><th>Zeitraum</th><th>Saldo</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  tb.innerHTML = '<table><caption>' + T('Kostenbilanz') + ' ' + kmN + ', ' + unitLb + '</caption><thead><tr><th>' + T('Zeitraum') + '</th><th>' + T('Saldo') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
  }
 }
 if (this._kHover !== null && this._kHover !== undefined) this._kShow(this._kHover); else if (tipE) tipE.classList.remove('on');
@@ -1639,10 +1674,10 @@ _kShow(i) {
  const R = this.shadowRoot, tip = R && R.getElementById('kctip'); if (!tip) return;
  const D = L.D, lb = D.lb[i], km = D.km; let tl = String(lb);
  if (km === 'live' || km === 'day') tl = ('0' + lb).slice(-2) + ':00';
- else if (km === 'month') tl = 'Tag ' + lb;
+ else if (km === 'month') tl = T('Tag') + ' ' + lb;
  else if (km === 'year') { const mn = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(this._loc(), { month: 'short' }).format(new Date(2020, m, 1))); tl = mn[lb] || String(lb); }
  else tl = String(lb).length === 2 ? '20' + lb : String(lb);
- tip.innerHTML = '<div class="ctt">' + tl + '</div><div class="tr"><span>Saldo</span><b>' + this._f(D.v[i], 2) + ' \u20ac</b></div>';
+ tip.innerHTML = '<div class="ctt">' + tl + '</div><div class="tr"><span>' + T('Saldo') + '</span><b>' + this._f(D.v[i], 2) + ' \u20ac</b></div>';
  tip.classList.add('on');
  const tw = tip.offsetWidth, th = tip.offsetHeight;
  const cx = L.ox + i * (L.bw + L.gap) + L.bw / 2;
@@ -1682,7 +1717,7 @@ if (vEl && vEl.innerHTML !== vHtml) vEl.innerHTML = vHtml;
 const bar = row.querySelector('.cb b');
 const w = Math.max(4, Math.round(x.v / mx * 100)) + '%';
 if (bar && bar.style.width !== w) bar.style.width = w;
-const al = x.n + ' ' + this._f(x.v, 0) + ' ' + x.u + ' – Verlauf anzeigen';
+const al = x.n + ' ' + this._f(x.v, 0) + ' ' + x.u + ' – ' + T('Verlauf anzeigen');
 if (row.getAttribute('aria-label') !== al) row.setAttribute('aria-label', al);
 });
 const tot = rows.reduce((a, x) => a + x.v, 0);
@@ -1698,10 +1733,10 @@ if (this._sec === 'cons') { if (!this._selCons && rows.length) this._selCons = r
     const nameEl = R.getElementById('ccn'), valEl = R.getElementById('ccv');
     const dev = this._selCons;
     if (!dev) {
-      svg.innerHTML = '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">Verbraucher wählen</text>';
+      svg.innerHTML = '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">' + T('Verbraucher wählen') + '</text>';
       if (nameEl) nameEl.textContent = 'Verbrauch';
       if (valEl) valEl.textContent = '\u2013';
-      plot.setAttribute('aria-label', 'Verbrauchsverlauf: kein Gerät gewählt');
+      plot.setAttribute('aria-label', T('Verbrauchsverlauf') + ': ' + T('kein Gerät gewählt'));
       this._cP = null; return;
     }
     const cfg = this._c, devCfg = (cfg.devices || []).find(x => x.entity === dev);
@@ -1715,22 +1750,24 @@ if (this._sec === 'cons') { if (!this._selCons && rows.length) this._selCons = r
     const W = Math.round(rect.width), H = Math.round(rect.height);
     if (W < 60 || H < 40) return;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    const L = 54, Rr = 10, T = 18, B = 24, w = W - L - Rr, h = H - T - B;
+    const baseFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, fsp = Math.max(12, Math.round(baseFs * 0.8));
+    const L = Math.max(54, Math.round(fsp * 4.2)), Rr = 10, Tp = Math.max(18, Math.round(fsp * 1.3)), B = Math.max(24, Math.round(fsp * 1.8)), w = W - L - Rr, h = H - Tp - B;
     const t1 = Date.now(), t0 = t1 - (this._crange === '7d' ? 7 : 1) * 864e5;
     let mx = 1;
     for (let i = 0; i < pts.length; i++) if (pts[i][1] > mx) mx = pts[i][1];
     const X = t => L + Math.max(0, Math.min(1, (t - t0) / (t1 - t0))) * w;
-    const Y = v => T + (mx - v) / (mx - 0) * h;
+    const Y = v => Tp + (mx - v) / (mx - 0) * h;
     const lab = this._crange === '7d'
       ? t => new Date(t).toLocaleDateString(this._loc(), { day: '2-digit', month: '2-digit' })
       : t => new Date(t).toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' });
     const fmtAx = v => Math.abs(v) >= 1000 ? this._f(v / 1000, 1) + ' kW' : this._f(v, 0) + ' W';
     let g = '';
-    for (let i = 0; i <= 2; i++) { const y = T + h * i / 2; g += '<line class="gl" x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (L + w) + '" y2="' + y.toFixed(1) + '" style="opacity:.5"/>'; }
-    [[t0, 'start'], [t0 + (t1 - t0) / 2, 'middle'], [t1, 'end']].forEach(q => { g += '<text class="ax" x="' + X(q[0]).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + q[1] + '">' + lab(q[0]) + '</text>'; });
+    for (let i = 0; i <= 2; i++) { const y = Tp + h * i / 2; g += '<line class="gl" x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (L + w) + '" y2="' + y.toFixed(1) + '" style="opacity:.5"/>'; }
+    const xTicks = w < fsp * 15 ? [[t0, 'start'], [t1, 'end']] : [[t0, 'start'], [t0 + (t1 - t0) / 2, 'middle'], [t1, 'end']];
+    xTicks.forEach(q => { g += '<text class="ax" x="' + X(q[0]).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + q[1] + '">' + lab(q[0]) + '</text>'; });
     const y0 = Y(0);
     g += '<line class="zero" x1="' + L + '" y1="' + y0.toFixed(1) + '" x2="' + (L + w) + '" y2="' + y0.toFixed(1) + '"/>';
-    g += '<text class="ax" x="' + (L - 7) + '" y="' + (T + 4) + '" text-anchor="end">' + fmtAx(mx) + '</text>';
+    g += '<text class="ax" x="' + (L - 7) + '" y="' + (Tp + 4) + '" text-anchor="end">' + fmtAx(mx) + '</text>';
     g += '<text class="ax" x="' + (L - 7) + '" y="' + (y0 - 2) + '" text-anchor="end">0</text>';
     let d = '';
     if (pts.length > 1) {
@@ -1747,7 +1784,7 @@ if (this._sec === 'cons') { if (!this._selCons && rows.length) this._selCons = r
       const p = pts[pts.length - 1];
       paths += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3.2" fill="' + ccol + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
     } else {
-      g += '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">Lädt \u2026</text>';
+      g += '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">' + T('Daten werden geladen \u2026') + '</text>';
     }
     svg.innerHTML = '<defs>' + defs + '</defs>' + g + paths + '<g id="hgc"></g>';
     const unit = (this._h.states[dev] && this._h.states[dev].attributes && this._h.states[dev].attributes.unit_of_measurement) || 'W';
@@ -1756,12 +1793,12 @@ if (this._sec === 'cons') { if (!this._selCons && rows.length) this._selCons = r
     for (let i = 1; i < inR.length; i++) { if (inR[i][1] > hi[1]) hi = inR[i]; if (inR[i][1] < lo[1]) lo = inR[i]; }
     const last = pts.length ? pts[pts.length - 1][1] : live;
     const fmtV = v => this._f(v, Math.abs(v) >= 100 ? 0 : 1) + ' ' + unit;
-    const rlab = this._crange === '7d' ? 'letzte 7 Tage' : 'letzte 24 Stunden';
+    const rlab = this._crange === '7d' ? T('letzte 7 Tage') : T('letzte 24 Stunden');
     if (hi) {
       const tH = new Date(hi[0]).toLocaleString(this._loc(), { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-      const sum = dname + ', ' + rlab + ': zuletzt ' + (last === null ? 'unbekannt' : fmtV(last)) + ', Maximum ' + fmtV(hi[1]) + ' (' + tH + '), Minimum ' + fmtV(lo[1]) + '.';
+      const sum = dname + ', ' + rlab + ': ' + T('zuletzt') + ' ' + (last === null ? T('unbekannt') : fmtV(last)) + ', ' + T('Maximum') + ' ' + fmtV(hi[1]) + ' (' + tH + '), ' + T('Minimum') + ' ' + fmtV(lo[1]) + '.';
       svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', sum);
-      plot.setAttribute('aria-label', dname + ', Verbrauchsverlauf ' + rlab + '. Mit den Pfeiltasten Werte abfragen.');
+      plot.setAttribute('aria-label', dname + ', ' + T('Verbrauchsverlauf') + ' ' + rlab + '. ' + T('Mit den Pfeiltasten Werte abfragen.'));
       const tb = R.getElementById('cctb');
       if (tb) {
         const sig = dev + '|' + this._crange + '|' + inR.length + '|' + Math.round(hi[0] / 3e5) + '|' + Math.round((inR[inR.length - 1] || hi)[0] / 3e5);
@@ -1773,18 +1810,18 @@ if (this._sec === 'cons') { if (!this._selCons && rows.length) this._selCons = r
             const p = inR[i];
             rows += '<tr><td>' + new Date(p[0]).toLocaleString(this._loc(), { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + '</td><td>' + fmtV(p[1]) + '</td></tr>';
           }
-          tb.innerHTML = '<table><caption>' + dname + ', ' + rlab + '</caption><thead><tr><th>Zeit</th><th>Leistung</th></tr></thead><tbody>' + rows + '</tbody></table>';
+          tb.innerHTML = '<table><caption>' + dname + ', ' + rlab + '</caption><thead><tr><th>' + T('Zeit') + '</th><th>' + T('Leistung') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
         }
       }
     }
-    this._cP = { box: plot, svg, pts, t0, t1, X, Y, W, H, L, w, T, h, mx, unit };
+    this._cP = { box: plot, svg, pts, t0, t1, X, Y, W, H, L, w, Tp, h, mx, unit };
     if (this._lp) this._consHover({ clientX: this._lp.x, clientY: this._lp.y }); else this._consHide();
     if (valEl) valEl.textContent = last === null ? '\u2013' : fmtV(last);
   }
   _consShow(best, px) {
     const P = this._cP; if (!P) return;
     const g = P.svg.querySelector('#hgc');
-    if (g) g.innerHTML = '<line x1="' + px.toFixed(1) + '" y1="' + P.T + '" x2="' + px.toFixed(1) + '" y2="' + (P.T + P.h) + '" stroke="rgba(128,128,128,.6)" stroke-width="1" stroke-dasharray="3 3"/>' + '<circle cx="' + P.X(best[0]).toFixed(1) + '" cy="' + P.Y(best[1]).toFixed(1) + '" r="4" fill="' + (this._hex ? this._hex.cons : '#e879f9') + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
+    if (g) g.innerHTML = '<line x1="' + px.toFixed(1) + '" y1="' + P.Tp + '" x2="' + px.toFixed(1) + '" y2="' + (P.Tp + P.h) + '" stroke="rgba(128,128,128,.6)" stroke-width="1" stroke-dasharray="3 3"/>' + '<circle cx="' + P.X(best[0]).toFixed(1) + '" cy="' + P.Y(best[1]).toFixed(1) + '" r="4" fill="' + (this._hex ? this._hex.cons : '#e879f9') + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
     const tip = this.shadowRoot.getElementById('cct'); if (!tip) return;
     const d = new Date(best[0]);
     const tt = this._crange === '7d' ? d.toLocaleDateString(this._loc(), { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' \u00b7 ' + d.toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' }) : d.toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' });
@@ -2021,7 +2058,7 @@ setTimeout(() => { if (!this._invalid) { this._read(); this._ui(); if ((this._se
 const yrs0 = Object.keys(out.pv.yr).map(Number).filter(z => z < Y).sort();
 if (this._cy === undefined || yrs0.indexOf(this._cy) < 0) this._cy = yrs0.indexOf(Y - 1) >= 0 ? Y - 1 : (yrs0.length ? yrs0[yrs0.length - 1] : Y - 1);
 this._yui();
-} catch (e) { this._yl = 0; if (!this._Y) { const R = this.shadowRoot, ysE = R && R.getElementById('ys'), ybE = R && R.getElementById('yb'); if (ysE) ysE.innerHTML = '<div class="st" style="grid-column:1/-1"><div class="l">JAHRESVERGLEICH</div><div class="v" style="font-size:14px;font-weight:500;color:var(--secondary-text-color)">Daten konnten nicht geladen werden</div></div>'; if (ybE) { ybE.removeAttribute('aria-busy'); ybE.innerHTML = ''; } } }
+} catch (e) { this._yl = 0; if (!this._Y) { const R = this.shadowRoot, ysE = R && R.getElementById('ys'), ybE = R && R.getElementById('yb'); if (ysE) ysE.innerHTML = '<div class="st" style="grid-column:1/-1"><div class="l">JAHRESVERGLEICH</div><div class="v" style="font-size:14px;font-weight:500;color:var(--secondary-text-color)">' + T('Daten konnten nicht geladen werden') + '</div></div>'; if (ybE) { ybE.removeAttribute('aria-busy'); ybE.innerHTML = ''; } } }
 this._yq = !!quick;
 this._yg = 0;
 }
@@ -2033,11 +2070,11 @@ const Z = Q0.yr[CY] || { m: new Array(12).fill(0), ytd: 0, rem: 0, first: 0 };
 const q = { m1: Z.m, m2: Q0.m2, ytd: Q0.ytd, ytdL: Z.ytd, remL: Z.rem }, fac = q.ytdL > 0 ? Math.min(1.5, Math.max(0.5, q.ytd / q.ytdL)) : 1;
 q.tot1 = q.ytdL + q.remL; q.exp = q.ytd + q.remL * fac;
 const cyp = R.getElementById('cyp');
-cyp.innerHTML = yrs.map(z => '<button data-y="' + z + '"' + (z === CY ? ' class="on"' : '') + ' title="' + (Q.pv.yr[z].first > 0 ? 'Daten erst ab Monat ' + (Q.pv.yr[z].first + 1) : 'vollst\u00e4ndig') + '">' + z + '</button>').join('');
+cyp.innerHTML = yrs.map(z => '<button data-y="' + z + '"' + (z === CY ? ' class="on"' : '') + ' title="' + (Q.pv.yr[z].first > 0 ? T('Daten erst ab Monat') + ' ' + (Q.pv.yr[z].first + 1) : T('vollst\u00e4ndig')) + '">' + z + '</button>').join('');
 cyp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { this._cy = +b.dataset.y; this._yui(); }));
 R.querySelectorAll('#mp button').forEach(b => b.classList.toggle('on', b.dataset.m === k));
 const yrEl = R.querySelector('.yr'); if (yrEl) yrEl.className = 'yr ' + k;
-R.getElementById('yl').textContent = CY + ' gegen ' + Y + (Z.first > 0 ? ' (Daten ' + CY + ' erst ab Monat ' + (Z.first + 1) + ')' : '');
+R.getElementById('yl').textContent = CY + ' ' + T('gegen') + ' ' + Y + (Z.first > 0 ? ' (' + T('Daten') + ' ' + CY + ' ' + T('Daten erst ab Monat') + ' ' + (Z.first + 1) + ')' : '');
 const dl = q.ytdL > 0 ? (q.ytd / q.ytdL - 1) * 100 : 0;
 const kw = v => Math.abs(v) >= 1000 ? f(v / 1000, 1) + '<small>MWh</small>' : f(v, 0) + '<small>kWh</small>';
 const dz = q.tot1 > 0 ? (q.exp / q.tot1 - 1) * 100 : 0;
@@ -2057,17 +2094,17 @@ let b = '', trs = '', tPrev = 0, tCur = 0;
 for (let i = 0; i < 12; i++) {
  const v1 = q.m1[i] || 0, v2 = q.m2[i] || 0, a = v1 / mx * 100, c = v2 / mx * 100, has = i <= mo;
  tPrev += v1; tCur += has ? v2 : 0;
- const desc = mn[i] + ': ' + CY + ' ' + f(v1, 0) + ' kWh' + (has ? ', ' + Y + ' ' + f(v2, 0) + ' kWh' : ', ' + Y + ' noch keine Daten');
- const tip = has ? (Y + ': ' + f(v2, 0) + ' kWh · ' + CY + ': ' + f(v1, 0) + ' kWh') : (Y + ': noch keine Daten · ' + CY + ': ' + f(v1, 0) + ' kWh');
+ const desc = mn[i] + ': ' + CY + ' ' + f(v1, 0) + ' kWh' + (has ? ', ' + Y + ' ' + f(v2, 0) + ' kWh' : ', ' + Y + ' ' + T('noch keine Daten'));
+ const tip = has ? (Y + ': ' + f(v2, 0) + ' kWh · ' + CY + ': ' + f(v1, 0) + ' kWh') : (Y + ': ' + T('noch keine Daten') + ' · ' + CY + ': ' + f(v1, 0) + ' kWh');
  b += '<div class="mg' + (i === mo ? ' cur' : '') + '" role="img" tabindex="0" aria-label="' + desc + '" data-tip="' + tip + '"><div class="mb"><i class="p" style="height:' + (v1 > 0 ? Math.max(3, a) : 0) + '%"></i><i class="c" style="background:' + m.c + ';height:' + (has && v2 > 0 ? Math.max(3, c) : 0) + '%"></i></div><span>' + lab[i] + '</span></div>';
  trs += '<tr><td>' + mn[i] + '</td><td>' + f(v1, 0) + ' kWh</td><td>' + (has ? f(v2, 0) + ' kWh' : '\u2013') + '</td></tr>';
 }
 const ybEl = R.getElementById('yb');
 const yaxEl = R.getElementById('yax'); if (yaxEl) yaxEl.innerHTML = '<span>' + f(mx, 0) + '</span><span>' + f(mx / 2, 0) + '</span><span>0 kWh</span>';
-if (ybEl) { ybEl.removeAttribute('aria-busy'); ybEl.setAttribute('role', 'group'); ybEl.setAttribute('aria-label', m.n + ': Monatsvergleich ' + CY + ' und ' + Y + ', Skala 0 bis ' + f(mx, 0) + ' kWh'); ybEl.innerHTML = b; }
-R.getElementById('ylg').innerHTML = '<span><b class="swp"></b>' + CY + ' \u00b7 ' + f(tPrev, 0) + ' kWh</span><span><b style="background:' + m.c + '"></b>' + Y + ' \u00b7 ' + f(tCur, 0) + ' kWh</span><span class="yunit">Skala 0\u2013' + f(mx, 0) + ' kWh</span>';
+if (ybEl) { ybEl.removeAttribute('aria-busy'); ybEl.setAttribute('role', 'group'); ybEl.setAttribute('aria-label', T(m.n) + ': ' + T('Monatsvergleich') + ' ' + CY + ' ' + T('und') + ' ' + Y + ', ' + T('Skala 0 bis') + ' ' + f(mx, 0) + ' kWh'); ybEl.innerHTML = b; }
+R.getElementById('ylg').innerHTML = '<span><b class="swp"></b>' + CY + ' \u00b7 ' + f(tPrev, 0) + ' kWh</span><span><b style="background:' + m.c + '"></b>' + Y + ' \u00b7 ' + f(tCur, 0) + ' kWh</span><span class="yunit">' + T('Skala') + ' 0\u2013' + f(mx, 0) + ' kWh</span>';
 const tb = R.getElementById('ybtb');
-if (tb) tb.innerHTML = '<table><caption>' + m.n + ', Monatswerte in kWh</caption><thead><tr><th>Monat</th><th>' + CY + '</th><th>' + Y + '</th></tr></thead><tbody>' + trs + '</tbody></table>';
+if (tb) tb.innerHTML = '<table><caption>' + T(m.n) + ', ' + T('Monatswerte in kWh') + '</caption><thead><tr><th>' + T('Monat') + '</th><th>' + CY + '</th><th>' + Y + '</th></tr></thead><tbody>' + trs + '</tbody></table>';
 }
 _ySkeleton() {
  const R = this.shadowRoot; if (!R) return;
@@ -2078,7 +2115,7 @@ _ySkeleton() {
  const ylg = R.getElementById('ylg'); if (ylg) ylg.innerHTML = '';
  const yaxE = R.getElementById('yax'); if (yaxE) yaxE.innerHTML = '<span class="sk"></span><span class="sk"></span><span class="sk"></span>';
  const cyp = R.getElementById('cyp'); if (cyp) cyp.innerHTML = '<span class="sk" style="width:58px;height:36px;border-radius:999px;display:inline-block" aria-hidden="true"></span>';
- const yl = R.getElementById('yl'); if (yl) yl.textContent = 'Daten werden geladen \u2026';
+ const yl = R.getElementById('yl'); if (yl) yl.textContent = T('Daten werden geladen \u2026');
 }
 _col(f, w) {
 const act = []; let acc = 0;
@@ -2522,31 +2559,31 @@ _area(cvId, data, title, names) {
  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
  cv.setAttribute('role', 'img'); cv.setAttribute('tabindex', '0');
- const ttl = title || '24-Stunden-Verlauf';
+ const ttl = title || '24-Stunden-Verlauf'; const ttlT = T(ttl);
  data = (data || []).filter(s => s.pts && s.pts.length > 1);
  const sr = box.querySelector('.sr');
  const hideTip = () => { tip.classList.remove('on'); ov.innerHTML = ''; if (this._areaT) this._areaT[cvId] = null; };
  const state = this._areaP || (this._areaP = {});
  if (!data.length) {
-  const m = !this._hc ? 'Lädt …' : (this._h24err ? 'Keine Daten verfügbar' : 'Keine Daten in den letzten 24 Stunden');
-  msg.textContent = m; msg.hidden = false; cv.setAttribute('aria-label', ttl + ': ' + m); if (sr) sr.innerHTML = ''; delete state[cvId]; hideTip(); return;
+  const m = !this._hc ? T('Daten werden geladen \u2026') : (this._h24err ? T('Keine Daten verfügbar') : T('Keine Daten in den letzten 24 Stunden'));
+  msg.textContent = m; msg.hidden = false; cv.setAttribute('aria-label', ttlT + ': ' + m); if (sr) sr.innerHTML = ''; delete state[cvId]; hideTip(); return;
  }
  let mx = 0, mn = 0, tMin = Infinity, tMax = -Infinity;
  data.forEach(s => s.pts.forEach(p => { if (p[1] > mx) mx = p[1]; if (p[1] < mn) mn = p[1]; if (p[0] < tMin) tMin = p[0]; if (p[0] > tMax) tMax = p[0]; }));
  if (mx - mn < 1 || !(tMax > tMin)) {
-  msg.textContent = 'Keine Messwerte für die letzten 24 Stunden'; msg.hidden = false; cv.setAttribute('aria-label', ttl + ': noch keine Messwerte für die letzten 24 Stunden'); if (sr) sr.innerHTML = ''; delete state[cvId]; hideTip(); return;
+  msg.textContent = T('Keine Messwerte für die letzten 24 Stunden'); msg.hidden = false; cv.setAttribute('aria-label', ttlT + ': ' + T('noch keine Messwerte für die letzten 24 Stunden')); if (sr) sr.innerHTML = ''; delete state[cvId]; hideTip(); return;
  }
  msg.hidden = true; msg.textContent = '';
  const cs = getComputedStyle(this);
  const secTxt = (cs.getPropertyValue('--secondary-text-color') || '').trim() || '#7a7a85';
  const divc = (cs.getPropertyValue('--divider-color') || '').trim() || 'rgba(128,128,128,.28)';
  const loc = this._loc();
- const baseFs = parseFloat(cs.fontSize) || 16;
- const fsp = Math.max(12, Math.min(17, Math.round(baseFs * 0.8)));
- const L = 54, Rr = 8, T = 16, B = 24;
- const w = W - L - Rr, h = H - T - B;
+ const baseFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || parseFloat(cs.fontSize) || 16;
+ const fsp = Math.max(12, Math.round(baseFs * 0.8));
+ const Rr = 8, L = Math.max(54, Math.round(fsp * 4.2)), Tp = Math.max(16, Math.round(fsp * 1.3)), B = Math.max(24, Math.round(fsp * 1.8));
+ const w = W - L - Rr, h = H - Tp - B;
  const X = t => L + (t - tMin) / (tMax - tMin) * w;
- const Y = v => T + (mx - v) / (mx - mn) * h;
+ const Y = v => Tp + (mx - v) / (mx - mn) * h;
  const fmt = v => Math.abs(v) >= 1000 ? this._f(v / 1000, 1) + ' kW' : this._f(v, 0) + ' W';
  ctx.font = fsp + 'px ' + (cs.fontFamily || 'ui-sans-serif,system-ui,sans-serif');
  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -2554,7 +2591,7 @@ _area(cvId, data, title, names) {
  let lastLy = -1e9;
  yls.forEach(q => {
   const y = Y(q.v);
-  const ly = Math.max(T + fsp / 2, Math.min(H - B - fsp / 2, y));
+  const ly = Math.max(Tp + fsp / 2, Math.min(H - B - fsp / 2, y));
   if (Math.abs(ly - lastLy) < fsp + 2) return;
   lastLy = ly;
   ctx.strokeStyle = q.dash ? 'rgba(128,128,128,.55)' : divc;
@@ -2571,11 +2608,11 @@ _area(cvId, data, title, names) {
  let tt = td0.getTime();
  if (tt < tMin) tt += stepT;
  for (; tt < tMax - 25 * 6e4; tt += stepT) ticks.push([tt, ('0' + new Date(tt).getHours()).slice(-2) + ':00']);
- ticks.push([tMax, 'Jetzt']);
+ const nowLb = T('Jetzt'); ticks.push([tMax, nowLb]);
  let lastTx = -1e9;
  ticks.forEach(q => {
   let x = X(q[0]), al = 'center';
-  if (q[1] === 'Jetzt') { al = 'right'; x = W - Rr; }
+  if (q[1] === nowLb) { al = 'right'; x = W - Rr; }
   else if (x < L + fsp) { al = 'left'; x = L; }
   if (x < lastTx + (al === 'right' ? fsp * 3 : fsp * 2.5)) return;
   if (al === 'center' && x > W - Rr - fsp * 2.8) return;
@@ -2595,7 +2632,7 @@ _area(cvId, data, title, names) {
    const lp = pts[pts.length - 1]; ctx.lineTo(X(lp[0]), Y(lp[1]));
   };
   trace();
-  const gr = ctx.createLinearGradient(0, T, 0, T + h);
+  const gr = ctx.createLinearGradient(0, Tp, 0, Tp + h);
   gr.addColorStop(0, 'rgba(' + col + ',' + (di === 0 ? '.18' : '.09') + ')');
   gr.addColorStop(.7, 'rgba(' + col + ',.04)');
   gr.addColorStop(1, 'rgba(' + col + ',0)');
@@ -2609,25 +2646,25 @@ _area(cvId, data, title, names) {
   else if (di === 1) { ctx.fillStyle = 'rgb(' + col + ')'; ctx.fillRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); }
   else { const x0 = X(lp[0]), y0 = Y(lp[1]); ctx.beginPath(); ctx.moveTo(x0, y0 - 3.6); ctx.lineTo(x0 + 3.6, y0); ctx.lineTo(x0, y0 + 3.6); ctx.lineTo(x0 - 3.6, y0); ctx.closePath(); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
  });
- const nm = names || [];
+ const nm = (names || []).map(x => T(x));
  const parts = data.map((s, i) => {
   const pts = s.pts; let hi = pts[0], lo = pts[0];
   pts.forEach(p => { if (p[1] > hi[1]) hi = p; if (p[1] < lo[1]) lo = p; });
   const last = pts[pts.length - 1];
   const tH = new Date(hi[0]).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
-  return (nm[i] || 'Wert') + ' maximal ' + fmt(hi[1]) + ' um ' + tH + ', zuletzt ' + fmt(last[1]);
+  return (nm[i] || T('Wert')) + ' ' + T('maximal') + ' ' + fmt(hi[1]) + ' ' + T('um') + ' ' + tH + ', ' + T('zuletzt') + ' ' + fmt(last[1]);
  }).join('; ');
- cv.setAttribute('aria-label', ttl + ', letzte 24 Stunden: ' + parts + '. Mit den Pfeiltasten Werte abfragen.');
+ cv.setAttribute('aria-label', ttlT + ', ' + T('letzte 24 Stunden') + ': ' + parts + '. ' + T('Mit den Pfeiltasten Werte abfragen.'));
  const sig = ttl + '|' + data.map(s => s.pts.length + ':' + s.pts[0][0] + ':' + s.pts[s.pts.length - 1][0]).join('|');
  if (sr && box._sig !== sig) {
   box._sig = sig;
   const map = new Map();
   data.forEach((s, i) => s.pts.forEach(p => { const k = Math.round(p[0] / 6e4); const row = map.get(k) || []; row[i] = p[1]; map.set(k, row); }));
   const rows = [...map.entries()].sort((a, b) => a[0] - b[0]).map(([k, row]) => '<tr><td>' + new Date(k * 6e4).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) + '</td>' + data.map((s, i) => '<td>' + (row[i] === undefined ? '–' : fmt(row[i])) + '</td>').join('') + '</tr>').join('');
-  sr.innerHTML = '<table><caption>' + ttl + ', letzte 24 Stunden</caption><thead><tr><th>Zeit</th>' + data.map((s, i) => '<th>' + (nm[i] || ('Wert ' + (i + 1))) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
+  sr.innerHTML = '<table><caption>' + ttlT + ', ' + T('letzte 24 Stunden') + '</caption><thead><tr><th>' + T('Zeit') + '</th>' + data.map((s, i) => '<th>' + (nm[i] || (T('Wert') + ' ' + (i + 1))) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table>';
  }
  const tset = new Set(); data.forEach(s => s.pts.forEach(p => tset.add(p[0])));
- const P = { box, cv, ov, tip, data, names: nm, title: ttl, W, H, L, Rr, T, B, w, h, tMin, tMax, X, Y, fsp, fmt, loc, times: [...tset].sort((a, b) => a - b) };
+ const P = { box, cv, ov, tip, data, names: nm, title: ttl, W, H, L, Rr, Tp, B, w, h, tMin, tMax, X, Y, fsp, fmt, loc, times: [...tset].sort((a, b) => a - b) };
  state[cvId] = P;
  if (!box._plBound) {
   box._plBound = true; const id = cvId;
@@ -2637,13 +2674,27 @@ _area(cvId, data, title, names) {
   cv.addEventListener('keydown', e => this._areaKey(id, e));
  }
  hideTip();
+ this._chint(box);
+}
+_chint(box) {
+ if (!box) return;
+ let s = box.querySelector('.chint');
+ if (!s) { s = document.createElement('span'); s.className = 'chint'; box.appendChild(s); }
+ const t = T('Pfeiltasten: Werte');
+ if (s.textContent !== t) s.textContent = t;
+ if (!box._hintBound) {
+  box._hintBound = true;
+  const on = () => { const c = box.querySelector('.chint'); if (c) { c.classList.add('on'); c.style.opacity = '1'; } };
+  const off = () => { const c = box.querySelector('.chint'); if (c) { c.classList.remove('on'); c.style.opacity = ''; } };
+  box.addEventListener('focusin', on); box.addEventListener('focusout', off);
+ }
 }
 _areaSample(P, t) {
  const out = [];
  P.data.forEach((s, si) => {
   let best = null, bd = Infinity;
   for (const p of s.pts) { const d = Math.abs(p[0] - t); if (d < bd) { bd = d; best = p; } }
-  if (best && bd <= 40 * 6e4) out.push({ si, name: P.names[si] || ('Wert ' + (si + 1)), v: best[1], t: best[0], col: s.col });
+  if (best && bd <= 40 * 6e4) out.push({ si, name: P.names[si] || (T('Wert') + ' ' + (si + 1)), v: best[1], t: best[0], col: s.col });
  });
  return out;
 }
@@ -2651,7 +2702,7 @@ _areaShow(cvId, t) {
  const P = this._areaP && this._areaP[cvId]; if (!P) return;
  this._areaT = this._areaT || {}; this._areaT[cvId] = t;
  const px = P.X(t), rows = this._areaSample(P, t);
- let g = '<line x1="' + px.toFixed(1) + '" y1="' + P.T + '" x2="' + px.toFixed(1) + '" y2="' + (P.T + P.h) + '" stroke="rgba(128,128,128,.65)" stroke-width="1" stroke-dasharray="3 3"/>';
+ let g = '<line x1="' + px.toFixed(1) + '" y1="' + P.Tp + '" x2="' + px.toFixed(1) + '" y2="' + (P.Tp + P.h) + '" stroke="rgba(128,128,128,.65)" stroke-width="1" stroke-dasharray="3 3"/>';
  rows.forEach(r => {
   const x = P.X(t), y = P.Y(r.v), c = r.col.join(','), di = r.si % 3, sw = 'var(--ha-card-background,#fff)';
   if (di === 0) g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="rgb(' + c + ')" stroke="' + sw + '" stroke-width="2"/>';
@@ -3095,20 +3146,20 @@ function statusItems(c, section) {
 }
 
 
-const EDITOR_CSS = `:host{display:block;--ed-bad:#b91c1c;--ed-ok:#15803d;--ed-warn:#92400e;--ed-focus:#1d4ed8;--ed-accent:#c2410c;--ed-on-accent:#fff}
+const EDITOR_CSS = `:host{display:block;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--ed-bad:#b91c1c;--ed-ok:#15803d;--ed-warn:#92400e;--ed-focus:#1d4ed8;--ed-accent:#c2410c;--ed-on-accent:#fff}
 @media (prefers-color-scheme:dark){:host{--ed-bad:#f87171;--ed-ok:#66bb6a;--ed-warn:#fbbf24;--ed-focus:#93c5fd;--ed-accent:#ffa726;--ed-on-accent:#14151a}}
 .del:focus-visible,.add:focus-visible,.rstbtn:focus-visible,.impbtn:focus-visible,.grp>summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ed-focus);outline-offset:2px}
 .wrap{display:flex;flex-direction:column;gap:2px}
 .hint{font-size:var(--pl-fs-sm,13px);line-height:1.5;color:var(--secondary-text-color);padding:2px 2px 8px}
 .grp{border:1px solid var(--divider-color);border-radius:12px;margin:6px 0;padding:2px 10px 10px}
-.grp>summary{cursor:pointer;font-size:12.5px;font-weight:600;padding:9px 2px;list-style:none;display:flex;align-items:center;gap:6px}
+.grp>summary{cursor:pointer;font-size:max(11px,0.7812rem);font-weight:600;padding:9px 2px;list-style:none;display:flex;align-items:center;gap:6px}
 .grp>summary::-webkit-details-marker{display:none}
 .ghint{font-size:var(--pl-fs-xs,12.5px);line-height:1.45;color:var(--secondary-text-color);padding:0 2px 6px}
-.grp>summary::before{content:'▸';color:var(--secondary-text-color);font-size:11px;display:inline-block;width:10px;transition:transform .15s}
+.grp>summary::before{content:'▸';color:var(--secondary-text-color);font-size:max(11px,0.6875rem);display:inline-block;width:10px;transition:transform .15s}
 .grp[open]>summary::before{transform:rotate(90deg)}
 .row{display:flex;gap:4px;align-items:flex-start;border:1px solid var(--divider-color);border-radius:10px;padding:2px 4px;margin:6px 0}
 .row ha-form{flex:1;min-width:0}
-.del{all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;color:var(--secondary-text-color);margin-top:0;font-size:15px}
+.del{all:unset;cursor:pointer;flex:0 0 auto;box-sizing:border-box;width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;color:var(--secondary-text-color);margin-top:0;font-size:max(11px,0.9375rem)}
 .del:hover{background:rgba(185,28,28,.10);color:var(--ed-bad)}
 .add{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;font-size:var(--pl-fs-sm,13px);color:var(--ed-accent);padding:0 4px;font-weight:600}
 .empty{font-size:var(--pl-fs-sm,13px);color:var(--secondary-text-color);padding:4px 2px}
@@ -3251,9 +3302,11 @@ class PowerLoopCardEditor extends HTMLElement {
         this._setArr(g, key, list);
       }));
       const del = document.createElement('button');
+      del.type = 'button';
       del.className = 'del';
       del.textContent = '\u2715';
-      del.title = 'Entfernen';
+      del.title = L('Entfernen', 'Remove');
+      del.setAttribute('aria-label', L('Entfernen', 'Remove'));
       del.addEventListener('click', () => {
         const list = this._arr(g, key);
         list.splice(i, 1);
@@ -3265,6 +3318,7 @@ class PowerLoopCardEditor extends HTMLElement {
     });
 
     const add = document.createElement('button');
+    add.type = 'button';
     add.className = 'add';
     add.textContent = L('+ ' + (addLabel || 'Eintrag') + ' hinzufügen', 'Add ' + T(addLabel || 'entry'));
     add.addEventListener('click', () => {
