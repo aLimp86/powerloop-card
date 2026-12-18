@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.13 – 2026-12-18
+
+### Added
+
+- **Classic design switch for the ring card:** new card setting `classic_layout` (editor toggle “Klassisches Design (Orange, vor Theme-Umstellung)”) restores the pre-theme ring card look on demand: fixed orange/blue/teal palette, orange navigation pills, classic opaque surface `#1f2027` / `#fefaf8`, classic border, 20 px radius fallback and classic shadow, with matching high-contrast and forced-colors variants. Default remains the standard Home Assistant theme layout.
+
 ## 4.0.12 – 2026-12-18
 
 ### Fixed
