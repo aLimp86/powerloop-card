@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.1 – 2026-12-18
+
+### Fixed
+
+- **Ring arc labels:** long English labels (`SELF-SUFFICIENCY`, `SELF-CONSUMPTION`) and their percentages are now measured after translation and scaled to fit the arc, so they are no longer clipped.
+- **Docs:** refreshed the README previews with the redesigned card: new animated light-mode GIF, new dark-mode Live and Year stills, and updated editor image.
+
 ## 4.0.0 – 2026-12-18
 
 ### Changed
