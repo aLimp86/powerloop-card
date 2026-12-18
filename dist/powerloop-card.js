@@ -100,8 +100,8 @@ const MET = [
 { k: 'sell', n: 'Einspeisung', s: 'Einspeisung', c: '#66bb6a', good: 1 }
 ];
 const CSS = `:host{display:block}
-:host{--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-pv-ink:#ffa726;--pl-grid:#4d8dff;--pl-grid-ink:#4d8dff;--pl-batt:#26c6a2;--pl-batt-ink:#26c6a2;--pl-load:#42a5f5;--pl-load-ink:#42a5f5;--pl-cons:#94a3b8;--pl-money:#a78bfa;--pl-ok:#66bb6a;--pl-bad:#f87171;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,198,162;--pl-load-rgb:66,165,245;--pl-cons-rgb:148,163,184;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:248,113,113;--pl-focus:#93c5fd;--pl-bar:#9aa8c4;--pl-s1:#ffb74d;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(128,128,128,.2);--pl-on-accent:#14151a;--pl-on-bright:#14151a;--pl-edge:rgba(0,0,0,0);--pl-bar-edge:rgba(0,0,0,0);--pl-dot-edge:rgba(0,0,0,0);--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px);--pl-card-bg:rgba(30,31,40,.58);--pl-card-bg-solid:#1f2027;--pl-card-border:rgba(255,255,255,.14);--pl-card-shadow:0 10px 30px rgba(0,0,0,.20);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(255,255,255,.32);--pl-scroll-hover:rgba(255,255,255,.5);--pl-card-divider:rgba(255,255,255,.14)}
-:host([data-pl-theme="light"]){--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-pv-ink:#a63a05;--pl-grid:#4d8dff;--pl-grid-ink:#1e3a8a;--pl-batt:#26c6a2;--pl-batt-ink:#115e59;--pl-load:#42a5f5;--pl-load-ink:#0c4a6e;--pl-cons:#475569;--pl-money:#6d28d9;--pl-ok:#15803d;--pl-bad:#b91c1c;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,198,162;--pl-load-rgb:66,165,245;--pl-cons-rgb:71,85,105;--pl-money-rgb:109,40,217;--pl-ok-rgb:21,128,61;--pl-bad-rgb:185,28,28;--pl-focus:#1d4ed8;--pl-bar:#64748b;--pl-s1:#ffb74d;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(100,116,139,.22);--pl-on-accent:#ffffff;--pl-on-bright:#14151a;--pl-edge:rgba(15,23,42,.55);--pl-bar-edge:rgba(15,23,42,.55);--pl-dot-edge:rgba(15,23,42,.55);--pl-card-bg:rgba(255,255,255,.56);--pl-card-bg-solid:#f6f7fb;--pl-card-border:rgba(255,255,255,.72);--pl-card-shadow:0 10px 28px rgba(40,55,85,.10);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(71,85,105,.35);--pl-scroll-hover:rgba(51,65,85,.55);--pl-card-divider:rgba(71,85,105,.18)}
+:host{--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-pv-ink:#ffa726;--pl-grid:#4d8dff;--pl-grid-ink:#4d8dff;--pl-batt:#26a69a;--pl-batt-ink:#26a69a;--pl-load:#42a5f5;--pl-load-ink:#42a5f5;--pl-cons:#9aa8ff;--pl-money:#a78bfa;--pl-ok:#66bb6a;--pl-bad:#ef5350;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:154,168,255;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:239,83,80;--pl-focus:#93c5fd;--pl-bar:#9aa8c4;--pl-s1:#ffb74d;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(128,128,128,.2);--pl-on-accent:#14151a;--pl-on-bright:#14151a;--pl-edge:rgba(0,0,0,0);--pl-bar-edge:rgba(0,0,0,0);--pl-dot-edge:rgba(0,0,0,0);--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px);--pl-card-bg:rgba(30,31,40,.58);--pl-card-bg-solid:#1f2027;--pl-card-border:rgba(255,255,255,.14);--pl-card-shadow:0 10px 30px rgba(0,0,0,.20);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(255,255,255,.32);--pl-scroll-hover:rgba(255,255,255,.5);--pl-card-divider:rgba(255,255,255,.14)}
+:host([data-pl-theme="light"]){--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-pv-ink:#a63a05;--pl-grid:#4d8dff;--pl-grid-ink:#1e3a8a;--pl-batt:#26a69a;--pl-batt-ink:#115e59;--pl-load:#42a5f5;--pl-load-ink:#0c4a6e;--pl-cons:#5566e8;--pl-money:#a78bfa;--pl-ok:#66bb6a;--pl-bad:#ef5350;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:85,102,232;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:239,83,80;--pl-focus:#1d4ed8;--pl-bar:#64748b;--pl-s1:#ffb74d;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(100,116,139,.22);--pl-on-accent:#ffffff;--pl-on-bright:#14151a;--pl-edge:rgba(15,23,42,.55);--pl-bar-edge:rgba(15,23,42,.55);--pl-dot-edge:rgba(15,23,42,.55);--pl-card-bg:rgba(255,255,255,.56);--pl-card-bg-solid:#f6f7fb;--pl-card-border:rgba(255,255,255,.72);--pl-card-shadow:0 10px 28px rgba(40,55,85,.10);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(71,85,105,.35);--pl-scroll-hover:rgba(51,65,85,.55);--pl-card-divider:rgba(71,85,105,.18)}
 ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-border-radius,20px);padding:4px;color:var(--primary-text-color)}
 :host(.ring) ha-card{padding:0}
 :host(.ring) .hdr{padding:0 4px}
@@ -475,8 +475,8 @@ button{font-family:inherit}
 /* Increase contrast (system setting) */
 @media (prefers-contrast: more){
 :host{--pl-track:rgba(128,128,128,.55)}
-:host([data-pl-theme="dark"]){--pl-pv:#ffb74d;--pl-pv-line:#ffb74d;--pl-pv-viv:#ffb74d;--pl-pv-ink:#ffb74d;--pl-grid:#93c5fd;--pl-grid-ink:#93c5fd;--pl-batt:#5eead4;--pl-batt-ink:#5eead4;--pl-load:#93c5fd;--pl-load-ink:#93c5fd;--pl-cons:#cbd5e1;--pl-money:#d8b4fe;--pl-ok:#86efac;--pl-bad:#fca5a5;--pl-focus:#bfdbfe;--pl-bar:#cbd5e2;--pl-track:rgba(255,255,255,.4)}
-:host([data-pl-theme="light"]){--pl-pv:#9a3412;--pl-pv-line:#9a3412;--pl-pv-viv:#9a3412;--pl-pv-ink:#7c2d12;--pl-grid:#1e3a8a;--pl-grid-ink:#1e3a8a;--pl-batt:#115e59;--pl-batt-ink:#115e59;--pl-load:#0c4a6e;--pl-load-ink:#0c4a6e;--pl-cons:#334155;--pl-money:#5b21b6;--pl-ok:#166534;--pl-bad:#991b1b;--pl-focus:#1e3a8a;--pl-bar:#475569;--pl-track:rgba(71,85,105,.45)}
+:host([data-pl-theme="dark"]){--pl-pv:#ffb74d;--pl-pv-line:#ffb74d;--pl-pv-viv:#ffb74d;--pl-pv-ink:#ffb74d;--pl-grid:#93c5fd;--pl-grid-ink:#93c5fd;--pl-batt:#5eead4;--pl-batt-ink:#5eead4;--pl-load:#93c5fd;--pl-load-ink:#93c5fd;--pl-cons:#c7d2fe;--pl-money:#d8b4fe;--pl-ok:#86efac;--pl-bad:#fca5a5;--pl-focus:#bfdbfe;--pl-bar:#cbd5e2;--pl-track:rgba(255,255,255,.4)}
+:host([data-pl-theme="light"]){--pl-pv:#9a3412;--pl-pv-line:#9a3412;--pl-pv-viv:#9a3412;--pl-pv-ink:#7c2d12;--pl-grid:#1e3a8a;--pl-grid-ink:#1e3a8a;--pl-batt:#115e59;--pl-batt-ink:#115e59;--pl-load:#0c4a6e;--pl-load-ink:#0c4a6e;--pl-cons:#3730a3;--pl-money:#5b21b6;--pl-ok:#166534;--pl-bad:#991b1b;--pl-focus:#1e3a8a;--pl-bar:#475569;--pl-track:rgba(71,85,105,.45)}
 .pan,.ptabwrap,.yr,.cpanel,.tcard,.hero{border-width:1.5px}
 .seg,.mp2 button,.crng{border-width:1.5px}
 }
@@ -669,6 +669,11 @@ button{font-family:inherit}
 #mp button.on[data-m="load"]{color:var(--pl-load-ink);background:rgba(var(--pl-load-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-load-rgb),.46)}
 #mp button.on[data-m="sell"]{color:var(--pl-ok);background:rgba(var(--pl-ok-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-ok-rgb),.46)}
 #tseg button.on[data-t="cost"]{color:var(--pl-money);background:rgba(var(--pl-money-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-money-rgb),.46)}
+/* Consumer card: soft indigo accent and subtle tinted glass surface */
+:host([data-sec="cons"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-cons-rgb),.11),rgba(var(--pl-cons-rgb),.035) 52%,rgba(var(--pl-cons-rgb),.012)),var(--pl-card-bg)!important;border-color:rgba(var(--pl-cons-rgb),.26)!important}
+@media (prefers-contrast: more){:host([data-sec="cons"]) .cnt{border-color:rgba(var(--pl-cons-rgb),.55)!important}}
+@media (prefers-reduced-transparency: reduce){:host([data-sec="cons"]) .cnt{background:var(--pl-card-bg-solid)!important}}
+@media (forced-colors: active){:host([data-sec="cons"]) .cnt{background:Canvas!important;border-color:CanvasText!important}}
 `;
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
@@ -735,7 +740,7 @@ _applyTheme(t) {
  if (this.dataset) this.dataset.plTheme = t;
  let cs; try { cs = getComputedStyle(this); } catch (e) { return; }
  const tok = (n, fb) => this._lumColor(cs.getPropertyValue('--pl-' + n)) || fb;
- const r = { pv: tok('pv', [255, 167, 38]), pvLine: tok('pv-line', [255, 167, 38]), pvViv: tok('pv-viv', [255, 167, 38]), pvInk: tok('pv-ink', [166, 58, 5]), grid: tok('grid', [77, 141, 255]), gridInk: tok('grid-ink', [30, 58, 138]), batt: tok('batt', [38, 198, 162]), battInk: tok('batt-ink', [17, 94, 89]), load: tok('load', [66, 165, 245]), loadInk: tok('load-ink', [12, 74, 110]), cons: tok('cons', [148, 163, 184]), money: tok('money', [167, 139, 250]), ok: tok('ok', [102, 187, 106]), bad: tok('bad', [248, 113, 113]), s1: tok('s1', [251, 191, 36]), s2: tok('s2', [255, 167, 38]), s3: tok('s3', [239, 108, 0]) };
+ const r = { pv: tok('pv', [255, 167, 38]), pvLine: tok('pv-line', [255, 167, 38]), pvViv: tok('pv-viv', [255, 167, 38]), pvInk: tok('pv-ink', [166, 58, 5]), grid: tok('grid', [77, 141, 255]), gridInk: tok('grid-ink', [30, 58, 138]), batt: tok('batt', [38, 166, 154]), battInk: tok('batt-ink', [17, 94, 89]), load: tok('load', [66, 165, 245]), loadInk: tok('load-ink', [12, 74, 110]), cons: tok('cons', [154, 168, 255]), money: tok('money', [167, 139, 250]), ok: tok('ok', [102, 187, 106]), bad: tok('bad', [239, 83, 80]), s1: tok('s1', [251, 191, 36]), s2: tok('s2', [255, 167, 38]), s3: tok('s3', [239, 108, 0]) };
  const hex = c => '#' + c.map(x => ('0' + Math.max(0, Math.min(255, Math.round(x))).toString(16)).slice(-2)).join('');
  this._tk = r; this._hex = {}; Object.keys(r).forEach(k => { this._hex[k] = hex(r[k]); });
  SRC[0].c = r.pvViv; SRC[1].c = r.batt; SRC[2].c = r.grid;
@@ -916,7 +921,7 @@ this._raf = requestAnimationFrame(f);
 }
 _f(v, d) { const q = d || 0; v = +v; if (Math.abs(v) < 0.5 * Math.pow(10, -q)) v = 0; return v.toLocaleString(this._loc(), { minimumFractionDigits: q, maximumFractionDigits: q }); }
 _pw(v) { return v >= 1000 ? this._f(v / 1000, 1) + '<small>kW</small>' : this._f(v, 0) + '<small>W</small>'; }
-_pcol(p, ink) { const t = this._tk || { bad: [248, 113, 113], pv: [255, 167, 38], batt: [38, 198, 162] }; const q = Math.max(0, Math.min(100, p || 0)); const pv = ink ? (t.pvInk || t.pv) : t.pv, bt = ink ? (t.battInk || t.batt) : t.batt; const a = q <= 50 ? t.bad : pv; const b = q <= 50 ? pv : bt; const k = (q <= 50 ? q : q - 50) / 50; return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')'; }
+_pcol(p, ink) { const t = this._tk || { bad: [239, 83, 80], pv: [255, 167, 38], batt: [38, 166, 154] }; const q = Math.max(0, Math.min(100, p || 0)); const pv = ink ? (t.pvInk || t.pv) : t.pv, bt = ink ? (t.battInk || t.batt) : t.batt; const a = q <= 50 ? t.bad : pv; const b = q <= 50 ? pv : bt; const k = (q <= 50 ? q : q - 50) / 50; return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',') + ')'; }
 _en(v, yr) { return Math.abs(v) >= 1000 ? this._f(v / 1000, yr ? 1 : 0) + '<small>MWh</small>' : this._f(v, Math.abs(v) === 0 ? 0 : (Math.abs(v) < 10 ? 1 : 0)) + '<small>kWh</small>'; }
 _rgba(c, a) {
 return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
@@ -1730,7 +1735,7 @@ const gap = n > 20 ? 1.5 : n > 12 ? 2 : 3;
 let bw = Math.max(1, (pw - gap * (n - 1)) / n);
 if (bw > 44) bw = 44;
 const ox = padL + Math.max(0, (pw - (n * bw + gap * (n - 1))) / 2);
-const cOk = this._hex ? this._hex.ok : '#66bb6a', cBad = this._hex ? this._hex.bad : '#f87171';
+const cOk = this._hex ? this._hex.ok : '#66bb6a', cBad = this._hex ? this._hex.bad : '#ef5350';
 for (let i = 0; i < n; i++) {
  const x = D.v[i]; if (!isFinite(x) || Math.abs(x) < 0.005) continue;
  const hgt = Math.max(1, Math.abs(x) / span * ph);
@@ -1962,7 +1967,7 @@ if (this._sec === 'cons') {
       for (let i = 1; i < pts.length; i++) { const x0 = X(pts[i - 1][0]), y0p = Y(pts[i - 1][1]), x1 = X(pts[i][0]), y1 = Y(pts[i][1]), cx = (x0 + x1) / 2; d += ' C' + cx.toFixed(1) + ' ' + y0p.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + y1.toFixed(1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1); }
     }
     const gid = 'ccg-' + this._uid;
-    const ccol = this._hex ? this._hex.cons : '#94a3b8';
+    const ccol = this._hex ? this._hex.cons : '#9aa8ff';
     let defs = '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + ccol + '" stop-opacity=".26"/><stop offset="1" stop-color="' + ccol + '" stop-opacity=".02"/></linearGradient>';
     let paths = '';
     if (pts.length > 1) {
@@ -2008,7 +2013,7 @@ if (this._sec === 'cons') {
   _consShow(best, px) {
     const P = this._cP; if (!P) return;
     const g = P.svg.querySelector('#hgc');
-    if (g) g.innerHTML = '<line x1="' + px.toFixed(1) + '" y1="' + P.Tp + '" x2="' + px.toFixed(1) + '" y2="' + (P.Tp + P.h) + '" stroke="rgba(128,128,128,.6)" stroke-width="1" stroke-dasharray="3 3"/>' + '<circle cx="' + P.X(best[0]).toFixed(1) + '" cy="' + P.Y(best[1]).toFixed(1) + '" r="4" fill="' + (this._hex ? this._hex.cons : '#94a3b8') + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
+    if (g) g.innerHTML = '<line x1="' + px.toFixed(1) + '" y1="' + P.Tp + '" x2="' + px.toFixed(1) + '" y2="' + (P.Tp + P.h) + '" stroke="rgba(128,128,128,.6)" stroke-width="1" stroke-dasharray="3 3"/>' + '<circle cx="' + P.X(best[0]).toFixed(1) + '" cy="' + P.Y(best[1]).toFixed(1) + '" r="4" fill="' + (this._hex ? this._hex.cons : '#9aa8ff') + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
     const tip = this.shadowRoot.getElementById('cct'); if (!tip) return;
     const d = new Date(best[0]);
     const tt = this._crange === '7d' ? d.toLocaleDateString(this._loc(), { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' \u00b7 ' + d.toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' }) : d.toLocaleTimeString(this._loc(), { hour: '2-digit', minute: '2-digit' });
