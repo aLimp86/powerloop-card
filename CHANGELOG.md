@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.14 – 2026-12-18
+
+### Changed
+
+- **Classic ring design typography & controls:** in classic mode, text now uses neutral white (dark theme) or black (light theme) with grey secondary/disabled tones instead of the active theme's text colours; the period selector pills use neutral white/black/grey instead of orange. Only the font family continues to follow the theme.
+
 ## 4.0.13 – 2026-12-18
 
 ### Added
