@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.7 – 2026-12-18
+
+### Changed
+
+- **Theme-derived palette:** removed fixed category colours; all accents are computed from standard Home Assistant theme colours (`--primary-color`, `--accent-color`, `--success-color`, `--warning-color`, `--error-color`, `--info-color`, text/background/divider tokens). When theme colours collide, distinct shades are derived automatically so PV, battery, grid and other series stay clearly distinguishable in the ring, charts and tabs; subtle surface differences use alpha/`color-mix()` tints and masks.
+
 ## 4.0.6 – 2026-12-18
 
 ### Changed
