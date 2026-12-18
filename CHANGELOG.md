@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.11 – 2026-12-18
+
+### Changed
+
+- **Navigation pills use the standard theme primary colour:** neutral active pills (period, range, mode and category-overview selectors) no longer inherit the PV/warning token (which looked orange); they now follow the theme's `--primary-color` via a dedicated `--pl-nav` token. Category-specific tabs keep their theme-derived category shades.
+
 ## 4.0.10 – 2026-12-18
 
 ### Fixed
