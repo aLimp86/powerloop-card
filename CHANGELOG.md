@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.18 – 2026-12-18
+
+### Fixed
+
+- **Design switch card shadow:** the global `powerloop-theme-switch` card now uses the same card shadow (`0 10px 30px rgba(0, 0, 0, .20)`) as the other PV dashboard cards in standard mode, so it no longer appears flat.
+
 ## 4.0.17 – 2026-12-18
 
 ### Fixed

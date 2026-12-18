@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.17
+ * PowerLoop Card v4.0.18
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.17';
+const VERSION = '4.0.18';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -4002,7 +4002,7 @@ defineCard('powerloop-card', 'ring');
 /* Global design switch card: toggles classic PowerLoop design for all PowerLoop cards */
 const THEME_SWITCH_CSS = `
 :host{display:block;font-family:var(--ha-font-family-body,inherit)}
-.card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-sizing:border-box;min-height:58px;padding:6px 10px 6px 16px;border-radius:var(--ha-card-border-radius,18px);background:var(--ha-card-background,var(--card-background-color,#1f2027));border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,var(--divider-color,rgba(128,128,128,.3)));box-shadow:var(--ha-card-box-shadow,none);color:var(--primary-text-color)}
+.card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-sizing:border-box;min-height:58px;padding:6px 10px 6px 16px;border-radius:var(--ha-card-border-radius,18px);background:var(--ha-card-background,var(--card-background-color,#1f2027));border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,var(--divider-color,rgba(128,128,128,.3)));box-shadow:0 10px 30px rgba(0,0,0,.20);color:var(--primary-text-color)}
 .lbl{font-size:max(12px,.75rem);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap}
 .seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);margin-left:auto}
 .seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;font-size:max(12px,.75rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .2s,color .2s,box-shadow .2s}
