@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.12 – 2026-12-18
+
+### Fixed
+
+- **Apple HIG review (PV dashboard):**
+  - Details card: battery mode controls (`Lademodus` / `Backup-Modus`) use compact spacing in regular card widths so both groups stay on one row and are no longer clipped at the card bottom on wide theme fonts (e.g. Matrix). Buttons keep their 44 px targets.
+  - Consumer card: device icons and usage bars now use the theme's secondary text colour instead of the very dim disabled tone, improving legibility/contrast while keeping the muted neutral look.
+
 ## 4.0.11 – 2026-12-18
 
 ### Changed
