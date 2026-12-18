@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.9 – 2026-12-18
+
+### Fixed
+
+- **Selection fields & tints:** fixed an invalid CSS variable reference in the `color-mix()` tints introduced in 4.0.6; active pills again show their background and border across category, period, range and year selectors, and all soft card/chart tints are restored.
+- **Theme colours:** the adaptive battery/grid palette logic is applied reliably; stale compressed copies of the old bundle were removed so the current stylesheet and script load.
+
 ## 4.0.8 – 2026-12-18
 
 ### Changed
