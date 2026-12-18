@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.5
+ * PowerLoop Card v4.0.6
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.5';
+const VERSION = '4.0.6';
 
 let LANG = 'de';
 const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "\u00dcBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GER\u00c4TE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GR\u00d6SSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERG\u00dcTUNG": "FEED-IN TARIFF", "ERTR\u00c4GE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERL\u00d6S": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT \u00b7 AUFTEILUNG DER LAST": "NOW \u00b7 LOAD BREAKDOWN", "BEREIT": "IDLE", "RUHT": "IDLE", "L\u00c4DT": "CHARGING", "L\u00c4DT \u2026": "CHARGING\u2026", "ENTL\u00c4DT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER W\u00c4HLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN \u2026": "LOADING DATA\u2026", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "\u20ac/Jahr": "\u20ac/year", "\u20ac/JAHR": "\u20ac/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Verg\u00fctung (\u20ac)": "Cost & feed-in (\u20ac)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte f\u00fcr Skalen": "Reference values for scales", "Anlage (Kartentyp \u201eAnlage\u201c)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp \u201eVerbraucher\u201c)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Z\u00e4hler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Z\u00e4hler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazit\u00e4t": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Z\u00e4hler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard \u2013 the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 bitte im Feld \u201eHausverbrauch\u201c selbst ausw\u00e4hlen.": "House consumption is not part of the Energy dashboard \u2013 please pick it in the \u201cHouse consumption\u201d field.", "PV wird aus den Strings summiert \u2013 ein eigener Gesamtsensor ist nicht n\u00f6tig.": "PV is summed from the strings \u2013 no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte f\u00fcr Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung \u2013 Titel, Sprache und der Zeitraum-Schalter.": "Display only \u2013 title, language and the period switch.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird f\u00fcr Kosten, Ersparnis und Verg\u00fctung gebraucht \u2013 Zahl oder Entit\u00e4t. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in \u2013 a number or an entity. Without a price the card shows no cost figures.", "Nur n\u00f6tig, wenn du eigene Tagesz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur n\u00f6tig, wenn du eigene Monatsz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazit\u00e4t f\u00fcr Ladezeit und Winter-Reserve. Status und Modi gelten nur f\u00fcr die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional \u2013 leere Felder werden ausgeblendet.": "Everything optional \u2013 empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional \u2013 der Ring zeigt den gr\u00f6\u00dften Verbraucher, die Verbraucherkarte alle.": "Optional \u2013 the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-\u00dcbersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Ger\u00e4teliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeiseverg\u00fctung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0\u20131)": "Winter reserve (0\u20131)", "Gespart \u2013 aktuell": "Saved \u2013 current", "Gespart \u2013 heute": "Saved \u2013 today", "Gespart \u2013 Monat": "Saved \u2013 month", "Gespart \u2013 Jahr": "Saved \u2013 year", "Gespart \u2013 gesamt": "Saved \u2013 total", "Verg\u00fctung \u2013 aktuell": "Feed-in \u2013 current", "Verg\u00fctung \u2013 heute": "Feed-in \u2013 today", "Verg\u00fctung \u2013 Monat": "Feed-in \u2013 month", "Verg\u00fctung \u2013 Jahr": "Feed-in \u2013 year", "Verg\u00fctung \u2013 gesamt": "Feed-in \u2013 total", "PV-Erzeugung \u2013 mehrere Statistik-IDs": "PV generation \u2013 several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazit\u00e4t (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung \u2013 Summe mehrerer Sensoren": "PV total \u2013 sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Ger\u00e4t": "Device", "Eintrag": "entry", "Entit\u00e4t": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Eintr\u00e4ge.": "No entries yet.", "Standardm\u00e4\u00dfig wird die Sprache von Home Assistant verwendet.": "Home Assistant\u2019s language is used by default.", "ZEITRAUM": "PERIOD", "BEREICH": "AREA", "ZEITRAUM KOSTENBILANZ": "COST PERIOD", "ANLAGENANSICHT": "PLANT VIEW", "KENNZAHL": "METRIC", "VERGLEICHSJAHR": "COMPARISON YEAR", "ZEITRAUM VERBRAUCH": "CONSUMPTION PERIOD", "LIVE": "LIVE", "WERT": "VALUE", "ZEIT": "TIME", "LEISTUNG": "POWER", "LEISTUNGSVERLAUF": "POWER HISTORY", "NETZBEZUG UND EINSPEISUNG": "GRID IMPORT AND EXPORT", "NETZLEISTUNG": "GRID POWER", "BATTERIELEISTUNG": "BATTERY POWER", "VERBRAUCHSVERLAUF": "CONSUMPTION HISTORY", "MIT DEN PFEILTASTEN WERTE ABFRAGEN.": "USE THE ARROW KEYS TO INSPECT VALUES.", "PFEILTASTEN: WERTE": "ARROW KEYS: VALUES", "LETZTE 24 STUNDEN": "LAST 24 HOURS", "LETZTE 7 TAGE": "LAST 7 DAYS", "MAXIMAL": "MAX", "MAXIMUM": "MAXIMUM", "MINIMUM": "MINIMUM", "ZULETZT": "LATEST", "UM": "AT", "BEI": "AT", "NOCH KEINE DATEN": "NO DATA YET", "NOCH KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS YET", "KEINE DATEN IN DEN LETZTEN 24 STUNDEN": "NO DATA IN THE LAST 24 HOURS", "KEINE DATEN VERF\u00dcGBAR": "NO DATA AVAILABLE", "KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS", "KEIN GER\u00c4T GEW\u00c4HLT": "NO DEVICE SELECTED", "UNBEKANNT": "UNKNOWN", "PRO STUNDE": "PER HOUR", "PRO TAG": "PER DAY", "PRO MONAT": "PER MONTH", "PRO JAHR": "PER YEAR", "MONATSVERGLEICH": "MONTHLY COMPARISON", "SKALA 0 BIS": "SCALE 0 TO", "DATEN ERST AB MONAT": "DATA ONLY FROM MONTH", "VOLLST\u00c4NDIG": "COMPLETE", "DATEN KONNTEN NICHT GELADEN WERDEN": "DATA COULD NOT BE LOADED", "ENTFERNEN": "REMOVE", "SALDO": "BALANCE", "AUFTEILUNG DER LAST": "LOAD BREAKDOWN", "TAG ": "DAY", "WOCHE": "WEEK", "PFEILTASTEN": "ARROW KEYS", "GEGEN": "VS", "DATEN": "DATA", "UND": "AND", "SKALA": "SCALE", "MONATSWERTE IN KWH": "MONTHLY VALUES IN KWH", "MOMENTAN KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE RIGHT NOW", "KEINE GER\u00c4TE KONFIGURIERT": "NO DEVICES CONFIGURED", "WEITERES GER\u00c4T": "MORE DEVICE", "WEITERE GER\u00c4TE": "MORE DEVICES"};
@@ -100,8 +100,8 @@ const MET = [
 { k: 'sell', n: 'Einspeisung', s: 'Einspeisung', c: '#66bb6a', good: 1 }
 ];
 const CSS = `:host{display:block}
-:host{--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-pv-ink:#ffa726;--pl-grid:#4d8dff;--pl-grid-ink:#4d8dff;--pl-batt:#26a69a;--pl-batt-ink:#26a69a;--pl-load:#42a5f5;--pl-load-ink:#42a5f5;--pl-cons:#7f838c;--pl-money:#a78bfa;--pl-money-ink:#a78bfa;--pl-ok:#66bb6a;--pl-ok-ink:#66bb6a;--pl-bad:#ef5350;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:127,131,140;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:239,83,80;--pl-focus:#93c5fd;--pl-bar:#9aa8c4;--pl-s1:#ffb74d;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(128,128,128,.2);--pl-on-accent:#14151a;--pl-on-bright:#14151a;--pl-edge:rgba(0,0,0,0);--pl-bar-edge:rgba(0,0,0,0);--pl-dot-edge:rgba(0,0,0,0);--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px);--pl-card-bg:var(--ha-card-background, var(--card-background-color, #1f2027));--pl-card-bg-solid:var(--ha-card-background, var(--card-background-color, #1f2027));--pl-card-border:rgba(255,255,255,.14);--pl-card-shadow:0 10px 30px rgba(0,0,0,.20);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(255,255,255,.32);--pl-scroll-hover:rgba(255,255,255,.5);--pl-card-divider:rgba(255,255,255,.14)}
-:host([data-pl-theme="light"]){--pl-pv:#ffa726;--pl-pv-line:#ffa726;--pl-pv-viv:#ffa726;--pl-pv-ink:#a63a05;--pl-grid:#4d8dff;--pl-grid-ink:#1e3a8a;--pl-batt:#26a69a;--pl-batt-ink:#115e59;--pl-load:#42a5f5;--pl-load-ink:#0c4a6e;--pl-cons:#8f9298;--pl-money:#a78bfa;--pl-money-ink:#5b21b6;--pl-ok:#66bb6a;--pl-ok-ink:#166534;--pl-bad:#ef5350;--pl-pv-rgb:255,167,38;--pl-pv-viv-rgb:255,167,38;--pl-grid-rgb:77,141,255;--pl-batt-rgb:38,166,154;--pl-load-rgb:66,165,245;--pl-cons-rgb:143,146,152;--pl-money-rgb:167,139,250;--pl-ok-rgb:102,187,106;--pl-bad-rgb:239,83,80;--pl-focus:#1d4ed8;--pl-bar:#64748b;--pl-s1:#ffb74d;--pl-s2:#ffa726;--pl-s3:#ef6c00;--pl-track:rgba(100,116,139,.22);--pl-on-accent:#ffffff;--pl-on-bright:#14151a;--pl-edge:rgba(15,23,42,.55);--pl-bar-edge:rgba(15,23,42,.55);--pl-dot-edge:rgba(15,23,42,.55);--pl-card-bg:var(--ha-card-background, var(--card-background-color, #fefaf8));--pl-card-bg-solid:var(--ha-card-background, var(--card-background-color, #fefaf8));--pl-card-border:rgba(255,255,255,.72);--pl-card-shadow:0 10px 28px rgba(40,55,85,.10);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(71,85,105,.35);--pl-scroll-hover:rgba(51,65,85,.55);--pl-card-divider:rgba(71,85,105,.18)}
+:host{--pl-pv:var(--warning-color, var(--accent-color, #ffa726));--pl-pv-line:var(--pl-pv);--pl-pv-viv:var(--pl-pv);--pl-pv-ink:var(--pl-pv);--pl-grid:var(--primary-color, #4d8dff);--pl-grid-ink:var(--pl-grid);--pl-batt:var(--info-color, var(--accent-color, #26a69a));--pl-batt-ink:var(--pl-batt);--pl-load:var(--accent-color, var(--primary-color, #42a5f5));--pl-load-ink:var(--pl-load);--pl-cons:var(--disabled-text-color, var(--secondary-text-color, #8f9298));--pl-money:var(--accent-color, var(--primary-color, #a78bfa));--pl-money-ink:var(--pl-money);--pl-ok:var(--success-color, #66bb6a);--pl-ok-ink:var(--pl-ok);--pl-bad:var(--error-color, #ef5350);--pl-focus:var(--accent-color, var(--primary-color, #93c5fd));--pl-bar:var(--primary-color, #9aa8c4);--pl-s1:var(--warning-color, #ffb74d);--pl-s2:var(--accent-color, var(--warning-color, #ffa726));--pl-s3:var(--primary-color, #ef6c00);--pl-track:var(--divider-color, rgba(128,128,128,.2));--pl-on-accent:#14151a;--pl-on-bright:#14151a;--pl-edge:rgba(0,0,0,0);--pl-bar-edge:rgba(0,0,0,0);--pl-dot-edge:rgba(0,0,0,0);--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--pl-fs-md:max(13.5px,.88rem);--pl-ymonth:calc(var(--pl-fs-sm) * 1.2 + 6px);--pl-card-bg:var(--ha-card-background, var(--card-background-color, #1f2027));--pl-card-bg-solid:var(--ha-card-background, var(--card-background-color, #1f2027));--pl-card-border:rgba(255,255,255,.14);--pl-card-shadow:0 10px 30px rgba(0,0,0,.20);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(255,255,255,.32);--pl-scroll-hover:rgba(255,255,255,.5);--pl-card-divider:var(--divider-color, rgba(255,255,255,.14))}
+:host([data-pl-theme="light"]){--pl-focus:var(--accent-color, var(--primary-color, #1d4ed8));--pl-bar:var(--primary-color, #64748b);--pl-s1:var(--warning-color, #ffb74d);--pl-s2:var(--accent-color, var(--warning-color, #ffa726));--pl-s3:var(--primary-color, #ef6c00);--pl-track:var(--divider-color, rgba(100,116,139,.22));--pl-on-accent:#ffffff;--pl-on-bright:#14151a;--pl-edge:rgba(15,23,42,.55);--pl-bar-edge:rgba(15,23,42,.55);--pl-dot-edge:rgba(15,23,42,.55);--pl-card-bg:var(--ha-card-background, var(--card-background-color, #fefaf8));--pl-card-bg-solid:var(--ha-card-background, var(--card-background-color, #fefaf8));--pl-card-border:rgba(255,255,255,.72);--pl-card-shadow:0 10px 28px rgba(40,55,85,.10);--pl-card-blur:blur(18px) saturate(140%);--pl-scroll:rgba(71,85,105,.35);--pl-scroll-hover:rgba(51,65,85,.55);--pl-card-divider:var(--divider-color, rgba(71,85,105,.18))}
 ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-border-radius,20px);padding:4px;color:var(--primary-text-color)}
 :host(.ring) ha-card{padding:0}
 :host(.ring) .hdr{padding:0 4px}
@@ -117,7 +117,7 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);margin:0 auto;flex:0 0 auto}
 .seg button{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;font-size:var(--pl-fs-sm);letter-spacing:.14em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .22s,color .22s,box-shadow .22s}
 .seg button:hover{color:var(--primary-text-color)}
-.seg button.on{color:var(--pl-pv);font-weight:600;background:rgba(var(--pl-pv-viv-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-pv-viv-rgb),.55)}
+.seg button.on{color:var(--pl-pv);font-weight:600;background:color-mix(in srgb, var(pv-viv) 18%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(pv-viv) 55%, transparent)}
 .sun{display:flex;align-items:center;gap:8px;padding:4px 2px}
 .sun svg{width:15px;height:15px;flex:none;color:var(--pl-pv)}
 .sun span{font-size:var(--pl-fs-xs);letter-spacing:.14em;color:var(--secondary-text-color);white-space:nowrap}
@@ -169,14 +169,14 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .mg:last-child[data-tip]:hover::after,.mg:last-child[data-tip]:focus::after{transform:none}.mb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.mb i{display:block;flex:1;max-width:14px;border-radius:4px 4px 0 0;transition:height .8s ease;height:0}.mb i.p{background:rgba(128,150,190,.5)}.mg span{margin-top:6px;font-size:var(--pl-fs-sm);color:var(--secondary-text-color)}.mg.cur span{color:var(--primary-text-color);font-weight:700}.mg:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px;border-radius:4px}.ylg b.swp{background-color:rgba(128,128,128,.10);background-image:repeating-linear-gradient(135deg,var(--pl-bar) 0 2px,transparent 2px 4.5px);box-shadow:inset 0 0 0 1px var(--pl-bar)}.ylg .yunit{margin-left:auto;font-variant-numeric:tabular-nums}
 .ylg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:var(--pl-fs-sm);letter-spacing:.02em;color:var(--secondary-text-color)}.ylg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .yr{border-radius:24px;padding:8px 19px 10px;border:1px solid transparent;transition:background .3s ease,border-color .3s ease}
-.yr.pv{background:linear-gradient(160deg,rgba(var(--pl-pv-viv-rgb),.13),rgba(var(--pl-pv-viv-rgb),.03));border-color:rgba(var(--pl-pv-viv-rgb),.24)}
-.yr.load{background:linear-gradient(160deg,rgba(var(--pl-load-rgb),.13),rgba(var(--pl-load-rgb),.03));border-color:rgba(var(--pl-load-rgb),.24)}
-.yr.buy{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.13),rgba(var(--pl-grid-rgb),.03));border-color:rgba(var(--pl-grid-rgb),.24)}
-.yr.sell{background:linear-gradient(160deg,rgba(var(--pl-ok-rgb),.13),rgba(var(--pl-ok-rgb),.03));border-color:rgba(var(--pl-ok-rgb),.24)}
-#mp button.on[data-m="pv"]{color:var(--pl-pv);background:rgba(var(--pl-pv-viv-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-pv-viv-rgb),.55)}
-#mp button.on[data-m="load"]{color:var(--pl-load);background:rgba(var(--pl-load-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-load-rgb),.55)}
-#mp button.on[data-m="buy"]{color:var(--pl-grid);background:rgba(var(--pl-grid-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-grid-rgb),.55)}
-#mp button.on[data-m="sell"]{color:var(--pl-ok);background:rgba(var(--pl-ok-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-ok-rgb),.55)}
+.yr.pv{background:linear-gradient(160deg,color-mix(in srgb, var(pv-viv) 13%, transparent),color-mix(in srgb, var(pv-viv) 3%, transparent));border-color:color-mix(in srgb, var(pv-viv) 24%, transparent)}
+.yr.load{background:linear-gradient(160deg,color-mix(in srgb, var(load) 13%, transparent),color-mix(in srgb, var(load) 3%, transparent));border-color:color-mix(in srgb, var(load) 24%, transparent)}
+.yr.buy{background:linear-gradient(160deg,color-mix(in srgb, var(grid) 13%, transparent),color-mix(in srgb, var(grid) 3%, transparent));border-color:color-mix(in srgb, var(grid) 24%, transparent)}
+.yr.sell{background:linear-gradient(160deg,color-mix(in srgb, var(ok) 13%, transparent),color-mix(in srgb, var(ok) 3%, transparent));border-color:color-mix(in srgb, var(ok) 24%, transparent)}
+#mp button.on[data-m="pv"]{color:var(--pl-pv);background:color-mix(in srgb, var(pv-viv) 18%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(pv-viv) 55%, transparent)}
+#mp button.on[data-m="load"]{color:var(--pl-load);background:color-mix(in srgb, var(load) 18%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(load) 55%, transparent)}
+#mp button.on[data-m="buy"]{color:var(--pl-grid);background:color-mix(in srgb, var(grid) 18%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(grid) 55%, transparent)}
+#mp button.on[data-m="sell"]{color:var(--pl-ok);background:color-mix(in srgb, var(ok) 18%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(ok) 55%, transparent)}
 .ycatseg{margin:12px 0 0}
 .segcats{max-width:100%}
 .segcats button{box-sizing:border-box;min-height:44px;min-width:52px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 7px;font-size:var(--pl-fs-xs);letter-spacing:0;white-space:nowrap}
@@ -227,28 +227,28 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .tcard .kgt{margin:0 0 11px}
 .tcard .kgt:first-child{margin-top:0}
 .tcard .kdiv{margin:12px 0}
-#pseg button.on[data-p="nz"]{color:var(--pl-grid);background:rgba(var(--pl-grid-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-grid-rgb),.5)}
-#pseg button.on[data-p="ba"]{color:var(--pl-batt);background:rgba(var(--pl-batt-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-batt-rgb),.5)}
+#pseg button.on[data-p="nz"]{color:var(--pl-grid);background:color-mix(in srgb, var(grid) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(grid) 50%, transparent)}
+#pseg button.on[data-p="ba"]{color:var(--pl-batt);background:color-mix(in srgb, var(batt) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(batt) 50%, transparent)}
 .pan{padding:16px 18px;border-radius:18px;border:1px solid rgba(128,128,128,.18);background:linear-gradient(160deg,rgba(128,128,128,.055),rgba(128,128,128,.055)),var(--ha-card-background,var(--card-background-color,#1c1c1c))}
-.pan.ba{background:linear-gradient(160deg,rgba(var(--pl-batt-rgb),.13),rgba(var(--pl-batt-rgb),.03)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:rgba(var(--pl-batt-rgb),.26)}
-.pan.money{background:linear-gradient(160deg,rgba(var(--pl-money-rgb),.15),rgba(var(--pl-money-rgb),.03));border-color:rgba(var(--pl-money-rgb),.30)}
+.pan.ba{background:linear-gradient(160deg,color-mix(in srgb, var(batt) 13%, transparent),color-mix(in srgb, var(batt) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(batt) 26%, transparent)}
+.pan.money{background:linear-gradient(160deg,color-mix(in srgb, var(money) 15%, transparent),color-mix(in srgb, var(money) 3%, transparent));border-color:color-mix(in srgb, var(money) 30%, transparent)}
 .ksegwrap{display:flex;justify-content:center;margin:12px 0 0}
 .ksegbot{display:flex;justify-content:center;margin:18px 0 0}
 .kstats{margin-top:14px}
 .kgt{margin:0 0 8px;font-size:var(--pl-fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--secondary-text-color)}
 :host(.cons){height:100%}
-.cpanel{height:560px;box-sizing:border-box;border-radius:24px;padding:10px 16px 14px;border:1px solid rgba(var(--pl-cons-rgb),.30);background:linear-gradient(160deg,rgba(var(--pl-cons-rgb),.15),rgba(var(--pl-cons-rgb),.03))}
+.cpanel{height:560px;box-sizing:border-box;border-radius:24px;padding:10px 16px 14px;border:1px solid color-mix(in srgb, var(cons) 30%, transparent);background:linear-gradient(160deg,color-mix(in srgb, var(cons) 15%, transparent),color-mix(in srgb, var(cons) 3%, transparent))}
 .clist{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:0;min-width:0;scrollbar-width:thin;overscroll-behavior:contain}
 :host(.cons) .cnt{display:flex;flex-direction:column;height:100%}
 :host(.cons) .cpanel{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0}
 :host(.cons) .clist{flex:1 1 auto}
 .clist .crow{position:relative;display:flex;flex:0 0 auto;align-items:baseline;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid rgba(128,128,128,.12);cursor:pointer;border-radius:8px;padding:6px 8px;margin:0;touch-action:manipulation;transition:background .18s}.clist .crow:hover{background:rgba(128,128,128,.08)}
-.clist .crow.sel{background:rgba(var(--pl-cons-rgb),.12)}
+.clist .crow.sel{background:color-mix(in srgb, var(cons) 12%, transparent)}
 .clist .crow.sel .l{color:var(--primary-text-color)}
-.clist .crow.sel .cb b{background:linear-gradient(90deg,var(--pl-cons),rgba(var(--pl-cons-rgb),.45))}
+.clist .crow.sel .cb b{background:linear-gradient(90deg,var(--pl-cons),color-mix(in srgb, var(cons) 45%, transparent))}
 .clist .crow:last-child{border-bottom:none}
 .clist .crow .l{font-size:var(--pl-fs-xs);letter-spacing:.08em;color:var(--secondary-text-color);white-space:normal;overflow-wrap:anywhere}
-.clist .crow .v{font-size:max(11px,1.0625rem);font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.clist .crow .cb{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:rgba(var(--pl-cons-rgb),.14);overflow:hidden}.clist .crow .cb b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pl-cons),rgba(var(--pl-cons-rgb),.5))}.cpanel .kgt{color:var(--pl-cons)}
+.clist .crow .v{font-size:max(11px,1.0625rem);font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.clist .crow .cb{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:color-mix(in srgb, var(cons) 14%, transparent);overflow:hidden}.clist .crow .cb b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pl-cons),color-mix(in srgb, var(cons) 50%, transparent))}.cpanel .kgt{color:var(--pl-cons)}
 
 .kdiv{height:1px;background:rgba(128,128,128,.2);margin:12px 0 12px}
 .kst{min-height:66px}
@@ -274,7 +274,7 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .kchart canvas{display:block;width:100%;height:100%;cursor:crosshair;outline:none;touch-action:pan-y}
 .kchart canvas:focus-visible{outline:2px solid var(--pl-focus);outline-offset:-2px;border-radius:8px}
 @container card (max-width:380px){.kchart{height:clamp(118px,7.4rem,228px)}.kst .v{font-size:max(11px,1.3125rem)}.kst .l{font-size:var(--pl-fs-xs)}.ygrp .kst .v,.tcard .kst .v{font-size:max(11px,1.3125rem)}.stats6 .v,.stats4 .v{font-size:max(11px,1.3125rem)}}
-#kseg button.on{color:var(--pl-money);background:rgba(var(--pl-money-rgb),.18);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-money-rgb),.55)}
+#kseg button.on{color:var(--pl-money);background:color-mix(in srgb, var(money) 18%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(money) 55%, transparent)}
 #kseg button.on:hover{color:var(--pl-money)}
 .kbal{font-size:max(11px,1.25rem)}
 .kbalwrap{display:flex;flex-direction:column;align-items:flex-end}
@@ -291,9 +291,9 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 @container card (max-width:760px){.kbalwrap{align-items:flex-start}.kcmp{text-align:left}}
 .ylab{font-size:var(--pl-fs-sm);letter-spacing:.03em;color:var(--secondary-text-color);font-weight:700}
 .ptabwrap{border-radius:24px;padding:8px 14px 14px 13px;border:1px solid transparent;transition:background .3s ease,border-color .3s ease}
-.ptabwrap.pv{background:linear-gradient(160deg,rgba(var(--pl-pv-viv-rgb),.14),rgba(var(--pl-pv-viv-rgb),.03));border-color:rgba(var(--pl-pv-viv-rgb),.26)}
-.ptabwrap.nz{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.14),rgba(var(--pl-grid-rgb),.03));border-color:rgba(var(--pl-grid-rgb),.26)}
-.ptabwrap.ba{background:linear-gradient(160deg,rgba(var(--pl-batt-rgb),.13),rgba(var(--pl-batt-rgb),.03));border-color:rgba(var(--pl-batt-rgb),.26)}
+.ptabwrap.pv{background:linear-gradient(160deg,color-mix(in srgb, var(pv-viv) 14%, transparent),color-mix(in srgb, var(pv-viv) 3%, transparent));border-color:color-mix(in srgb, var(pv-viv) 26%, transparent)}
+.ptabwrap.nz{background:linear-gradient(160deg,color-mix(in srgb, var(grid) 14%, transparent),color-mix(in srgb, var(grid) 3%, transparent));border-color:color-mix(in srgb, var(grid) 26%, transparent)}
+.ptabwrap.ba{background:linear-gradient(160deg,color-mix(in srgb, var(batt) 13%, transparent),color-mix(in srgb, var(batt) 3%, transparent));border-color:color-mix(in srgb, var(batt) 26%, transparent)}
 .ptabwrap.all{background:linear-gradient(160deg,rgba(128,128,128,.16),rgba(128,128,128,.04));border-color:rgba(128,128,128,.30)}
 .alllist{display:grid;margin-top:12px}
 .allrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px 14px;padding:10px 2px;border-bottom:1px solid rgba(128,128,128,.14)}
@@ -345,8 +345,8 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .hleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .ptabwrap .ptab>.pan{background:transparent;border-color:transparent;padding:10px 4px 0}
 .ptabwrap,.ptabwrap.pv,.ptabwrap.nz,.ptabwrap.ba,.ptabwrap.all,.yr,.yr.pv,.yr.load,.yr.buy,.yr.sell,.cpanel,.tcard,.pan.money{background-color:var(--ha-card-background,var(--card-background-color,#1c1c1c))}
-.pan.pv{background:linear-gradient(160deg,rgba(var(--pl-pv-viv-rgb),.14),rgba(var(--pl-pv-viv-rgb),.03)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:rgba(var(--pl-pv-viv-rgb),.26)}
-.pan.nz{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.14),rgba(var(--pl-grid-rgb),.03)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:rgba(var(--pl-grid-rgb),.26)}
+.pan.pv{background:linear-gradient(160deg,color-mix(in srgb, var(pv-viv) 14%, transparent),color-mix(in srgb, var(pv-viv) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(pv-viv) 26%, transparent)}
+.pan.nz{background:linear-gradient(160deg,color-mix(in srgb, var(grid) 14%, transparent),color-mix(in srgb, var(grid) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#1c1c1c));border-color:color-mix(in srgb, var(grid) 26%, transparent)}
 .ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pt{font-size:var(--pl-fs-sm);letter-spacing:.16em;color:var(--secondary-text-color)}
 .pn{font-size:max(11px,0.9375rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -364,7 +364,7 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .mp2{display:flex;flex-wrap:wrap;gap:8px}
 .mp2 button{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 9px;border-radius:999px;font-size:var(--pl-fs-sm);letter-spacing:.01em;font-family:inherit;color:var(--secondary-text-color);background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);touch-action:manipulation;transition:background .2s,color .2s,border-color .2s}
 .mp2 button:hover{background:rgba(128,128,128,.18)}
-.pan.ba .mp2 button.on{color:var(--pl-batt);font-weight:600;background:rgba(var(--pl-batt-rgb),.18);border-color:rgba(var(--pl-batt-rgb),.55)}
+.pan.ba .mp2 button.on{color:var(--pl-batt);font-weight:600;background:color-mix(in srgb, var(batt) 18%, transparent);border-color:color-mix(in srgb, var(batt) 55%, transparent)}
 .tiles:not(.two) .ts{min-height:2.6em}.bsub{min-height:2.7em}.bsub2{min-height:2.7em}
 .kc{position:absolute;pointer-events:none;z-index:2;transition:opacity .38s ease}
 .kc .tl{min-height:0;white-space:normal;line-height:1.25}
@@ -416,14 +416,14 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .ybars .mb i.p{opacity:1;background-color:rgba(128,128,128,.10);background-image:repeating-linear-gradient(135deg,var(--pl-bar) 0 2px,transparent 2px 4.5px)}
 .ylg{opacity:1}
 .yr .mg span{opacity:1}
-@container card (max-width:520px){.rw{aspect-ratio:1/.92}.agl{font-size:var(--pl-fs-xs);letter-spacing:.06em}.agv{font-size:max(11px,0.7812rem)}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.01em}.kc .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em}.kc .kbv{font-size:max(11px,1.1875rem)}.side .tl,.kc.kfd .tl{font-size:var(--pl-fs-xs)}.ygrid{overflow-x:auto;scrollbar-width:none}}.cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid rgba(var(--pl-cons-rgb),.18);background:none;position:relative;display:flex;flex-direction:column;flex:0 0 auto;min-width:0}
+@container card (max-width:520px){.rw{aspect-ratio:1/.92}.agl{font-size:var(--pl-fs-xs);letter-spacing:.06em}.agv{font-size:max(11px,0.7812rem)}.agtm{font-size:var(--pl-fs-xs);letter-spacing:.01em}.kc .tl{font-size:var(--pl-fs-xs);letter-spacing:.03em}.kc .kbv{font-size:max(11px,1.1875rem)}.side .tl,.kc.kfd .tl{font-size:var(--pl-fs-xs)}.ygrid{overflow-x:auto;scrollbar-width:none}}.cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid color-mix(in srgb, var(cons) 18%, transparent);background:none;position:relative;display:flex;flex-direction:column;flex:0 0 auto;min-width:0}
 .chdr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:6px;min-width:0}
 .chdr .cl{font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .chdr .cv{font-size:max(11px,1rem);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .crng{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.12);flex:none}
 .crng button{all:unset;cursor:pointer;position:relative;box-sizing:border-box;min-height:32px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font-size:var(--pl-fs-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .2s,color .2s}.crng button::after{content:'';position:absolute;left:-2px;right:-2px;top:-6px;bottom:-6px}
-.crng button.on{color:var(--pl-cons);font-weight:600;background:rgba(var(--pl-cons-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-cons-rgb),.42)}
-.cplot{position:relative;touch-action:pan-y;height:clamp(126px,7.875rem,244px);flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,rgba(var(--pl-cons-rgb),.06),rgba(128,128,128,.015));border:1px solid rgba(128,128,128,.08);overflow:hidden;min-width:0}
+.crng button.on{color:var(--pl-cons);font-weight:600;background:color-mix(in srgb, var(cons) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(cons) 42%, transparent)}
+.cplot{position:relative;touch-action:pan-y;height:clamp(126px,7.875rem,244px);flex:0 0 auto;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb, var(cons) 6%, transparent),rgba(128,128,128,.015));border:1px solid rgba(128,128,128,.08);overflow:hidden;min-width:0}
 .cplot svg{display:block;width:100%;height:100%}
 .cplot .gl{stroke:rgba(128,128,128,.14);stroke-width:1}
 .cplot .ax{fill:var(--secondary-text-color);font-size:var(--pl-fs-xs);font-family:var(--ha-font-family-body, ui-sans-serif, system-ui, sans-serif);font-variant-numeric:tabular-nums}
@@ -435,9 +435,9 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .ctip .tr b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
 .cempty{display:flex;align-items:center;justify-content:center;height:100%;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color)}
 .clst .crow{cursor:pointer}
-.clst .crow.sel{background:rgba(var(--pl-cons-rgb),.10)}
+.clst .crow.sel{background:color-mix(in srgb, var(cons) 10%, transparent)}
 .clst .crow:hover{background:rgba(128,128,128,.08)}
-.clst .crow.sel:hover{background:rgba(var(--pl-cons-rgb),.14)}
+.clst .crow.sel:hover{background:color-mix(in srgb, var(cons) 14%, transparent)}
 button{font-family:inherit}
 .seg button:focus-visible,.mp2 button:focus-visible,.crng button:focus-visible,.clist .crow:focus-visible,.del:focus-visible,.rstbtn:focus-visible,.impbtn:focus-visible,.cplot:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -475,8 +475,6 @@ button{font-family:inherit}
 /* Increase contrast (system setting) */
 @media (prefers-contrast: more){
 :host{--pl-track:rgba(128,128,128,.55)}
-:host([data-pl-theme="dark"]){--pl-pv:#ffb74d;--pl-pv-line:#ffb74d;--pl-pv-viv:#ffb74d;--pl-pv-ink:#ffb74d;--pl-grid:#93c5fd;--pl-grid-ink:#93c5fd;--pl-batt:#5eead4;--pl-batt-ink:#5eead4;--pl-load:#93c5fd;--pl-load-ink:#93c5fd;--pl-cons:#cbd5e1;--pl-money:#d8b4fe;--pl-ok:#86efac;--pl-bad:#fca5a5;--pl-focus:#bfdbfe;--pl-bar:#cbd5e2;--pl-track:rgba(255,255,255,.4)}
-:host([data-pl-theme="light"]){--pl-pv:#9a3412;--pl-pv-line:#9a3412;--pl-pv-viv:#9a3412;--pl-pv-ink:#7c2d12;--pl-grid:#1e3a8a;--pl-grid-ink:#1e3a8a;--pl-batt:#115e59;--pl-batt-ink:#115e59;--pl-load:#0c4a6e;--pl-load-ink:#0c4a6e;--pl-cons:#334155;--pl-money:#5b21b6;--pl-ok:#166534;--pl-bad:#991b1b;--pl-focus:#1e3a8a;--pl-bar:#475569;--pl-track:rgba(71,85,105,.45)}
 .pan,.ptabwrap,.yr,.cpanel,.tcard,.hero{border-width:1.5px}
 .seg,.mp2 button,.crng{border-width:1.5px}
 }
@@ -541,16 +539,16 @@ button{font-family:inherit}
 :host(:not(.ring)) .hdr{margin-bottom:2px}
 :host([data-sec="details"]) .hdr .r,:host([data-sec="tech"]) .hdr .r{display:none}
 :host([data-sec="details"]) .cnt{background:linear-gradient(160deg,rgba(128,128,128,.16),rgba(128,128,128,.04)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(128,128,128,.30)}
-:host([data-sec="details"][data-tint="pv"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-pv-viv-rgb),.14),rgba(var(--pl-pv-viv-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-pv-viv-rgb),.26)}
-:host([data-sec="details"][data-tint="nz"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.14),rgba(var(--pl-grid-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-grid-rgb),.26)}
-:host([data-sec="details"][data-tint="ba"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-batt-rgb),.13),rgba(var(--pl-batt-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-batt-rgb),.26)}
-:host([data-sec="money"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-money-rgb),.15),rgba(var(--pl-money-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-money-rgb),.30)}
+:host([data-sec="details"][data-tint="pv"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(pv-viv) 14%, transparent),color-mix(in srgb, var(pv-viv) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(pv-viv) 26%, transparent)}
+:host([data-sec="details"][data-tint="nz"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(grid) 14%, transparent),color-mix(in srgb, var(grid) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(grid) 26%, transparent)}
+:host([data-sec="details"][data-tint="ba"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(batt) 13%, transparent),color-mix(in srgb, var(batt) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(batt) 26%, transparent)}
+:host([data-sec="money"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(money) 15%, transparent),color-mix(in srgb, var(money) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(money) 30%, transparent)}
 :host([data-sec="tech"]) .cnt{background:linear-gradient(160deg,rgba(128,128,128,.10),rgba(128,128,128,.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(128,128,128,.22)}
-:host([data-sec="cons"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-cons-rgb),.15),rgba(var(--pl-cons-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-cons-rgb),.30)}
-:host([data-sec="year"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-pv-viv-rgb),.13),rgba(var(--pl-pv-viv-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-pv-viv-rgb),.24)}
-:host([data-sec="year"][data-tint="load"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-load-rgb),.13),rgba(var(--pl-load-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-load-rgb),.24)}
-:host([data-sec="year"][data-tint="buy"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.13),rgba(var(--pl-grid-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-grid-rgb),.24)}
-:host([data-sec="year"][data-tint="sell"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-ok-rgb),.13),rgba(var(--pl-ok-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-ok-rgb),.24)}
+:host([data-sec="cons"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(cons) 15%, transparent),color-mix(in srgb, var(cons) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(cons) 30%, transparent)}
+:host([data-sec="year"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(pv-viv) 13%, transparent),color-mix(in srgb, var(pv-viv) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(pv-viv) 24%, transparent)}
+:host([data-sec="year"][data-tint="load"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(load) 13%, transparent),color-mix(in srgb, var(load) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(load) 24%, transparent)}
+:host([data-sec="year"][data-tint="buy"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(grid) 13%, transparent),color-mix(in srgb, var(grid) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(grid) 24%, transparent)}
+:host([data-sec="year"][data-tint="sell"]) .cnt{background:linear-gradient(160deg,color-mix(in srgb, var(ok) 13%, transparent),color-mix(in srgb, var(ok) 3%, transparent)),var(--ha-card-background,var(--card-background-color,#fff));border-color:color-mix(in srgb, var(ok) 24%, transparent)}
 :host(:not(.ring)) .ptabwrap,:host(:not(.ring)) .pan.money,:host(:not(.ring)) .yr,:host(:not(.ring)) .tcard,:host(:not(.ring)) .cpanel{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
 :host(:not(.ring)) .cpanel>.kgt:first-child{margin-top:8px}
 :host(.ring) .hero .hdr{padding:0 2px}
@@ -584,8 +582,8 @@ button{font-family:inherit}
 /* Header separation + consumer accent */
 :host(:not(.ring)) .hdr,:host(.ring) .hero .hdr{padding:0 2px 6px!important;margin-bottom:6px!important;border-bottom:1px solid var(--pl-card-divider)}
 @media (prefers-contrast: more){
- :host{--pl-card-divider:rgba(255,255,255,.45)}
- :host([data-pl-theme="light"]){--pl-card-divider:rgba(51,65,85,.5)}
+ :host{--pl-card-divider:color-mix(in srgb, var(--primary-text-color, #fff) 45%, transparent)}
+ :host([data-pl-theme="light"]){--pl-card-divider:color-mix(in srgb, var(--primary-text-color, #334155) 50%, transparent)}
 }
 @media (forced-colors: active){
  :host(:not(.ring)) .hdr,:host(.ring) .hero .hdr{border-bottom:1px solid CanvasText!important}
@@ -597,8 +595,8 @@ button{font-family:inherit}
 .pan.ba .mp2 button{padding:0 4px;letter-spacing:0}
 }
 /* Neutral segmented controls (periods, tabs, metrics, ranges) */
-:host{--pl-seg-on-fg:var(--pl-pv-ink);--pl-seg-on-bg:rgba(var(--pl-pv-viv-rgb),.16);--pl-seg-on-border:rgba(var(--pl-pv-viv-rgb),.50)}
-:host([data-pl-theme="light"]){--pl-seg-on-fg:var(--pl-pv-ink);--pl-seg-on-bg:rgba(var(--pl-pv-viv-rgb),.15);--pl-seg-on-border:rgba(var(--pl-pv-viv-rgb),.46)}
+:host{--pl-seg-on-fg:var(--pl-pv-ink);--pl-seg-on-bg:color-mix(in srgb, var(pv-viv) 16%, transparent);--pl-seg-on-border:color-mix(in srgb, var(pv-viv) 50%, transparent)}
+:host([data-pl-theme="light"]){--pl-seg-on-fg:var(--pl-pv-ink);--pl-seg-on-bg:color-mix(in srgb, var(pv-viv) 15%, transparent);--pl-seg-on-border:color-mix(in srgb, var(pv-viv) 46%, transparent)}
 .seg button.on,#kseg button.on,#kseg button.on:hover{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1.5px var(--pl-seg-on-border)}
 .seg button.on:hover{color:var(--pl-seg-on-fg)}
 #mp button.on[data-m="pv"],#mp button.on[data-m="load"],#mp button.on[data-m="buy"],#mp button.on[data-m="sell"],
@@ -606,8 +604,8 @@ button{font-family:inherit}
 .crng button.on{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);box-shadow:inset 0 0 0 1.5px var(--pl-seg-on-border)}
 .pan.ba .mp2 button.on{color:var(--pl-seg-on-fg);background:var(--pl-seg-on-bg);border-color:var(--pl-seg-on-border)}
 @media (prefers-contrast: more){
-:host{--pl-seg-on-bg:rgba(var(--pl-pv-viv-rgb),.26);--pl-seg-on-border:rgba(var(--pl-pv-viv-rgb),.72)}
-:host([data-pl-theme="light"]){--pl-seg-on-bg:rgba(var(--pl-pv-viv-rgb),.22);--pl-seg-on-border:rgba(var(--pl-pv-viv-rgb),.66)}
+:host{--pl-seg-on-bg:color-mix(in srgb, var(pv-viv) 26%, transparent);--pl-seg-on-border:color-mix(in srgb, var(pv-viv) 72%, transparent)}
+:host([data-pl-theme="light"]){--pl-seg-on-bg:color-mix(in srgb, var(pv-viv) 22%, transparent);--pl-seg-on-border:color-mix(in srgb, var(pv-viv) 66%, transparent)}
 }
 /* Ring: compact top-consumer callout clear of header divider and arc labels */
 .kc.k5{display:flex;flex-direction:column;align-items:center;min-height:0}
@@ -620,26 +618,26 @@ button{font-family:inherit}
 :host([data-sec="cons"]) .cpanel{display:flex;flex-direction:column;gap:0;height:auto!important;min-height:0;min-width:0;flex:1 1 auto}
 :host([data-sec="cons"]) .clist{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-height:0;max-height:none!important;overflow:visible!important;padding:0;margin:6px 0 0;min-width:0}
 :host([data-sec="cons"]) .clist .crow{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:6px 10px 6px 8px;margin:0;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--primary-text-color);font:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:manipulation;transition:background .18s ease,border-color .18s ease;flex:0 0 auto}
-:host([data-sec="cons"]) .clist .crow:hover{background:rgba(var(--pl-cons-rgb),.05);border-color:rgba(var(--pl-cons-rgb),.12)}
-:host([data-sec="cons"]) .clist .crow.sel{background:rgba(var(--pl-cons-rgb),.07);border-color:rgba(var(--pl-cons-rgb),.20)}
-:host([data-sec="cons"]) .clist .crow.sel:hover{background:rgba(var(--pl-cons-rgb),.09)}
+:host([data-sec="cons"]) .clist .crow:hover{background:color-mix(in srgb, var(cons) 5%, transparent);border-color:color-mix(in srgb, var(cons) 12%, transparent)}
+:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(cons) 7%, transparent);border-color:color-mix(in srgb, var(cons) 20%, transparent)}
+:host([data-sec="cons"]) .clist .crow.sel:hover{background:color-mix(in srgb, var(cons) 9%, transparent)}
 :host([data-sec="cons"]) .clist .crow:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}
-:host([data-sec="cons"]) .clist .crow .cico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(var(--pl-cons-rgb),.10);color:var(--pl-cons);transition:background .18s ease,color .18s ease}
+:host([data-sec="cons"]) .clist .crow .cico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(cons) 10%, transparent);color:var(--pl-cons);transition:background .18s ease,color .18s ease}
 :host([data-sec="cons"]) .clist .crow .cico svg{width:19px;height:19px;display:block}
-:host([data-sec="cons"]) .clist .crow.sel .cico{background:rgba(var(--pl-cons-rgb),.20);color:var(--pl-cons);box-shadow:inset 0 0 0 1px rgba(var(--pl-cons-rgb),.22)}
+:host([data-sec="cons"]) .clist .crow.sel .cico{background:color-mix(in srgb, var(cons) 20%, transparent);color:var(--pl-cons);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(cons) 22%, transparent)}
 :host([data-sec="cons"]) .clist .crow .cmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
 :host([data-sec="cons"]) .clist .crow .crow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
 :host([data-sec="cons"]) .clist .crow .l{flex:1 1 auto;min-width:0;font-size:var(--pl-fs-md);font-weight:500;letter-spacing:0;color:var(--primary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :host([data-sec="cons"]) .clist .crow.sel .l{font-weight:600}
 :host([data-sec="cons"]) .clist .crow .v{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:.28em;font-size:var(--pl-fs-md);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-text-color);text-align:right}
 :host([data-sec="cons"]) .clist .crow .v small{margin:0;font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color)}
-:host([data-sec="cons"]) .clist .crow .cb{position:relative;left:auto;right:auto;bottom:auto;display:block;width:100%;height:4px;border-radius:999px;background:rgba(var(--pl-cons-rgb),.10);overflow:hidden}
-:host([data-sec="cons"]) .clist .crow .cb b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(var(--pl-cons-rgb),.82),rgba(var(--pl-cons-rgb),.36));transition:width .35s ease}
+:host([data-sec="cons"]) .clist .crow .cb{position:relative;left:auto;right:auto;bottom:auto;display:block;width:100%;height:4px;border-radius:999px;background:color-mix(in srgb, var(cons) 10%, transparent);overflow:hidden}
+:host([data-sec="cons"]) .clist .crow .cb b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb, var(cons) 82%, transparent),color-mix(in srgb, var(cons) 36%, transparent));transition:width .35s ease}
 :host([data-sec="cons"]) .cmore{margin:6px 10px 0;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.01em}
 :host([data-sec="cons"]) .cmore[hidden]{display:none}
-:host([data-sec="cons"]) .cempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:auto;min-height:150px;margin-top:8px;padding:18px 14px;border-radius:16px;border:1px dashed rgba(var(--pl-cons-rgb),.20);background:rgba(var(--pl-cons-rgb),.035);color:var(--secondary-text-color);font-size:var(--pl-fs-sm);text-align:center}
+:host([data-sec="cons"]) .cempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:auto;min-height:150px;margin-top:8px;padding:18px 14px;border-radius:16px;border:1px dashed color-mix(in srgb, var(cons) 20%, transparent);background:color-mix(in srgb, var(cons) 3.5%, transparent);color:var(--secondary-text-color);font-size:var(--pl-fs-sm);text-align:center}
 :host([data-sec="cons"]) .cempty[hidden]{display:none}
-:host([data-sec="cons"]) .cempty .ceico{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:rgba(var(--pl-cons-rgb),.10);color:var(--pl-cons)}
+:host([data-sec="cons"]) .cempty .ceico{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:color-mix(in srgb, var(cons) 10%, transparent);color:var(--pl-cons)}
 :host([data-sec="cons"]) .cempty .ceico svg{width:21px;height:21px;display:block}
 :host([data-sec="cons"]) .cchart{margin-top:12px;padding:12px 0 0;border:0;border-top:1px solid var(--pl-card-divider);background:none;position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
 :host([data-sec="cons"]) .cchart .chdr{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-bottom:9px;min-width:0}
@@ -647,7 +645,7 @@ button{font-family:inherit}
 :host([data-sec="cons"]) .cchart .chdr .cl{flex:none;min-width:0;max-width:100%;margin:0;font-size:var(--pl-fs-xs);letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--secondary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :host([data-sec="cons"]) .cchart .chdr .cv{font-size:max(20px,1.375rem);font-weight:600;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--primary-text-color)}
 :host([data-sec="cons"]) .cchart .crng{flex:0 0 auto;align-self:flex-end}
-:host([data-sec="cons"]) .cplot{position:relative;flex:1 1 auto;height:clamp(132px,8.25rem,200px);min-height:132px;border-radius:16px;background:linear-gradient(180deg,rgba(var(--pl-cons-rgb),.035),rgba(128,128,128,.012));border:1px solid rgba(128,128,128,.09);overflow:hidden;min-width:0}
+:host([data-sec="cons"]) .cplot{position:relative;flex:1 1 auto;height:clamp(132px,8.25rem,200px);min-height:132px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb, var(cons) 3.5%, transparent),rgba(128,128,128,.012));border:1px solid rgba(128,128,128,.09);overflow:hidden;min-width:0}
 :host([data-pl-big][data-sec="cons"]) .clist .crow{flex-wrap:nowrap;gap:11px}
 :host([data-pl-big][data-sec="cons"]) .clist .crow .crow-top{flex-wrap:wrap;gap:2px 10px}
 :host([data-pl-big][data-sec="cons"]) .clist .crow .l{white-space:normal;overflow:visible;text-overflow:clip;flex:1 1 60%}
@@ -662,15 +660,15 @@ button{font-family:inherit}
 :host([data-sec="cons"]) .cplot{background:transparent}
 }
 /* Soft semantic tints for category/metric tabs; neutral stays for time periods and neutral tabs */
-#pseg button.on[data-p="pv"],#mp button.on[data-m="pv"]{color:var(--pl-pv-ink);background:rgba(var(--pl-pv-viv-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-pv-viv-rgb),.50)}
-#pseg button.on[data-p="nz"],#mp button.on[data-m="buy"]{color:var(--pl-grid-ink);background:rgba(var(--pl-grid-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-grid-rgb),.46)}
-#pseg button.on[data-p="ba"]{color:var(--pl-batt-ink);background:rgba(var(--pl-batt-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-batt-rgb),.46)}
-#mp button.on[data-m="load"]{color:var(--pl-load-ink);background:rgba(var(--pl-load-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-load-rgb),.46)}
-#mp button.on[data-m="sell"]{color:var(--pl-ok-ink);background:rgba(var(--pl-ok-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-ok-rgb),.46)}
-#tseg button.on[data-t="cost"]{color:var(--pl-money-ink);background:rgba(var(--pl-money-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-money-rgb),.46)}
+#pseg button.on[data-p="pv"],#mp button.on[data-m="pv"]{color:var(--pl-pv-ink);background:color-mix(in srgb, var(pv-viv) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(pv-viv) 50%, transparent)}
+#pseg button.on[data-p="nz"],#mp button.on[data-m="buy"]{color:var(--pl-grid-ink);background:color-mix(in srgb, var(grid) 15%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(grid) 46%, transparent)}
+#pseg button.on[data-p="ba"]{color:var(--pl-batt-ink);background:color-mix(in srgb, var(batt) 15%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(batt) 46%, transparent)}
+#mp button.on[data-m="load"]{color:var(--pl-load-ink);background:color-mix(in srgb, var(load) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(load) 46%, transparent)}
+#mp button.on[data-m="sell"]{color:var(--pl-ok-ink);background:color-mix(in srgb, var(ok) 15%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(ok) 46%, transparent)}
+#tseg button.on[data-t="cost"]{color:var(--pl-money-ink);background:color-mix(in srgb, var(money) 15%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(money) 46%, transparent)}
 /* Consumer card: soft indigo accent and subtle tinted glass surface */
-:host([data-sec="cons"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-cons-rgb),.04),rgba(var(--pl-cons-rgb),.014) 52%,rgba(var(--pl-cons-rgb),.004)),var(--pl-card-bg)!important;border-color:var(--ha-card-border-color, rgba(var(--pl-cons-rgb),.12))!important}
-@media (prefers-contrast: more){:host([data-sec="cons"]) .cnt{border-color:rgba(var(--pl-cons-rgb),.55)!important}}
+:host([data-sec="cons"]) .cnt{background:linear-gradient(155deg,color-mix(in srgb, var(cons) 4%, transparent),color-mix(in srgb, var(cons) 1.4%, transparent) 52%,color-mix(in srgb, var(cons) 0.4%, transparent)),var(--pl-card-bg)!important;border-color:var(--ha-card-border-color, color-mix(in srgb, var(cons) 12%, transparent))!important}
+@media (prefers-contrast: more){:host([data-sec="cons"]) .cnt{border-color:color-mix(in srgb, var(cons) 55%, transparent)!important}}
 @media (prefers-reduced-transparency: reduce){:host([data-sec="cons"]) .cnt{background:var(--pl-card-bg-solid)!important}}
 @media (forced-colors: active){:host([data-sec="cons"]) .cnt{background:Canvas!important;border-color:CanvasText!important}}
 /* Ring: restore category-tinted background, glow and gradient border */
@@ -678,12 +676,12 @@ button{font-family:inherit}
 @media (prefers-reduced-transparency: reduce){:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}}
 @media (forced-colors: active){:host(.ring) .hero::before,:host(.ring) .hero::after{display:none!important}:host(.ring) .hero{box-shadow:none!important}}
 /* Ultra-subtle card tint matching the selected category tab colour */
-:host([data-sec="details"][data-tint="pv"]) .cnt,:host([data-sec="year"][data-tint="pv"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-pv-viv-rgb),.04),rgba(var(--pl-pv-viv-rgb),.012) 52%,rgba(var(--pl-pv-viv-rgb),.003)),var(--pl-card-bg)!important}
-:host([data-sec="details"][data-tint="nz"]) .cnt,:host([data-sec="year"][data-tint="buy"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-grid-rgb),.035),rgba(var(--pl-grid-rgb),.01) 52%,rgba(var(--pl-grid-rgb),.003)),var(--pl-card-bg)!important}
-:host([data-sec="details"][data-tint="ba"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-batt-rgb),.035),rgba(var(--pl-batt-rgb),.01) 52%,rgba(var(--pl-batt-rgb),.003)),var(--pl-card-bg)!important}
-:host([data-sec="year"][data-tint="load"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-load-rgb),.035),rgba(var(--pl-load-rgb),.01) 52%,rgba(var(--pl-load-rgb),.003)),var(--pl-card-bg)!important}
-:host([data-sec="year"][data-tint="sell"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-ok-rgb),.035),rgba(var(--pl-ok-rgb),.01) 52%,rgba(var(--pl-ok-rgb),.003)),var(--pl-card-bg)!important}
-:host([data-sec="tech"][data-tint="cost"]) .cnt{background:linear-gradient(155deg,rgba(var(--pl-money-rgb),.035),rgba(var(--pl-money-rgb),.01) 52%,rgba(var(--pl-money-rgb),.003)),var(--pl-card-bg)!important}
+:host([data-sec="details"][data-tint="pv"]) .cnt,:host([data-sec="year"][data-tint="pv"]) .cnt{background:linear-gradient(155deg,color-mix(in srgb, var(pv-viv) 4%, transparent),color-mix(in srgb, var(pv-viv) 1.2%, transparent) 52%,color-mix(in srgb, var(pv-viv) 0.3%, transparent)),var(--pl-card-bg)!important}
+:host([data-sec="details"][data-tint="nz"]) .cnt,:host([data-sec="year"][data-tint="buy"]) .cnt{background:linear-gradient(155deg,color-mix(in srgb, var(grid) 3.5%, transparent),color-mix(in srgb, var(grid) 1%, transparent) 52%,color-mix(in srgb, var(grid) 0.3%, transparent)),var(--pl-card-bg)!important}
+:host([data-sec="details"][data-tint="ba"]) .cnt{background:linear-gradient(155deg,color-mix(in srgb, var(batt) 3.5%, transparent),color-mix(in srgb, var(batt) 1%, transparent) 52%,color-mix(in srgb, var(batt) 0.3%, transparent)),var(--pl-card-bg)!important}
+:host([data-sec="year"][data-tint="load"]) .cnt{background:linear-gradient(155deg,color-mix(in srgb, var(load) 3.5%, transparent),color-mix(in srgb, var(load) 1%, transparent) 52%,color-mix(in srgb, var(load) 0.3%, transparent)),var(--pl-card-bg)!important}
+:host([data-sec="year"][data-tint="sell"]) .cnt{background:linear-gradient(155deg,color-mix(in srgb, var(ok) 3.5%, transparent),color-mix(in srgb, var(ok) 1%, transparent) 52%,color-mix(in srgb, var(ok) 0.3%, transparent)),var(--pl-card-bg)!important}
+:host([data-sec="tech"][data-tint="cost"]) .cnt{background:linear-gradient(155deg,color-mix(in srgb, var(money) 3.5%, transparent),color-mix(in srgb, var(money) 1%, transparent) 52%,color-mix(in srgb, var(money) 0.3%, transparent)),var(--pl-card-bg)!important}
 @media (prefers-reduced-transparency: reduce){:host([data-sec][data-tint]) .cnt{background:var(--pl-card-bg-solid)!important}}
 @media (forced-colors: active){:host([data-sec][data-tint]) .cnt{background:Canvas!important;border-color:CanvasText!important}}
 /* Uniform card spacing and bottom navigation alignment */
@@ -750,23 +748,25 @@ _autoTheme(force) {
  const bg = this._lumColor(cs.getPropertyValue('--ha-card-background')) || this._lumColor(cs.getPropertyValue('--card-background-color')) || [35, 36, 43];
  const tx = this._lumColor(cs.getPropertyValue('--primary-text-color')) || [255, 255, 255];
  if (this._fitMq) this._fitApply();
- this._applyTheme(this._relLum(bg) > this._relLum(tx) ? 'light' : 'dark');
+ this._applyTheme(this._relLum(bg) > this._relLum(tx) ? 'light' : 'dark', force);
 }
-_applyTheme(t) {
+_applyTheme(t, force) {
  const prev = this._plTheme;
- if (prev === t && this._tk) return;
+ if (prev === t && this._tk && !force) return;
  this._plTheme = t;
  if (this.dataset) this.dataset.plTheme = t;
  let cs; try { cs = getComputedStyle(this); } catch (e) { return; }
  const tok = (n, fb) => this._lumColor(cs.getPropertyValue('--pl-' + n)) || fb;
  const r = { pv: tok('pv', [255, 167, 38]), pvLine: tok('pv-line', [255, 167, 38]), pvViv: tok('pv-viv', [255, 167, 38]), pvInk: tok('pv-ink', [166, 58, 5]), grid: tok('grid', [77, 141, 255]), gridInk: tok('grid-ink', [30, 58, 138]), batt: tok('batt', [38, 166, 154]), battInk: tok('batt-ink', [17, 94, 89]), load: tok('load', [66, 165, 245]), loadInk: tok('load-ink', [12, 74, 110]), cons: tok('cons', [127, 131, 140]), money: tok('money', [167, 139, 250]), ok: tok('ok', [102, 187, 106]), bad: tok('bad', [239, 83, 80]), s1: tok('s1', [251, 191, 36]), s2: tok('s2', [255, 167, 38]), s3: tok('s3', [239, 108, 0]) };
  const hex = c => '#' + c.map(x => ('0' + Math.max(0, Math.min(255, Math.round(x))).toString(16)).slice(-2)).join('');
- this._tk = r; this._hex = {}; Object.keys(r).forEach(k => { this._hex[k] = hex(r[k]); });
+ const nh = {}; Object.keys(r).forEach(k => { nh[k] = hex(r[k]); });
+ const chg = !this._hex || Object.keys(nh).some(k => nh[k] !== this._hex[k]);
+ this._tk = r; this._hex = nh;
  SRC[0].c = r.pvViv; SRC[1].c = r.batt; SRC[2].c = r.grid;
  MET[0].c = this._hex.pvLine; MET[1].c = this._hex.load; MET[2].c = this._hex.grid; MET[3].c = this._hex.ok;
  this._dc = null; this._rcKey = null;
  if (!this._srcInit) this._srcInit = true;
- if (prev !== undefined && prev !== t && this._built) this._redraw();
+ if (this._built && (prev !== t || (force && chg))) this._redraw();
 }
 _redraw() {
  const sec = this._sec || 'ring';
@@ -3362,8 +3362,8 @@ function statusItems(c, section) {
 }
 
 
-const EDITOR_CSS = `:host{display:block;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--ed-bad:#b91c1c;--ed-ok:#15803d;--ed-warn:#92400e;--ed-focus:#1d4ed8;--ed-accent:#c2410c;--ed-on-accent:#fff}
-@media (prefers-color-scheme:dark){:host{--ed-bad:#f87171;--ed-ok:#66bb6a;--ed-warn:#fbbf24;--ed-focus:#93c5fd;--ed-accent:#ffa726;--ed-on-accent:#14151a}}
+const EDITOR_CSS = `:host{display:block;--pl-fs-xs:max(12px,.78rem);--pl-fs-sm:max(12.5px,.82rem);--ed-bad:var(--error-color, #b91c1c);--ed-ok:var(--success-color, #15803d);--ed-warn:var(--warning-color, #92400e);--ed-focus:var(--accent-color, var(--primary-color, #1d4ed8));--ed-accent:var(--accent-color, var(--primary-color, #c2410c));--ed-on-accent:var(--primary-background-color, #fff)}
+@media (prefers-color-scheme:dark){:host{--ed-bad:var(--error-color, #f87171);--ed-ok:var(--success-color, #66bb6a);--ed-warn:var(--warning-color, #fbbf24);--ed-focus:var(--accent-color, var(--primary-color, #93c5fd));--ed-accent:var(--accent-color, var(--primary-color, #ffa726));--ed-on-accent:var(--primary-background-color, #14151a)}}
 .del:focus-visible,.add:focus-visible,.rstbtn:focus-visible,.impbtn:focus-visible,.grp>summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ed-focus);outline-offset:2px}
 .wrap{display:flex;flex-direction:column;gap:2px}
 .hint{font-size:var(--pl-fs-sm,13px);line-height:1.5;color:var(--secondary-text-color);padding:2px 2px 8px}

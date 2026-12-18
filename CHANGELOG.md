@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.6 – 2026-12-18
+
+### Changed
+
+- **Theme colours:** all accents and graphics, including the ring card, charts, category tints and editor colours, now derive from standard Home Assistant theme variables (`--warning-color`, `--primary-color`, `--info-color`, `--accent-color`, `--success-color`, `--error-color`, `--disabled-text-color`, `--secondary-text-color`, `--divider-color`). Subtle distinctions are created with `color-mix()` alpha tints and masks instead of fixed energy colours.
+- **Theme refresh:** card colours are recalculated when the card is attached or the theme changes.
+
 ## 4.0.5 – 2026-12-18
 
 ### Changed
