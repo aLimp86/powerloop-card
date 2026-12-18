@@ -133,8 +133,7 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .ov svg{display:block;width:18px;height:18px;flex:none}
 .ov b{display:block;font-weight:600;font-size:max(11px,0.9375rem);line-height:1.05;letter-spacing:.01em}
 .ov small{display:inline-block;font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color,#8d97ab);vertical-align:baseline}
-.ov.pv{color:var(--pl-pv-ink)}.ov.gr{color:var(--pl-grid-ink)}.ov.ba{color:var(--pl-batt-ink)}
-.ov.pv .ic{color:var(--pl-pv)}.ov.gr .ic{color:var(--pl-grid)}.ov.ba .ic{color:var(--pl-batt)}
+.ov.pv{color:var(--pl-pv)}.ov.gr{color:var(--pl-grid)}.ov.ba{color:var(--pl-batt)}
 .ov.fade{opacity:0;transition:opacity .42s ease}
 .ov.off{opacity:0;transition:opacity .3s ease}
 .ov.z{opacity:0;transition:opacity .4s ease}
@@ -318,7 +317,7 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .chtip .tr,.ktip .tr{display:flex;align-items:center;gap:8px;line-height:1.5;white-space:nowrap}
 .chtip .tr b,.ktip .tr b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
 .allk{margin-top:14px}
-.cat{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 1px var(--pl-dot-edge)}
+.cat{display:inline-block;width:6px;height:6px;border-radius:2px;margin-right:7px;vertical-align:1px}
 .cat.pv{background:var(--pl-pv-line)}.cat.nz{background:var(--pl-grid);border-radius:50%}.cat.ba{background:var(--pl-batt);width:7px;height:7px;border-radius:1px;transform:rotate(45deg)}.cat.nzi{background:var(--pl-grid)}.cat.nze{background:var(--pl-ok)}
 .cat.s1{background:var(--pl-s1)}.cat.s2{background:var(--pl-s2);border-radius:50%}.cat.s3{background:var(--pl-s3);width:7px;height:7px;border-radius:1px;transform:rotate(45deg)}
 .cmpx{margin-top:2px;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.02em}
@@ -401,7 +400,6 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .wmx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}.rw.wp #cv{display:none}.rw.wp .ctr{display:none}.rw.wp .ov{visibility:hidden}
 .ag{transition:opacity .38s ease}
 .agt{fill:none;stroke:rgba(128,128,128,.24);stroke-width:5;stroke-linecap:round}
-.agfb{fill:none;stroke:var(--pl-edge);stroke-width:7.5;stroke-linecap:round;stroke-dasharray:0 100;pointer-events:none}
 .agf{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .9s ease,stroke .5s ease}
 .agw{fill:none;stroke-linecap:round;opacity:0;pointer-events:none;stroke-dasharray:100 100;stroke-dashoffset:100}
 .agwo{stroke:var(--pl-batt);stroke-width:5;--po:1}
@@ -410,10 +408,10 @@ mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.55) 28%,#000 65%,tr
 .ag.chg .agb{opacity:1}
 @media (prefers-reduced-motion:reduce){.ag.chg .agw{animation:none}.ag.chg .agwi{opacity:.5}}
 .agl{font-size:var(--pl-fs-xs);letter-spacing:.14em;fill:var(--secondary-text-color,#8d97ab)}.agv{font-size:max(11px,0.9375rem);font-weight:600}
-.agtm{font-size:var(--pl-fs-xs);letter-spacing:.06em;font-weight:600;fill:var(--pl-batt-ink)}
+.agtm{font-size:var(--pl-fs-xs);letter-spacing:.06em;font-weight:600;fill:var(--pl-batt)}
 .kchart canvas{opacity:1}
 .kleg{opacity:1}
-.ybars .mb i{opacity:1}.ybars .mb i.c{box-shadow:inset 0 0 0 1px var(--pl-bar-edge)}
+.ybars .mb i{opacity:1}
 .ybars .mb i.p{opacity:1;background-color:rgba(128,128,128,.10);background-image:repeating-linear-gradient(135deg,var(--pl-bar) 0 2px,transparent 2px 4.5px)}
 .ylg{opacity:1}
 .yr .mg span{opacity:1}
@@ -1228,7 +1226,7 @@ const socV = Math.min(100, Math.max(0, d.soc || 0));
 const chg = live && d.C > 40, dis = live && d.D > 40;
 const bbt = R.getElementById('bbt'); if (bbt) bbt.style.opacity = chg ? '1' : '0';
 set('k3', f(socV, 0) + '<small>%</small>');
-const k3e = R.getElementById('k3'); if (k3e) k3e.style.color = this._pcol(socV, true);
+const k3e = R.getElementById('k3'); if (k3e) k3e.style.color = this._pcol(socV);
 set('k3l', 'BATTERIE' + (chg ? '<span class="kbolt">' + ICON.bo + '</span>' : ''));
 const bEl = R.getElementById('li3');
 if (bEl) bEl.classList.toggle('on', dis);
@@ -1248,7 +1246,7 @@ set('a5', this._pw(bAct)); set('a5s', d.C > 40 ? 'Lädt' : (d.D > 40 ? 'Entlädt
 set('a7', this._pw(d.Lc));
 const kq = (id, v) => {
 set(id, f(v, 0) + '<small>%</small>');
-const e = R.getElementById(id); if (e) e.style.color = this._pcol(v, true);
+const e = R.getElementById(id); if (e) e.style.color = this._pcol(v);
 };
 const per = live ? 'JETZT' : (mode === 'month' ? 'MONAT' : (mode === 'year' ? 'JAHR' : 'HEUTE'));
 const ptwS = R.getElementById('ptw'); if (ptwS) ptwS.className = 'ptabwrap ' + (this._ptab || 'all');
@@ -1257,7 +1255,7 @@ set('k1l', 'AUTARKIE ' + per); set('k2l', 'SELBSTVERBRAUCH ' + per);
 const pvE = live ? Math.max(0, d.pv) : (mode === 'month' ? d.mPv : (mode === 'year' ? d.yPv : d.pvDay));
 set('k4l', live ? 'PV' : 'PV ' + per);
 set('k4', live ? this._pw(pvE) : (mode === 'year' ? f(pvE / 1000, 1) + '<small>MWh</small>' : this._en(pvE)));
-const k4e = R.getElementById('k4'); if (k4e) k4e.style.color = 'var(--pl-pv-ink)';
+const k4e = R.getElementById('k4'); if (k4e) k4e.style.color = 'var(--pl-pv)';
 let aut = d.aut, slf = d.self;
 if (live) {
 aut = d.Lc > 30 ? Math.min(100, Math.max(0, (d.Lc - Math.max(0, d.B)) / d.Lc * 100)) : 0;
@@ -2305,7 +2303,6 @@ let h = '';
 G.forEach(g => {
 const rt = g.top ? Ra + 12 : Ra + 18;
 h += '<g class="ag ' + g.k + '"><path class="agt" d="' + arc(Ra, g.fs, g.fe) + '"/>' +
-'<path class="agfb" id="agfb_' + g.k + '" pathLength="100" d="' + arc(Ra, g.fs, g.fe) + '"/>' +
 '<path class="agf" id="agf_' + g.k + '" pathLength="100" d="' + arc(Ra, g.fs, g.fe) + '" stroke-dasharray="0 100"/>' +
 (g.k === 'k3' ? '<path class="agw agwo" id="agw_k3" pathLength="100" d="' + arc(Ra, g.fs, g.fe) + '"/><path class="agw agwi" id="agw2_k3" style="stroke:url(#g3c)" pathLength="100" d="' + arc(Ra, g.fs, g.fe) + '"/>' : '') +
 '<path id="agp_' + g.k + '" d="' + arc(rt, g.ts, g.te) + '" fill="none" stroke="none"/>' +
@@ -2328,16 +2325,15 @@ else if (mode === 'year') pvp = d.yPv / (c.ref_year || this._refYear || d.yPv ||
 else pvp = d.pvDay / (c.ref_day || this._refDay || d.pvDay || 1);
 const kp = this._kp || { aut: 0, slf: 0 };
 const V = {
-k4: { l: 'PV', v: txt('k4'), p: pvp, col: 'var(--pl-pv)', ink: 'var(--pl-pv-ink)' },
-k3: { l: nar ? 'BATT.' : 'BATTERIE', v: txt('k3'), p: (d.soc || 0) / 100, col: this._pcol(d.soc || 0), ink: this._pcol(d.soc || 0, true) },
-k1: { l: 'AUTARKIE', v: txt('k1'), p: kp.aut / 100, col: this._pcol(kp.aut), ink: this._pcol(kp.aut, true) },
-k2: { l: nar ? 'SELBSTVERBR.' : 'SELBSTVERBRAUCH', v: txt('k2'), p: kp.slf / 100, col: this._pcol(kp.slf), ink: this._pcol(kp.slf, true) }
+k4: { l: 'PV', v: txt('k4'), p: pvp, col: 'var(--pl-pv)' },
+k3: { l: nar ? 'BATT.' : 'BATTERIE', v: txt('k3'), p: (d.soc || 0) / 100, col: this._pcol(d.soc || 0) },
+k1: { l: 'AUTARKIE', v: txt('k1'), p: kp.aut / 100, col: this._pcol(kp.aut) },
+k2: { l: nar ? 'SELBSTVERBR.' : 'SELBSTVERBRAUCH', v: txt('k2'), p: kp.slf / 100, col: this._pcol(kp.slf) }
 };
 A.G.forEach(g => {
 const q = V[g.k], p = Math.max(0, Math.min(1, q.p || 0));
 const f = R.getElementById('agf_' + g.k), l = R.getElementById('agl_' + g.k), v = R.getElementById('agv_' + g.k);
 if (f) { f.style.strokeDasharray = (p * 100).toFixed(1) + ' 100'; f.style.stroke = q.col; f.style.strokeOpacity = p > 0.004 ? '1' : '0'; }
-const fb = R.getElementById('agfb_' + g.k); if (fb) { fb.style.strokeDasharray = (p * 100).toFixed(1) + ' 100'; fb.style.opacity = p > 0.004 ? '1' : '0'; }
 if (g.k === 'k3') {
 const gg = R.querySelector('g.k3'), cg = R.getElementById('agw_k3');
 const chg3 = mode === 'live' && (d.C || 0) > 40 && p < 0.985;
@@ -2345,10 +2341,10 @@ const dis3 = mode === 'live' && (d.D || 0) > 40 && (d.C || 0) <= 40 && p > 0.015
 if (cg) { const pk = Math.round(p * 1000) / 1000; if (this._ap3 !== pk + (dis3 ? 'd' : 'c')) { this._ap3 = pk + (dis3 ? 'd' : 'c'); const dd = A.arc(A.Ra, dis3 ? g.fs : g.fs + (g.fe - g.fs) * p, dis3 ? g.fs + (g.fe - g.fs) * p : g.fe); cg.setAttribute('d', dd); const wg = R.getElementById('agw_k3'); if (wg) wg.setAttribute('d', dd); const w2 = R.getElementById('agw2_k3'); if (w2) w2.setAttribute('d', dd); const g3r = R.getElementById('g3r'); if (g3r) { const a4 = (g.fs + (g.fe - g.fs) * p) * A.D; g3r.setAttribute('x1', (A.cx + Math.cos(a4) * A.Ra).toFixed(1)); g3r.setAttribute('y1', (A.cy + Math.sin(a4) * A.Ra).toFixed(1)); } const gr3 = R.getElementById('g3c'); if (gr3) { const a3 = (g.fs + (g.fe - g.fs) * p) * A.D; gr3.setAttribute('x1', (A.cx + Math.cos(a3) * A.Ra).toFixed(1)); gr3.setAttribute('y1', (A.cy + Math.sin(a3) * A.Ra).toFixed(1)); }  } }
 if (gg) { gg.classList.toggle('chg', chg3); gg.classList.toggle('dis', dis3); } const w3i = R.getElementById('agw2_k3'); if (w3i) w3i.style.stroke = dis3 ? 'url(#g3r)' : 'url(#g3c)';
 const t3 = R.getElementById('agl3b');
-if (t3) { const chg = (d.C || 0) > 40, dis = (d.D || 0) > 40; const ec = mode === 'live' ? this._etaClock(this._battEta(d.soc || 0, chg ? d.C : (dis ? -d.D : 0))) : null; const et = ec ? ('bis ' + ec) : ''; if (t3.textContent !== et) t3.textContent = et; t3.style.fill = q.ink || q.col; }
+if (t3) { const chg = (d.C || 0) > 40, dis = (d.D || 0) > 40; const ec = mode === 'live' ? this._etaClock(this._battEta(d.soc || 0, chg ? d.C : (dis ? -d.D : 0))) : null; const et = ec ? ('bis ' + ec) : ''; if (t3.textContent !== et) t3.textContent = et; t3.style.fill = q.col; }
 }
 if (l) l.textContent = q.l;
-if (v) { v.textContent = q.v; v.style.fill = q.ink || q.col; }
+if (v) { v.textContent = q.v; v.style.fill = q.col; }
 const tx = l && l.closest('text'), pth = R.getElementById('agp_' + g.k);
 if (tx && pth) {
 tx.removeAttribute('textLength');
@@ -2708,16 +2704,13 @@ _area(cvId, data, title, names) {
   gr.addColorStop(1, 'rgba(' + col + ',0)');
   ctx.lineTo(X(pts[pts.length - 1][0]), Y(0)); ctx.lineTo(X(pts[0][0]), Y(0)); ctx.closePath();
   ctx.fillStyle = gr; ctx.fill();
-  const lightEdge = this._plTheme === 'light';
-  if (lightEdge) { trace(); ctx.strokeStyle = 'rgba(15,23,42,.55)'; ctx.lineWidth = 4.2; ctx.setLineDash([]); ctx.stroke(); }
   trace();
   ctx.strokeStyle = 'rgba(' + col + ',.95)'; ctx.lineWidth = 2;
   ctx.setLineDash(DASH[di]); ctx.stroke(); ctx.setLineDash([]);
   const lp = pts[pts.length - 1];
-  const ms = lightEdge ? 'rgba(15,23,42,.55)' : null;
-  if (di === 0) { ctx.beginPath(); ctx.arc(X(lp[0]), Y(lp[1]), 2.8, 0, 6.2832); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); if (ms) { ctx.strokeStyle = ms; ctx.lineWidth = 1.1; ctx.stroke(); } }
-  else if (di === 1) { ctx.fillStyle = 'rgb(' + col + ')'; ctx.fillRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); if (ms) { ctx.strokeStyle = ms; ctx.lineWidth = 1.1; ctx.strokeRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); } }
-  else { const x0 = X(lp[0]), y0 = Y(lp[1]); ctx.beginPath(); ctx.moveTo(x0, y0 - 3.6); ctx.lineTo(x0 + 3.6, y0); ctx.lineTo(x0, y0 + 3.6); ctx.lineTo(x0 - 3.6, y0); ctx.closePath(); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); if (ms) { ctx.strokeStyle = ms; ctx.lineWidth = 1.1; ctx.stroke(); } }
+  if (di === 0) { ctx.beginPath(); ctx.arc(X(lp[0]), Y(lp[1]), 2.8, 0, 6.2832); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
+  else if (di === 1) { ctx.fillStyle = 'rgb(' + col + ')'; ctx.fillRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); }
+  else { const x0 = X(lp[0]), y0 = Y(lp[1]); ctx.beginPath(); ctx.moveTo(x0, y0 - 3.6); ctx.lineTo(x0 + 3.6, y0); ctx.lineTo(x0, y0 + 3.6); ctx.lineTo(x0 - 3.6, y0); ctx.closePath(); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
  });
  const nm = (names || []).map(x => T(x));
  const parts = data.map((s, i) => {
