@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.15 – 2026-12-18
+
+### Added
+
+- **Classic ring background switch:** new card setting `classic_background` (editor toggle “Klassischer Hintergrund (folgt dem Ring)”, default on) controls the category-following background layer of the ring card: the radial-masked conic tint and inner glow follow the ring’s PV/grid/battery mix. Turning it off leaves a flat card surface (classic or theme) while keeping text, pills, ring and border unchanged. Works independently of the classic design switch.
+
 ## 4.0.14 – 2026-12-18
 
 ### Changed
