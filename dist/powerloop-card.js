@@ -532,6 +532,34 @@ button{font-family:inherit}
 :host([data-pl-big]) .rw{aspect-ratio:auto!important;max-height:none!important;height:auto!important;margin:8px auto 10px!important;display:block!important}
 :host([data-pl-big]) .rw > *{display:none!important}
 :host([data-pl-big]) .rw > #ringsum{display:block!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:4px 2px!important;overflow:visible!important;clip:auto!important;white-space:normal!important;border:0!important;font-size:var(--pl-fs-sm);line-height:1.55;color:var(--primary-text-color)}
+/* Unified card surface: header sits inside the card background (non-ring cards) */
+:host(:not(.ring)) ha-card{padding:0}
+:host(:not(.ring)) .cnt{box-sizing:border-box;padding:8px 14px 12px;border-radius:24px;border:1px solid rgba(128,128,128,.22);background:var(--ha-card-background,var(--card-background-color,#fff));transition:background .3s ease,border-color .3s ease;overflow:hidden}
+:host(:not(.ring)) .hdr{margin-bottom:2px}
+:host([data-sec="details"]) .hdr .r,:host([data-sec="tech"]) .hdr .r{display:none}
+:host([data-sec="details"]) .cnt{background:linear-gradient(160deg,rgba(128,128,128,.16),rgba(128,128,128,.04)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(128,128,128,.30)}
+:host([data-sec="details"][data-tint="pv"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-pv-viv-rgb),.14),rgba(var(--pl-pv-viv-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-pv-viv-rgb),.26)}
+:host([data-sec="details"][data-tint="nz"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.14),rgba(var(--pl-grid-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-grid-rgb),.26)}
+:host([data-sec="details"][data-tint="ba"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-batt-rgb),.13),rgba(var(--pl-batt-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-batt-rgb),.26)}
+:host([data-sec="money"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-money-rgb),.15),rgba(var(--pl-money-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-money-rgb),.30)}
+:host([data-sec="tech"]) .cnt{background:linear-gradient(160deg,rgba(128,128,128,.10),rgba(128,128,128,.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(128,128,128,.22)}
+:host([data-sec="cons"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-cons-rgb),.15),rgba(var(--pl-cons-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-cons-rgb),.30)}
+:host([data-sec="year"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-pv-viv-rgb),.13),rgba(var(--pl-pv-viv-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-pv-viv-rgb),.24)}
+:host([data-sec="year"][data-tint="load"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-load-rgb),.13),rgba(var(--pl-load-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-load-rgb),.24)}
+:host([data-sec="year"][data-tint="buy"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-grid-rgb),.13),rgba(var(--pl-grid-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-grid-rgb),.24)}
+:host([data-sec="year"][data-tint="sell"]) .cnt{background:linear-gradient(160deg,rgba(var(--pl-ok-rgb),.13),rgba(var(--pl-ok-rgb),.03)),var(--ha-card-background,var(--card-background-color,#fff));border-color:rgba(var(--pl-ok-rgb),.24)}
+:host(:not(.ring)) .ptabwrap,:host(:not(.ring)) .pan.money,:host(:not(.ring)) .yr,:host(:not(.ring)) .tcard,:host(:not(.ring)) .cpanel{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+:host(:not(.ring)) .cpanel>.kgt:first-child{margin-top:8px}
+:host(.ring) .hero .hdr{padding:0 2px}
+@media (prefers-contrast: more){
+:host(:not(.ring)) .cnt{border-width:1.5px}
+}
+@media (prefers-reduced-transparency: reduce){
+:host(:not(.ring)) .cnt{background-image:none!important;background-color:var(--ha-card-background,var(--card-background-color,#fff))!important}
+}
+@media (forced-colors: active){
+:host(:not(.ring)) .cnt{background:Canvas!important;border:1px solid CanvasText!important}
+}
 `;
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
@@ -835,7 +863,7 @@ return { l: b.left - r.left + P + I, t: b.top - r.top + P + I, r: b.right - r.le
 _build() {
 installTr(this);
 this._autoTheme(true);
-this._built = true; const c = this._c, sec = this._sec || 'ring'; this.classList.toggle('cons', sec === 'cons'); this.classList.toggle('ring', sec === 'ring'); if (this.dataset) this.dataset.sec = sec;
+this._built = true; const c = this._c, sec = this._sec || 'ring'; this.classList.toggle('cons', sec === 'cons'); this.classList.toggle('ring', sec === 'ring'); if (this.dataset) { this.dataset.sec = sec; if (sec === 'details') this.dataset.tint = this._ptab || 'all'; else if (sec === 'year') this.dataset.tint = this._ym || 'pv'; }
 const hico = sec === 'cons' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.7 12 3.6l8.4 7.1"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5h4v5"/></svg>' : sec === 'money' ? ICON.eu : sec === 'year' ? ICON.ch : ICON.pv;
 const hcol = sec === 'cons' ? 'var(--pl-cons)' : sec === 'money' ? 'var(--pl-money)' : sec === 'year' ? 'var(--secondary-text-color)' : 'var(--pl-pv)';
 const htl = c.title || (sec === 'cons' ? 'Verbraucher' : sec === 'money' ? 'Kostenbilanz' : sec === 'year' ? 'Jahresvergleich' : sec === 'tech' ? 'Anlage' : 'Details');
@@ -843,7 +871,7 @@ const hsb = c.subtitle || '';
 const hrt = sec === 'cons' ? '<div class="pn kbal" id="chdr"></div>' : sec === 'money' ? '<div class="pn kbal" id="kbal"></div>' : (sec === 'year' ? '<span class="ylab" id="yl"></span>' : (sec === 'tech' ? '<div class="pn kbal" id="thdr"></div>' : (sec === 'details' ? '<div class="pn kbal" id="dhdr"></div>' : '')));
 const HDR2 = '<div class="hdr"><div class="ttl"><i class="ic" style="color:' + hcol + '">' + hico + '</i><span>' + htl + '</span>' + (hsb ? '<b>' + hsb + '</b>' : '') + '</div><div class="r">' + hrt + '</div></div>';
 const HDR = '<div class="hdr">' + (c.title ? '<div class="ttl"><i class="ic">' + ICON.pv + '</i><span>' + c.title + '</span>' + (c.subtitle ? '<b>' + c.subtitle + '</b>' : '') + '</div>' : '') + '<div class="r"><div class="sun" id="sun">' + ICON.sun + '<span></span><b></b></div></div></div>';
-const RING = '<div class="hero"><div class="rw" id="rw"><canvas id="cv" aria-hidden="true"></canvas><svg class="arcs" id="arcs" aria-hidden="true" focusable="false"></svg><div class="ctr"><div class="big" id="big"></div><div class="lbl" id="lbl"></div></div><div class="ov pv off" id="li1"><i class="ic">' + ICON.pv + '</i><b id="lv1"></b></div><div class="ov gr off" id="li2"><i class="ic">' + ICON.gr + '</i><b id="lv2"></b></div><div class="ov ba off" id="li3"><i class="ic">' + ICON.ba + '<span id="bbt">' + ICON.bo + '</span></i><b id="lv3"></b></div>' +
+const RING = '<div class="hero">' + HDR + '<div class="rw" id="rw"><canvas id="cv" aria-hidden="true"></canvas><svg class="arcs" id="arcs" aria-hidden="true" focusable="false"></svg><div class="ctr"><div class="big" id="big"></div><div class="lbl" id="lbl"></div></div><div class="ov pv off" id="li1"><i class="ic">' + ICON.pv + '</i><b id="lv1"></b></div><div class="ov gr off" id="li2"><i class="ic">' + ICON.gr + '</i><b id="lv2"></b></div><div class="ov ba off" id="li3"><i class="ic">' + ICON.ba + '<span id="bbt">' + ICON.bo + '</span></i><b id="lv3"></b></div>' +
 '<div class="kc k4"><div class="tl" id="k4l">PV</div><div class="kbv" id="k4"></div></div>' +
 '<div class="kc k3"><div class="tl" id="k3l">BATTERIE</div><div class="kbv" id="k3"></div></div>' +
 '<div class="kc k1"><div class="tl" id="k1l">AUTARKIE HEUTE</div><div class="kbv" id="k1"></div></div>' +
@@ -971,7 +999,7 @@ const MON = '<div class="panels">' +
 '</div>' +
 '</div>';
 const YR = (c.year ? '<div class="yr"><div class="segwrap ycatseg"><div class="seg segcats" id="mp"></div></div><div class="ygrp" id="ys"></div><div class="ybrw"><div class="yax" id="yax" aria-hidden="true"></div><div class="ybars" id="yb"></div></div><div class="ylg" id="ylg"></div><div class="sr" id="ybtb"></div><div class="segwrap ysegwrap"><div class="seg" id="cyp"></div></div></div>' : '');
-this.shadowRoot.innerHTML = '<style>' + CSS + '</style><ha-card><div class="cnt">' + (sec === 'ring' ? HDR + RING : sec === 'details' ? HDR2 + DET : sec === 'tech' ? HDR2 + TEC : sec === 'money' ? HDR2 + MON : sec === 'cons' ? HDR2 + '<div class="cpanel"><div class="kgt">GERÄTE</div><div class="clist" id="csL"></div><div class="cchart" id="cc"><div class="chdr"><span class="cl" id="ccn">Verbrauch</span><span class="cv" id="ccv">–</span><div class="crng" id="crng"><button data-r="24h" class="on">24 h</button><button data-r="7d">7 T</button></div></div><div class="cplot" id="ccp" tabindex="0" role="group" aria-label="Verbrauchsverlauf"><svg id="ccs" preserveAspectRatio="none"></svg><div class="ctip" id="cct" role="status" aria-live="polite"></div><div class="sr" id="cctb"></div></div></div></div>' : HDR2 + YR) + '</div></ha-card>';
+this.shadowRoot.innerHTML = '<style>' + CSS + '</style><ha-card><div class="cnt">' + (sec === 'ring' ? RING : sec === 'details' ? HDR2 + DET : sec === 'tech' ? HDR2 + TEC : sec === 'money' ? HDR2 + MON : sec === 'cons' ? HDR2 + '<div class="cpanel"><div class="kgt">GERÄTE</div><div class="clist" id="csL"></div><div class="cchart" id="cc"><div class="chdr"><span class="cl" id="ccn">Verbrauch</span><span class="cv" id="ccv">–</span><div class="crng" id="crng"><button data-r="24h" class="on">24 h</button><button data-r="7d">7 T</button></div></div><div class="cplot" id="ccp" tabindex="0" role="group" aria-label="Verbrauchsverlauf"><svg id="ccs" preserveAspectRatio="none"></svg><div class="ctip" id="cct" role="status" aria-live="polite"></div><div class="sr" id="cctb"></div></div></div></div>' : HDR2 + YR) + '</div></ha-card>';
 this._autoTheme(true); this._obsAria(); this._syncAria();
 this.shadowRoot.querySelectorAll('.ov').forEach(e => { e.style.opacity = '0'; });
 const R = this.shadowRoot; this._cv = R.getElementById('cv');
@@ -996,6 +1024,7 @@ this._ptab = b.dataset.p;
 R.querySelectorAll('#pseg button').forEach(x => x.classList.toggle('on', x === b));
 R.querySelectorAll('.ptab>.pan').forEach(p => p.classList.toggle('act', p.dataset.p === this._ptab));
 const ptwEl = R.getElementById('ptw'); if (ptwEl) ptwEl.className = 'ptabwrap ' + this._ptab;
+if (this.dataset) this.dataset.tint = this._ptab;
 if (this._ptab === 'all') this._drawChart();
 this._ui();
 }));
@@ -2074,6 +2103,7 @@ cyp.innerHTML = yrs.map(z => '<button data-y="' + z + '"' + (z === CY ? ' class=
 cyp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { this._cy = +b.dataset.y; this._yui(); }));
 R.querySelectorAll('#mp button').forEach(b => b.classList.toggle('on', b.dataset.m === k));
 const yrEl = R.querySelector('.yr'); if (yrEl) yrEl.className = 'yr ' + k;
+if (this.dataset) this.dataset.tint = k;
 R.getElementById('yl').textContent = CY + ' ' + T('gegen') + ' ' + Y + (Z.first > 0 ? ' (' + T('Daten') + ' ' + CY + ' ' + T('Daten erst ab Monat') + ' ' + (Z.first + 1) + ')' : '');
 const dl = q.ytdL > 0 ? (q.ytd / q.ytdL - 1) * 100 : 0;
 const kw = v => Math.abs(v) >= 1000 ? f(v / 1000, 1) + '<small>MWh</small>' : f(v, 0) + '<small>kWh</small>';
