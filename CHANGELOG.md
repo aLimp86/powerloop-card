@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.8 – 2026-12-18
+
+### Changed
+
+- **Battery/grid colours:** swapped the theme colour logic so the grid takes `--info-color` (the blue tone in standard themes) and the battery takes `--primary-color`; when info is unavailable, the grid falls back to primary and the battery to success. Distinct-shade fallback keeps ring categories separated.
+
 ## 4.0.7 – 2026-12-18
 
 ### Changed
