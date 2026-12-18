@@ -662,6 +662,13 @@ button{font-family:inherit}
 @media (prefers-reduced-transparency: reduce){
 :host([data-sec="cons"]) .cplot{background:transparent}
 }
+/* Soft semantic tints for category/metric tabs; neutral stays for time periods and neutral tabs */
+#pseg button.on[data-p="pv"],#mp button.on[data-m="pv"]{color:var(--pl-pv-ink);background:rgba(var(--pl-pv-viv-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-pv-viv-rgb),.50)}
+#pseg button.on[data-p="nz"],#mp button.on[data-m="buy"]{color:var(--pl-grid-ink);background:rgba(var(--pl-grid-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-grid-rgb),.46)}
+#pseg button.on[data-p="ba"]{color:var(--pl-batt-ink);background:rgba(var(--pl-batt-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-batt-rgb),.46)}
+#mp button.on[data-m="load"]{color:var(--pl-load-ink);background:rgba(var(--pl-load-rgb),.16);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-load-rgb),.46)}
+#mp button.on[data-m="sell"]{color:var(--pl-ok);background:rgba(var(--pl-ok-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-ok-rgb),.46)}
+#tseg button.on[data-t="cost"]{color:var(--pl-money);background:rgba(var(--pl-money-rgb),.15);box-shadow:inset 0 0 0 1.5px rgba(var(--pl-money-rgb),.46)}
 `;
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
