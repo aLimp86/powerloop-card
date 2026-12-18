@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.10 – 2026-12-18
+
+### Fixed
+
+- **Selection fields fit their outer edge again:** segmented controls no longer shrink inside flexible card layouts, so every active pill keeps its full 44px height with a uniform inset and concentric rounding inside the outer pill. On theme fonts with wider metrics (e.g. Matrix), the year-comparison card now adapts its bar-chart height to the available space instead of squashing the category and year selectors.
+
 ## 4.0.9 – 2026-12-18
 
 ### Fixed
