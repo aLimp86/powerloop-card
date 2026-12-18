@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.3 – 2026-12-18
+
+### Changed
+
+- **Card surfaces:** cards are now fully opaque (`#fefaf8` light / `#1f2027` dark); the translucent glass fill was removed while keeping the subtle category tints, borders and shadows.
+
 ## 4.0.2 – 2026-12-18
 
 ### Fixed
