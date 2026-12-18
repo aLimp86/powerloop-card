@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.5 – 2026-12-18
+
+### Changed
+
+- **Theme integration:** cards now use standard Home Assistant theme variables for surface (`--ha-card-background` / `--card-background-color`), corner radius (`--ha-card-border-radius`), border (`--ha-card-border-color` / `--ha-card-border-width`), shadow (`--ha-card-box-shadow`) and chart font (`--ha-font-family-body`), with opaque fallbacks.
+
 ## 4.0.4 – 2026-12-18
 
 ### Changed
