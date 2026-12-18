@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.21 – 2026-12-18
+
+### Changed
+
+- **Theme-anchored semantic hues:** the PV/grid/battery colours now derive their hue from the active theme’s semantic colours when they fall in the correct family – PV from `--warning-color` clamped to 18–36°, grid from `--info-color`/primary clamped to 190–235°, battery from `--success-color` clamped to 115–165° – and fall back to 30°/208°/143° otherwise. Saturation cap, background blending and 4.5:1 contrast adjustment stay in place.
+
 ## 4.0.20 – 2026-12-18
 
 ### Changed

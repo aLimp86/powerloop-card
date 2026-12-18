@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.20
+ * PowerLoop Card v4.0.21
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.20';
+const VERSION = '4.0.21';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -871,9 +871,14 @@ _applyTheme(t, force) {
   }
   return col;
  };
- const pv = sem(30, 0.56, 0.78, 0.64, 0.42);
- const grid = sem(208, 0.46, 0.66, 0.64, 0.42);
- const batt = sem(143, 0.38, 0.56, 0.60, 0.39);
+ const hueOf = c => { if (!c) return null; const r = c[0] / 255, g = c[1] / 255, b = c[2] / 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < 0.02) return null; const h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : mx === g ? ((b - r) / d + 2) : ((r - g) / d + 4); return ((h * 60) % 360 + 360) % 360; };
+ const anchorHue = (seed, lo, hi, fb) => { const h = hueOf(seed); return h !== null && h >= lo && h <= hi ? h : fb; };
+ const hPv = anchorHue(opt('--warning-color'), 18, 36, 30);
+ const hGrid = anchorHue(infoRaw || primary, 190, 235, 208);
+ const hBatt = anchorHue(opt('--success-color'), 115, 165, 143);
+ const pv = sem(hPv, 0.56, 0.78, 0.64, 0.42);
+ const grid = sem(hGrid, 0.46, 0.66, 0.64, 0.42);
+ const batt = sem(hBatt, 0.38, 0.56, 0.60, 0.39);
  used.push(pv, grid, batt);
  const load = pick(accent);
  const money = pick(accent);
