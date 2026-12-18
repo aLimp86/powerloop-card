@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.19
+ * PowerLoop Card v4.0.20
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.19';
+const VERSION = '4.0.20';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -4035,7 +4035,7 @@ const THEME_SWITCH_CSS = `
 .seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;font-size:max(12px,.75rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .2s,color .2s,box-shadow .2s}
 .seg button:hover{color:var(--primary-text-color)}
 .seg button:focus-visible{outline:2px solid var(--primary-color,var(--accent-color,#8a8f98));outline-offset:2px}
-.seg button.on{color:var(--primary-color,var(--accent-color,#8a8f98));background:color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 50%, transparent)}
+.seg button.on{color:color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 55%, var(--primary-text-color,#14151a));background:color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 50%, transparent)}
 :host([data-pl-classic="1"]) .card{background:#1f2027;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.20);color:#ffffff}
 :host([data-pl-classic="1"]) .lbl{color:#b9c0cc}
 :host([data-pl-classic="1"]) .seg button{color:#b9c0cc}
@@ -4077,7 +4077,7 @@ class PowerLoopThemeSwitch extends HTMLElement {
  }
  _build() {
   if (!this.shadowRoot) return;
-  this.shadowRoot.innerHTML = '<style>' + THEME_SWITCH_CSS + '</style><div class="card"><span class="lbl">PowerLoop Design</span><div class="seg" role="group" aria-label="PowerLoop Design"><button type="button" data-v="theme">Standard</button><button type="button" data-v="classic">Original</button></div></div>';
+  this.shadowRoot.innerHTML = '<style>' + THEME_SWITCH_CSS + '</style><div class="card"><span class="lbl">Design</span><div class="seg" role="group" aria-label="Design"><button type="button" data-v="theme">HA-Theme</button><button type="button" data-v="classic">Klassisch</button></div></div>';
   this.shadowRoot.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { plSetClassicGlobal(b.dataset.v === 'classic'); this._sync(); }));
   this._theme();
  }
