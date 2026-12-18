@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.18
+ * PowerLoop Card v4.0.19
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.18';
+const VERSION = '4.0.19';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -845,9 +845,36 @@ _applyTheme(t, force) {
   }
   const c = mix(s, textP, 0.95); used.push(c); return c;
  };
- const pv = pick(warning);
- const grid = pick(infoRaw || primary);
- const batt = pick(infoRaw ? primary : success);
+ const sat = c => { const mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return mx <= 0 ? 0 : (mx - mn) / mx; };
+ const hsl2rgb = (h, s, l) => {
+  h = ((h % 360) + 360) % 360;
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+  return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+ };
+ const vivid = Math.max(0, Math.min(1, (((sat(primary) + sat(accent) + sat(info)) / 3) - 0.1) / 0.8));
+ const bgLum = this._relLum(bg);
+ const isLight = t === 'light' || bgLum > 0.5;
+ const sem = (hue, sMin, sMax, ld, ll) => {
+  const s = sMin + (sMax - sMin) * vivid;
+  let l = isLight ? ll : ld;
+  const step = isLight ? -0.02 : 0.02;
+  let col = [128, 128, 128];
+  for (let i = 0; i < 22; i++) {
+   const c = hsl2rgb(hue, s, Math.max(0.15, Math.min(0.85, l)));
+   col = mix(c, bg, 0.06);
+   const cl = this._relLum(col);
+   const cr = (Math.max(cl, bgLum) + 0.05) / (Math.min(cl, bgLum) + 0.05);
+   if (cr >= 4.5) break;
+   l += step;
+  }
+  return col;
+ };
+ const pv = sem(30, 0.56, 0.78, 0.64, 0.42);
+ const grid = sem(208, 0.46, 0.66, 0.64, 0.42);
+ const batt = sem(143, 0.38, 0.56, 0.60, 0.39);
+ used.push(pv, grid, batt);
  const load = pick(accent);
  const money = pick(accent);
  const ok = success;

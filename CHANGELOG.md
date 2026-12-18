@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.19 – 2026-12-18
+
+### Changed
+
+- **Fixed semantic colour families in theme mode:** PV is always an orange tone, grid always a bluish tone and battery always a green tone, regardless of the active Home Assistant theme. Tones are derived from the theme’s saturation/vividness and blended slightly with the card background, with automatic lightness adjustment to keep at least 4.5:1 contrast on light and dark surfaces – recognizable but not garish. Classic design keeps its original fixed palette.
+
 ## 4.0.18 – 2026-12-18
 
 ### Fixed
