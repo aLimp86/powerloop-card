@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.25 – 2026-12-19
+
+### Changed
+
+- **Selection pills 34 px:** visible pill height reduced from 36 px to 34 px; the invisible ::after hit zone is extended to ±5 px so the touch target stays 44 px high. Large-text mode still uses 44 px visual height.
+
 ## 4.0.24 – 2026-12-19
 
 ### Changed
