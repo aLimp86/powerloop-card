@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.27 – 2026-12-19
+
+### Fixed
+
+- **Cost-chart Y-axis label clipping:** the left chart padding in the Kostenbilanz balance chart is now measured from the actual rendered label width (`measureText`), so long values such as `1.272,9 €` keep their leading digit fully visible instead of being clipped at the canvas edge.
+
 ## 4.0.26 – 2026-12-19
 
 ### Changed

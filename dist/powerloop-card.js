@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.26
+ * PowerLoop Card v4.0.27
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.26';
+const VERSION = '4.0.27';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -1878,16 +1878,17 @@ const cs = getComputedStyle(this);
 const sec = (cs.getPropertyValue('--secondary-text-color') || '').trim() || '#8a8a8a';
 const divc = (cs.getPropertyValue('--divider-color') || '').trim() || 'rgba(128,128,128,.28)';
 const baseFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || parseFloat(cs.fontSize) || 16; const fsp = Math.max(12, Math.round(baseFs * 0.8));
-const padL = Math.max(56, Math.round(fsp * 4.3)), padR = 8, padT = Math.max(18, Math.round(fsp * 1.3)), padB = Math.max(24, Math.round(fsp * 1.8)), ph = hh - padT - padB, pw = w - padL - padR;
-if (pw < 30) return;
-let mx = 0, mn = 0;
-for (let i = 0; i < D.v.length; i++) { if (D.v[i] > mx) mx = D.v[i]; if (D.v[i] < mn) mn = D.v[i]; }
-const flat0 = mx === 0 && mn === 0, span = (mx - mn) || 1;
-const zy = flat0 ? padT + ph / 2 : padT + (mx / span) * ph;
 g.font = fsp + 'px ' + (cs.fontFamily || 'ui-sans-serif,system-ui,sans-serif');
 g.textBaseline = 'middle';
 const fmtY = v => this._f(v, Math.abs(v) >= 10 ? 1 : 2) + ' \u20ac';
+let mx = 0, mn = 0;
+for (let i = 0; i < D.v.length; i++) { if (D.v[i] > mx) mx = D.v[i]; if (D.v[i] < mn) mn = D.v[i]; }
+const flat0 = mx === 0 && mn === 0, span = (mx - mn) || 1;
 const yls = [{ v: mx }, { v: 0, dash: 1 }]; if (mn < -1e-9) yls.push({ v: mn });
+const maxLabelW = yls.reduce((m, q) => Math.max(m, g.measureText(fmtY(q.v)).width), 0);
+const padL = Math.max(56, Math.ceil(maxLabelW) + 12), padR = 8, padT = Math.max(18, Math.round(fsp * 1.3)), padB = Math.max(24, Math.round(fsp * 1.8)), ph = hh - padT - padB, pw = w - padL - padR;
+if (pw < 30) return;
+const zy = flat0 ? padT + ph / 2 : padT + (mx / span) * ph;
 let lastLy = -1e9;
 yls.forEach(q => {
  const y = flat0 && q.v === mx ? zy : (padT + (mx - q.v) / span * ph);
