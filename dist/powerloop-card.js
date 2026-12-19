@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.32
+ * PowerLoop Card v4.0.33
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.32';
+const VERSION = '4.0.33';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -741,6 +741,7 @@ button{font-family:inherit}
 /* Animated draggable segment thumb */
 .pl-seg{position:relative;isolation:isolate;touch-action:pan-y}
 .pl-seg button{z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pl-seg button.on,.pl-seg.pl-dragging,.pl-seg.pl-dragging button{touch-action:none}
 .pl-thumb{position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:999px;color:var(--pl-nav-ink);background:color-mix(in srgb,currentColor 15%,transparent);box-shadow:inset 0 0 0 1px currentColor;opacity:0;will-change:transform,width,height;transition:color .14s ease,background .14s ease,box-shadow .14s ease,opacity .16s ease}
 .pl-thumb.pl-thumb-ready{opacity:1}
 :host .seg.pl-thumb-on button.on,
@@ -758,8 +759,6 @@ button{font-family:inherit}
 :host([data-pl-classic="1"]) #tseg.pl-thumb-on button.on[data-t],
 :host([data-pl-classic="1"]) .crng.pl-thumb-on button.on{background:transparent!important;box-shadow:none!important}
 .pl-dragging{user-select:none;-webkit-user-select:none}
-.pl-dragging button{font-weight:400!important;transition:transform .16s ease!important}
-.pl-dragging button.on{transform:scale(1.06);transform-origin:center;z-index:2}
 @media (prefers-contrast: more){
  .pl-thumb{background:color-mix(in srgb,currentColor 26%,transparent);box-shadow:inset 0 0 0 1.5px currentColor}
 }
@@ -768,7 +767,6 @@ button{font-family:inherit}
 }
 @media (prefers-reduced-motion: reduce){
  .pl-thumb{transition:none!important}
- .pl-dragging button.on{transform:none!important}
 }
 @media (forced-colors: active){
  .pl-thumb{display:none!important}
@@ -891,11 +889,6 @@ const plAttachSegs = (root, host) => {
    const den = centers[i + 1] - centers[i];
    return i + (den > 0 ? Math.max(0, Math.min(1, (px - centers[i]) / den)) : 0);
   };
-  const setPreview = idx => {
-   if (!drag) return;
-   drag.btns.forEach((b, i) => b.classList.toggle('on', i === idx));
-   if (drag.btns[idx]) refreshColor(drag.btns[idx]);
-  };
   const updateDrag = ev => {
    if (!drag || !drag.active) return;
    const btns = drag.btns; if (!btns || !btns.length) return;
@@ -911,8 +904,7 @@ const plAttachSegs = (root, host) => {
    cur = { x: ga.x + (gb.x - ga.x) * t, y: ga.y + (gb.y - ga.y) * t, w: ga.w + (gb.w - ga.w) * t, h: ga.h + (gb.h - ga.h) * t };
    tgt = { x: cur.x, y: cur.y, w: cur.w, h: cur.h };
    apply(cur);
-   const ti = Math.max(0, Math.min(btns.length - 1, Math.round(f)));
-   if (ti !== drag.idx) { drag.idx = ti; setPreview(ti); }
+   drag.idx = Math.max(0, Math.min(btns.length - 1, Math.round(f)));
   };
   const onDown = ev => {
    if (suppressClick) { suppressClick = false; ctl.suppressClick = false; clearTimeout(supT); }
@@ -931,12 +923,11 @@ const plAttachSegs = (root, host) => {
     if (adx < 6 || adx <= ady) return;
     drag.active = true;
     seg.classList.add('pl-dragging');
-    try { seg.setPointerCapture(ev.pointerId); } catch (e) {}
     stopSpring();
     drag.btns = getBtns(); drag.startIdx = drag.btns.indexOf(drag.btn); drag.idx = drag.startIdx;
     if (drag.startIdx < 0) { drag = null; seg.classList.remove('pl-dragging'); return; }
     ensureThumb(); if (thumb) thumb.classList.add('pl-thumb-ready');
-    drag.btn.classList.add('on'); refreshColor(drag.btn);
+    refreshColor(drag.btn);
    }
    if (ev.cancelable) ev.preventDefault();
    updateDrag(ev);
@@ -947,7 +938,6 @@ const plAttachSegs = (root, host) => {
    if (!d.active) { drag = null; return; }
    drag = null;
    if (ev.cancelable) ev.preventDefault();
-   try { if (seg.hasPointerCapture && seg.hasPointerCapture(d.pointerId)) seg.releasePointerCapture(d.pointerId); } catch (e) {}
    seg.classList.remove('pl-dragging');
    const changed = d.idx !== d.startIdx;
    if (changed) {
@@ -956,7 +946,6 @@ const plAttachSegs = (root, host) => {
     activeIdx = d.idx;
     sync(true);
    } else {
-    d.btns.forEach((b, i) => b.classList.toggle('on', i === d.startIdx));
     activeIdx = d.startIdx;
     sync(true);
    }
@@ -966,10 +955,8 @@ const plAttachSegs = (root, host) => {
   const onCancel = ev => {
    if (!drag || ev.pointerId !== drag.pointerId) return;
    const d = drag; drag = null;
-   try { if (seg.hasPointerCapture && seg.hasPointerCapture(d.pointerId)) seg.releasePointerCapture(d.pointerId); } catch (e) {}
    seg.classList.remove('pl-dragging');
    if (!d.active) return;
-   d.btns.forEach((b, i) => b.classList.toggle('on', i === d.startIdx));
    activeIdx = d.startIdx;
    sync(true);
   };
@@ -1008,7 +995,6 @@ const plAttachSegs = (root, host) => {
   const handleMuts = muts => {
    if (drag && drag.active) {
     if (muts.some(m => m.type === 'childList')) {
-     try { if (seg.hasPointerCapture && seg.hasPointerCapture(drag.pointerId)) seg.releasePointerCapture(drag.pointerId); } catch (e) {}
      drag = null; seg.classList.remove('pl-dragging');
      ensureThumb();
      if (thumb) { thumb.classList.remove('pl-thumb-ready'); ready = false; }
@@ -1038,20 +1024,14 @@ const plAttachSegs = (root, host) => {
    try { if (ro) ro.disconnect(); } catch (e) {}
    try { if (hmo) hmo.disconnect(); } catch (e) {}
    seg.removeEventListener('pointerdown', onDown);
-   seg.removeEventListener('pointermove', onMove);
-   seg.removeEventListener('pointerup', onUp);
-   seg.removeEventListener('pointercancel', onCancel);
-   seg.removeEventListener('lostpointercapture', onCancel);
+   try { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onCancel); } catch (e) {}
    seg.removeEventListener('keydown', onKey);
    seg.removeEventListener('click', onClickCap, true);
    try { delete seg._plSegCtl; } catch (e) { seg._plSegCtl = null; }
   };
   ctl.refresh = refresh; ctl.destroy = destroy;
   seg.addEventListener('pointerdown', onDown);
-  seg.addEventListener('pointermove', onMove, { passive: false });
-  seg.addEventListener('pointerup', onUp);
-  seg.addEventListener('pointercancel', onCancel);
-  seg.addEventListener('lostpointercapture', onCancel);
+  try { window.addEventListener('pointermove', onMove, { passive: false }); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onCancel); } catch (e) {}
   seg.addEventListener('keydown', onKey);
   seg.addEventListener('click', onClickCap, true);
   ensureThumb();
@@ -4430,14 +4410,13 @@ const THEME_SWITCH_CSS = `
 @media (forced-colors: active){.seg button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important;border:1px solid Highlight}}
 .seg{position:relative;isolation:isolate;touch-action:pan-y}
 .seg button{z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.seg button.on,.seg.pl-dragging,.seg.pl-dragging button{touch-action:none}
 .pl-thumb{position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:999px;color:var(--primary-color,var(--accent-color,#8a8f98));background:color-mix(in srgb,currentColor 15%,transparent);box-shadow:inset 0 0 0 1px currentColor;opacity:0;will-change:transform,width,height;transition:color .14s ease,background .14s ease,box-shadow .14s ease,opacity .16s ease}
 .pl-thumb.pl-thumb-ready{opacity:1}
 :host .seg.pl-thumb-on button.on,
 :host([data-pl-classic="1"]) .seg.pl-thumb-on button.on,
 :host([data-pl-classic="1"][data-pl-theme="light"]) .seg.pl-thumb-on button.on{background:transparent!important;box-shadow:none!important}
-.seg.pl-dragging{user-select:none;-webkit-user-select:none}
-.seg.pl-dragging button{font-weight:400!important;transition:transform .16s ease!important}
-.seg.pl-dragging button.on{transform:scale(1.06);transform-origin:center;z-index:2}
+.pl-dragging{user-select:none;-webkit-user-select:none}
 @media (prefers-contrast: more){
  .pl-thumb{background:color-mix(in srgb,currentColor 26%,transparent);box-shadow:inset 0 0 0 1.5px currentColor}
 }
@@ -4446,7 +4425,6 @@ const THEME_SWITCH_CSS = `
 }
 @media (prefers-reduced-motion: reduce){
  .pl-thumb{transition:none!important}
- .seg.pl-dragging button.on{transform:none!important}
 }
 @media (forced-colors: active){
  .pl-thumb{display:none!important}

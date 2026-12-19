@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.33 – 2026-12-19
+
+### Fixed
+
+- **Reliable thumb dragging on touch devices:** pointer tracking now uses window-level move/up listeners instead of pointer capture, and the active pill disables browser panning (`touch-action: none`) while being dragged. This prevents iOS Safari from cancelling the gesture or leaving the thumb stuck.
+- **Only the selected target is highlighted:** during a drag, intermediate tabs/fields no longer receive the active `.on` state, colour or zoom; the source stays selected until release, then only the release target becomes active and its panel/card is shown. This removes the brief flashing of intermediate dashboards while dragging or clicking.
+
 ## 4.0.32 – 2026-12-19
 
 ### Added
