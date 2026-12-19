@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.51 – 2026-12-20
+
+### Fixed
+
+- **“Daten werden geladen …” no longer stays permanently on the Kostenbilanz chart:** `_kLive(false)` ran on every card update through `_kcLoad()` and unhid the loading label before the cached-key early return, so live sensor updates left it visible over the graph. Live updates now leave the loading state untouched (only the Live tab hides it) and the chart keeps showing its bars.
+- **Clear empty/error states and animation resilience:** empty/failed Kostenbilanz statistics show “Keine Daten verfügbar”; the details 24 h chart retries every 60 s after a failure and shows the error instead of “Daten werden geladen …”; the year comparison clears its loading skeleton on error; the consumer chart shows “Keine Daten in den letzten 24 Stunden” when history is empty or fails. The Kostenbilanz ResizeObserver restarts a running animation on real size changes instead of cancelling it.
+
 ## 4.0.50 – 2026-12-19
 
 ### Fixed
