@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.26 – 2026-12-19
+
+### Changed
+
+- **Thinner pill outline and type:** selection pills now use a 1 px inset outline instead of 1.5 px (high-contrast mode keeps 1.5 px) and a medium 500 active font weight instead of semibold 600; inactive pills stay regular 400.
+
 ## 4.0.25 – 2026-12-19
 
 ### Changed
