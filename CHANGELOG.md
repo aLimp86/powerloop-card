@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.43 – 2026-12-19
+
+### Fixed
+
+- **Visible theme card border restored:** `ha-card` now falls back to HA's standard 1px border width when `--ha-card-border-width` is not set, instead of forcing 0px. The active theme's orange card border (`--ha-card-border-color`) is therefore visible around every PowerLoop card again, matching normal Home Assistant cards.
+
 ## 4.0.42 – 2026-12-19
 
 ### Fixed
