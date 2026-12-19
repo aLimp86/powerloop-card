@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.21
+ * PowerLoop Card v4.0.22
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.21';
+const VERSION = '4.0.22';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -457,7 +457,7 @@ button{font-family:inherit}
 .ysk .skbars{display:flex;align-items:flex-end;gap:6px;height:108px;margin-top:12px}
 .ysk .skbars .sk{flex:1;border-radius:4px 4px 0 0}
 .kld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:var(--pl-fs-xs);letter-spacing:.06em;color:var(--secondary-text-color);pointer-events:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.sk::after{animation:none!important;display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.sk::after{animation:none!important;display:none}}
 @media (max-width:768px){:host(:not(.ring)){height:auto!important;min-height:0!important}:host(:not(.ring)) ha-card{height:auto!important;min-height:0!important}.cpanel{height:auto!important}.ptab,.ttab{min-height:0!important}.panels,.ptabwrap,.tcard,.yr{flex:0 0 auto!important}.pan.money{flex:0 0 auto!important}.clist{max-height:min(46vh,360px)}.ptab>.pan{padding-bottom:182px}:host([data-sec="details"]) .hdr .r,:host([data-sec="tech"]) .hdr .r{display:none}.ttlcard .r{display:none}}
 /* Selected pills: solid semantic colour with mode-appropriate on-accent text (contrast >= 4.5:1) */
 .seg button.on{color:var(--pl-on-bright);font-weight:600;background:var(--pl-pv);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.10)}
@@ -2704,19 +2704,26 @@ if (z) { if (this._sz && this._sz.length >= 3) this._sz[2] = z; else this._sz = 
 }
 if (fl) {
 const u = fl.u;
-let kop = 0;
-if (this._mfPrev === 'live') {
-if (u < 0.08) kop = 1;
-else if (u < 0.38) kop = 1 - (u - 0.08) / 0.30;
-} else if (this._mode === 'live') {
-if (u >= 0.72) kop = Math.min(1, (u - 0.72) / 0.18);
+const ease = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+const seg = (a, b) => ease((u - a) / (b - a));
+const wasLive = this._mfPrev === 'live', toLive = this._mode === 'live';
+let k5op = 0, kfdop = 0;
+if (wasLive && !toLive) {
+k5op = 1 - seg(0.02, 0.34);
+kfdop = seg(0.26, 0.58);
+if (this._mfK5 && u >= 0.36) this._mfK5 = null;
+} else if (!wasLive && toLive) {
+kfdop = 1 - seg(0.02, 0.36);
+k5op = seg(0.32, 0.74);
+if (this._mfFd && u >= 0.38) this._mfFd = null;
+} else if (!wasLive && !toLive) {
+k5op = 0;
+kfdop = u < 0.20 ? 1 - seg(0.02, 0.16) : seg(0.22, 0.44);
+} else {
+k5op = 1; kfdop = 0;
 }
-if (k5e) k5e.style.opacity = kop.toFixed(3);
-if (u >= 0.72 && this._mfK5) {
-this._mfK5 = null;
-if (this._ch) { delete this._ch['k5l']; delete this._ch['k5']; delete this._ch['k5s']; }
-this._ui();
-}
+if (k5e) k5e.style.opacity = k5op.toFixed(3);
+const fdke = this.shadowRoot.querySelector('.kc.kfd'); if (fdke) fdke.style.opacity = kfdop.toFixed(3);
 } else if (k5e && this._mode !== 'live' && (k5e.style.opacity || k5e.style.transition)) { k5e.style.opacity = ''; k5e.style.transition = ''; }
 if (!this._ap) this._ap = [];
 let acc = 0;
@@ -3189,13 +3196,15 @@ this._mfPrev = prev || this._mode;
 this._mfStatic = false;
 this._hold = true; this._holdT = Date.now();
 this._stT = Date.now(); this._stN = 0; this._stPrev = null;
-const k5el = R.querySelector('.kc.k5'); if (k5el) { k5el.style.transition = 'none'; k5el.style.opacity = this._mfPrev === 'live' ? '1' : '0'; }
+const wasLive = this._mfPrev === 'live';
+const k5el = R.querySelector('.kc.k5'); if (k5el) { k5el.style.transition = 'none'; k5el.style.opacity = wasLive ? '1' : '0'; }
+const fdk0 = R.querySelector('.kc.kfd'); if (fdk0) { fdk0.style.transition = 'none'; fdk0.style.opacity = wasLive ? '0' : '1'; }
 this._mfOld = [1, 2, 3].map(i => { const e = R.getElementById('lv' + i); return e ? e.innerHTML : ''; });
 const bb = R.getElementById('bbt'); this._mfOldB = bb ? bb.style.opacity : '';
 const q1 = R.getElementById('k5l'), q2 = R.getElementById('k5'), q3 = R.getElementById('k5s');
 this._mfK5 = q1 && q2 && q3 ? [q1.innerHTML, q2.innerHTML, q3.innerHTML] : null;
 const rwE = R.getElementById('rw'), f1 = R.getElementById('fdl'), f2 = R.getElementById('fdv');
-this._mfFd = (rwE && rwE.classList.contains('nolive') && f1 && f2) ? [f1.innerHTML, f2.innerHTML] : null;
+this._mfFd = (rwE && rwE.classList.contains('nolive') && f1 && f2) ? [f1.innerHTML, f2.innerHTML, f2.style.color || ''] : null;
 this._fl = { u: 0, dur: 1.60, from: this._ap ? this._ap.map(q => [q[0], q[1]]) : null, sw: false, vis: [1, 3, 2].map(n => { const e = this.shadowRoot.getElementById('li' + n); return !!e && !e.classList.contains('z') && !e.classList.contains('off'); }) }; this._rp = [];
 clearTimeout(this._mt);
 this._mt = setTimeout(() => { if (this._mf) { this._mfK5 = null; this._fl = null; this._flSwap(); this._flEnd(); } }, 2200);
@@ -3204,7 +3213,7 @@ _mfHold() {
 const R = this.shadowRoot; if (!R || (!this._mfOld && !this._mfK5 && !this._mfFd)) return;
 if (this._mfOld) [1, 2, 3].forEach(i => { const e = R.getElementById('lv' + i); if (e) e.innerHTML = this._mfOld[i - 1]; });
 this._k5Hold();
-if (this._mfFd) { const f1 = R.getElementById('fdl'), f2 = R.getElementById('fdv'); if (f1) f1.innerHTML = this._mfFd[0]; if (f2) f2.innerHTML = this._mfFd[1]; }
+if (this._mfFd) { const f1 = R.getElementById('fdl'), f2 = R.getElementById('fdv'); if (f1) f1.innerHTML = this._mfFd[0]; if (f2) { f2.innerHTML = this._mfFd[1]; f2.style.color = this._mfFd[2] || ''; } }
 const bb = R.getElementById('bbt'); if (bb && this._mfOldB !== undefined) bb.style.opacity = this._mfOldB;
 }
 _k5Hold() {
@@ -3215,7 +3224,8 @@ const R = this.shadowRoot; if (!R) return;
 _flSwap() {
 const R = this.shadowRoot; if (!R) return;
 if (this._ch) { [1, 2, 3].forEach(i => { delete this._ch['lv' + i]; }); delete this._ch['k5l']; delete this._ch['k5']; delete this._ch['k5s']; delete this._ch['fdl']; delete this._ch['fdv']; }
-this._mfOld = null; this._mfFd = null;
+this._mfOld = null;
+if (this._mode === 'live') this._mfK5 = null; else this._mfFd = null;
 this._ui();
 }
 _revealStatic() {
@@ -3227,8 +3237,11 @@ _flEnd() {
 this._mf = false; this._fl = null; this._mfK5 = null; clearTimeout(this._mt);
 if (this._mfStatic) this._revealStatic();
 const oR = this.shadowRoot; if (oR) oR.querySelectorAll('.ov').forEach(e => { e.style.transition = ''; });
+this._mfFd = null;
 const k5 = this.shadowRoot && this.shadowRoot.querySelector('.kc.k5');
-if (k5) { if (this._mode === 'live') { k5.style.transition = 'none'; k5.style.opacity = '1'; } else { k5.style.opacity = ''; k5.style.transition = ''; } }
+const kfd = this.shadowRoot && this.shadowRoot.querySelector('.kc.kfd');
+if (k5) { k5.style.transition = 'none'; k5.style.opacity = this._mode === 'live' ? '1' : '0'; }
+if (kfd) { kfd.style.transition = 'none'; kfd.style.opacity = this._mode === 'live' ? '0' : '1'; }
 }
 }
 /* ------------------------------------------------------------------

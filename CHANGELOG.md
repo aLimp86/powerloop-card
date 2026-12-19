@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.22 – 2026-12-19
+
+### Fixed
+
+- **Ring overlay crossfade:** reworked the transition between “Einspeisevergütung” and “Hauptverbraucher”. The fading-out overlay now keeps both its old value and its inline colour (green/red) until it is fully transparent, so the text no longer changes colour mid-fade. Both overlays are cross-faded with smooth JS-driven opacity curves without conflicting CSS transitions; the 0.5 s gap on switching back to Live is gone. Reduced-motion mode also drops transition delays immediately.
+
 ## 4.0.21 – 2026-12-18
 
 ### Changed
