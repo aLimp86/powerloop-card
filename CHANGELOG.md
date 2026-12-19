@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.35 – 2026-12-19
+
+### Added
+
+- **Graph entrance animations on selection:** selecting a tab, period, metric, year or consumer now animates the graph instead of snapping. 24-hour detail charts reveal lines and areas from left to right; the consumer history draws its SVG line with a fading area and delayed end marker; Kostenbilanz bars grow from the baseline with a subtle left-to-right wave; Jahresvergleich bars grow with a short stagger. Hover, live refreshes and resizing still redraw instantly, and all animations respect `prefers-reduced-motion`.
+
 ## 4.0.34 – 2026-12-19
 
 ### Changed

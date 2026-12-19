@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.34
+ * PowerLoop Card v4.0.35
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.34';
+const VERSION = '4.0.35';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -785,6 +785,15 @@ button{font-family:inherit}
  :host([data-pl-classic="1"]) #tseg.pl-thumb-on button.on[data-t],
  :host([data-pl-classic="1"]) .crng.pl-thumb-on button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important}
 }
+/* Selected graph animations */
+@keyframes plGLine{to{stroke-dashoffset:0}}
+@keyframes plGArea{from{opacity:0}to{opacity:1}}
+@keyframes plGBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.cplot .pl-line-in{stroke-dasharray:1;stroke-dashoffset:1;animation:plGLine .72s cubic-bezier(.22,.8,.3,1) both}
+.cplot .pl-area-in{animation:plGArea .55s ease both}
+.cplot .pl-dot-in{animation:plGArea .3s ease .45s both}
+.mb i{transform-origin:bottom}
+.ybars.pl-bars-in .mb i{animation:plGBar .55s cubic-bezier(.22,.85,.3,1) both;animation-delay:calc(var(--i,0) * 18ms)}
 `;
 const plSegReduce = () => { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } };
 const plAttachSegs = (root, host) => {
@@ -1629,6 +1638,7 @@ if (this._mode === 'day') this._cmpDay();
 }));
 R.querySelectorAll('#kseg button').forEach(b => b.addEventListener('click', () => {
 this._km = b.dataset.k;
+this._kAnimReq = this._km !== 'live';
 R.querySelectorAll('#kseg button').forEach(x => x.classList.toggle('on', x === b));
 if (this._km === 'year' && !this._Y && !this._yg) { this._yg = 1; this._year(); }
 this._ui();
@@ -1641,6 +1651,8 @@ const ptwEl = R.getElementById('ptw'); if (ptwEl) ptwEl.className = 'ptabwrap ' 
 if (this.dataset) this.dataset.tint = this._ptab;
 if (this._ptab === 'all') this._drawChart();
 this._ui();
+const chId = this._ptab === 'all' ? 'h24' : this._ptab === 'pv' ? 'h24s' : this._ptab === 'nz' ? 'h24n' : null;
+if (chId) requestAnimationFrame(() => this._areaAnimate(chId));
 }));
 R.querySelectorAll('#tseg button').forEach(b => b.addEventListener('click', () => {
 R.querySelectorAll('#tseg button').forEach(x => x.classList.toggle('on', x === b));
@@ -1649,7 +1661,7 @@ if (this.dataset) this.dataset.tint = b.dataset.t;
 }));
 if (c.year && sec === 'year') {
 R.getElementById('mp').innerHTML = MET.map(m => '<button data-m="' + m.k + '">' + m.s + '</button>').join('');
-R.querySelectorAll('#mp button').forEach(b => b.addEventListener('click', () => { this._ym = b.dataset.m; this._yui(); }));
+R.querySelectorAll('#mp button').forEach(b => b.addEventListener('click', () => { this._ym = b.dataset.m; this._yui(); this._ybAnim(); }));
 }
 if (sec === 'cons') {
 this._pro = new ResizeObserver(() => { if (this._sec === 'cons') this._consDraw(); });
@@ -2187,10 +2199,30 @@ this._kdraw();
 } catch (e) { }
 this._kcQ = null;
 }
-_kdraw() {
+_kAnimate() {
+  const D = this._kcD; if (!D || !D.v || !D.v.length) { this._kAnimReq = true; return; }
+  this._kAnimReq = false;
+  if (this._kAnimRaf) { try { cancelAnimationFrame(this._kAnimRaf); } catch (e) {} this._kAnimRaf = 0; }
+  if (plSegReduce()) { this._kdraw(1); return; }
+  const t0 = performance.now(), dur = 620;
+  const step = ts => {
+   const p = Math.min(1, Math.max(0, (ts - t0) / dur));
+   if (p < 1) { this._kdraw(p); this._kAnimRaf = requestAnimationFrame(step); }
+   else { this._kAnimRaf = 0; this._kdraw(1); }
+  };
+  this._kdraw(0);
+  this._kAnimRaf = requestAnimationFrame(step);
+ }
+ _kdraw(animP) {
 const R = this.shadowRoot; if (!R) return;
 const cv = R.getElementById('kcv'); if (!cv) return;
 const box = cv.parentElement; if (!box) return;
+const isAnimP = typeof animP === 'number';
+if (!isAnimP) {
+ if (this._kAnimRaf) { try { cancelAnimationFrame(this._kAnimRaf); } catch (e) {} this._kAnimRaf = 0; }
+ if (this._kAnimReq && this._kcD && this._kcD.v && this._kcD.v.length) { this._kAnimate(); return; }
+}
+const prog = isAnimP ? Math.max(0, Math.min(1, animP)) : 1;
 const w = Math.floor(box.clientWidth), hh = Math.floor(box.clientHeight);
 if (!w || !hh) return;
 const dpr = window.devicePixelRatio || 1;
@@ -2240,9 +2272,11 @@ let bw = Math.max(1, (pw - gap * (n - 1)) / n);
 if (bw > 44) bw = 44;
 const ox = padL + Math.max(0, (pw - (n * bw + gap * (n - 1))) / 2);
 const cOk = this._hex ? this._hex.ok : '#66bb6a', cBad = this._hex ? this._hex.bad : '#ef5350';
+const growAt = i => { if (prog >= 1) return 1; const q = Math.max(0, Math.min(1, (prog - (i / Math.max(1, n)) * 0.22) / 0.78)); return 1 - Math.pow(1 - q, 3); };
 for (let i = 0; i < n; i++) {
  const x = D.v[i]; if (!isFinite(x) || Math.abs(x) < 0.005) continue;
- const hgt = Math.max(1, Math.abs(x) / span * ph);
+ const grow = growAt(i); if (grow <= 0.001) continue;
+ const hgt = Math.max(1, Math.abs(x) / span * ph) * grow;
  const px = ox + i * (bw + gap);
  g.fillStyle = x >= 0 ? cOk : cBad;
  g.beginPath();
@@ -2251,11 +2285,14 @@ for (let i = 0; i < n; i++) {
 }
 if (this._kHover !== null && this._kHover !== undefined) {
  const hi = this._kHover, xv = D.v[hi];
- const px = ox + hi * (bw + gap), hgt = Math.max(1, Math.abs(xv) / span * ph);
- g.strokeStyle = (cs.getPropertyValue('--primary-text-color') || '').trim() || '#888';
- g.lineWidth = 1.5; g.setLineDash([]);
- const yy = xv >= 0 ? zy - hgt : zy;
- g.strokeRect(px - 1.5, yy - 1.5, bw + 3, hgt + 3);
+ const growH = growAt(hi);
+ if (growH > 0.001) {
+  const px = ox + hi * (bw + gap), hgt = Math.max(1, Math.abs(xv) / span * ph) * growH;
+  g.strokeStyle = (cs.getPropertyValue('--primary-text-color') || '').trim() || '#888';
+  g.lineWidth = 1.5; g.setLineDash([]);
+  const yy = xv >= 0 ? zy - hgt : zy;
+  g.strokeRect(px - 1.5, yy - 1.5, bw + 3, hgt + 3);
+ }
 }
 g.fillStyle = sec; g.textBaseline = 'top';
 const step = Math.max(1, Math.ceil(n / Math.max(3, Math.floor(pw / 34))));
@@ -2341,7 +2378,7 @@ if (!el._clickBound) {
   const row = e.target && e.target.closest ? e.target.closest('.crow[data-entity]') : null; if (!row) return;
   e.stopPropagation();
   const dev = row.dataset.entity; if (!dev) return;
-  if (this._selCons !== dev) { this._consHide(); this._cdata = null; this._selCons = dev; }
+  if (this._selCons !== dev) { this._consHide(); this._cdata = null; this._selCons = dev; this._consAnim = true; }
   el.querySelectorAll('.crow').forEach(r => { const on = r.dataset.entity === dev; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   this._consLoad(dev, false);
   this._consDraw();
@@ -2352,6 +2389,7 @@ if (cc && !cc._bound) {
  cc._bound = 1;
  cc.addEventListener('click', e => {
   const b = e.target && e.target.closest ? e.target.closest('button[data-r]') : null; if (!b) return;
+  this._consAnim = true;
   this._crange = b.dataset.r; this._consHide();
   cc.querySelectorAll('button[data-r]').forEach(x => x.classList.toggle('on', x === b));
   if (this._selCons) this._consLoad(this._selCons, true);
@@ -2415,7 +2453,7 @@ if (more) {
  else { more.hidden = true; more.textContent = ''; }
 }
 if (this._sec === 'cons') {
- if (!this._selCons || !top.some(x => x.entity === this._selCons)) this._selCons = top[0].entity;
+ if (!this._selCons || !top.some(x => x.entity === this._selCons)) { if (!this._selCons) this._consAnim = true; this._selCons = top[0].entity; }
  el.querySelectorAll('.crow').forEach(r => { const on = r.dataset.entity === this._selCons; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', on ? 'true' : 'false'); });
  if (this._selCons) this._consLoad(this._selCons, false);
  this._consDraw();
@@ -2442,6 +2480,13 @@ if (this._sec === 'cons') {
     const _n = id => { const st = this._h && this._h.states[id]; const v = st ? parseFloat(st.state) : NaN; return Number.isFinite(v) ? v : null; };
     const live = _n(dev);
     if (live !== null) { if (!pts.length || pts[pts.length - 1][1] !== live) pts.push([Date.now(), live]); else pts.push([Date.now(), pts[pts.length - 1][1]]); }
+    const nowP = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    let cAnim = false;
+    if (pts.length > 1) {
+      const akey = dev + '|' + (this._crange || '24h') + '|' + pts.length + '|' + pts[pts.length - 1][0];
+      if (this._consAnim) { this._consAnim = false; this._consAnimKey = akey; this._consAnimUntil = nowP + 800; cAnim = true; }
+      else if (this._consAnimUntil && nowP < this._consAnimUntil && this._consAnimKey === akey) cAnim = true;
+    }
     const rect = plot.getBoundingClientRect();
     const W = Math.round(rect.width), H = Math.round(rect.height);
     if (W < 60 || H < 40) return;
@@ -2475,10 +2520,10 @@ if (this._sec === 'cons') {
     let defs = '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + ccol + '" stop-opacity=".16"/><stop offset="1" stop-color="' + ccol + '" stop-opacity=".02"/></linearGradient>';
     let paths = '';
     if (pts.length > 1) {
-      paths += '<path d="' + d + ' L' + X(pts[pts.length - 1][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' L' + X(pts[0][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' Z" fill="url(#' + gid + ')" stroke="none"/>';
-      paths += '<path d="' + d + '" fill="none" stroke="' + ccol + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+      paths += '<path class="' + (cAnim ? 'pl-area-in' : '') + '" d="' + d + ' L' + X(pts[pts.length - 1][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' L' + X(pts[0][0]).toFixed(1) + ' ' + y0.toFixed(1) + ' Z" fill="url(#' + gid + ')" stroke="none"/>';
+      paths += '<path class="' + (cAnim ? 'pl-line-in' : '') + '" pathLength="1" d="' + d + '" fill="none" stroke="' + ccol + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
       const p = pts[pts.length - 1];
-      paths += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3.2" fill="' + ccol + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
+      paths += '<circle class="' + (cAnim ? 'pl-dot-in' : '') + '" cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="3.2" fill="' + ccol + '" stroke="var(--ha-card-background,#fff)" stroke-width="2"/>';
     } else {
       g += '<text class="cempty" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">' + T('Daten werden geladen \u2026') + '</text>';
     }
@@ -2758,7 +2803,16 @@ this._yui();
 this._yq = !!quick;
 this._yg = 0;
 }
-_yui() {
+_ybAnim() {
+  const R = this.shadowRoot, yb = R && R.getElementById('yb'); if (!yb) return;
+  if (this._ybT) clearTimeout(this._ybT);
+  yb.classList.remove('pl-bars-in');
+  if (plSegReduce()) return;
+  void yb.offsetWidth;
+  yb.classList.add('pl-bars-in');
+  this._ybT = setTimeout(() => { yb.classList.remove('pl-bars-in'); }, 1100);
+ }
+ _yui() {
 const R = this.shadowRoot, Q = this._Y; if (!Q || !R.getElementById('mp')) return;
 const k = this._ym, m = MET.find(x => x.k === k), f = (v, d) => this._f(v, d), Y = this._yy, CY = this._cy || (Y - 1), Q0 = Q[k];
 const yrs = Object.keys(Q.pv.yr).map(Number).filter(z => z < Y).sort();
@@ -2767,7 +2821,7 @@ const q = { m1: Z.m, m2: Q0.m2, ytd: Q0.ytd, ytdL: Z.ytd, remL: Z.rem }, fac = q
 q.tot1 = q.ytdL + q.remL; q.exp = q.ytd + q.remL * fac;
 const cyp = R.getElementById('cyp');
 cyp.innerHTML = yrs.map(z => '<button data-y="' + z + '"' + (z === CY ? ' class="on"' : '') + ' title="' + (Q.pv.yr[z].first > 0 ? T('Daten erst ab Monat') + ' ' + (Q.pv.yr[z].first + 1) : T('vollst\u00e4ndig')) + '">' + z + '</button>').join('');
-cyp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { this._cy = +b.dataset.y; this._yui(); }));
+cyp.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { this._cy = +b.dataset.y; this._yui(); this._ybAnim(); }));
 R.querySelectorAll('#mp button').forEach(b => b.classList.toggle('on', b.dataset.m === k));
 const yrEl = R.querySelector('.yr'); if (yrEl) yrEl.className = 'yr ' + k;
 if (this.dataset) this.dataset.tint = k;
@@ -2793,7 +2847,7 @@ for (let i = 0; i < 12; i++) {
  tPrev += v1; tCur += has ? v2 : 0;
  const desc = mn[i] + ': ' + CY + ' ' + f(v1, 0) + ' kWh' + (has ? ', ' + Y + ' ' + f(v2, 0) + ' kWh' : ', ' + Y + ' ' + T('noch keine Daten'));
  const tip = has ? (Y + ': ' + f(v2, 0) + ' kWh · ' + CY + ': ' + f(v1, 0) + ' kWh') : (Y + ': ' + T('noch keine Daten') + ' · ' + CY + ': ' + f(v1, 0) + ' kWh');
- b += '<div class="mg' + (i === mo ? ' cur' : '') + '" role="img" tabindex="0" aria-label="' + desc + '" data-tip="' + tip + '"><div class="mb"><i class="p" style="height:' + (v1 > 0 ? Math.max(3, a) : 0) + '%"></i><i class="c" style="background:' + m.c + ';height:' + (has && v2 > 0 ? Math.max(3, c) : 0) + '%"></i></div><span>' + lab[i] + '</span></div>';
+ b += '<div class="mg' + (i === mo ? ' cur' : '') + '" style="--i:' + i + '" role="img" tabindex="0" aria-label="' + desc + '" data-tip="' + tip + '"><div class="mb"><i class="p" style="height:' + (v1 > 0 ? Math.max(3, a) : 0) + '%"></i><i class="c" style="background:' + m.c + ';height:' + (has && v2 > 0 ? Math.max(3, c) : 0) + '%"></i></div><span>' + lab[i] + '</span></div>';
  trs += '<tr><td>' + mn[i] + '</td><td>' + f(v1, 0) + ' kWh</td><td>' + (has ? f(v2, 0) + ' kWh' : '\u2013') + '</td></tr>';
 }
 const ybEl = R.getElementById('yb');
@@ -3261,9 +3315,33 @@ if (!id || !this._hc) return [];
 const now = Date.now(), t0 = now - 24 * 3600e3;
 return (this._hc[id] || []).map(p => [+new Date(p.start), p.mean || 0]).filter(p => p[0] >= t0 - 1800e3);
 }
-_area(cvId, data, title, names) {
+_areaAnimate(cvId) {
+  const R = this.shadowRoot; if (!R) return;
+  const cv = R.getElementById(cvId); if (!cv) return;
+  const box = cv.parentElement; if (!box) return;
+  const args = box._plAreaArgs; if (!args) return;
+  const A = this._areaA || (this._areaA = {});
+  if (A[cvId] && A[cvId].raf) { try { cancelAnimationFrame(A[cvId].raf); } catch (e) {} }
+  A[cvId] = null;
+  const rb = box.getBoundingClientRect();
+  if (plSegReduce() || rb.width < 80 || rb.height < 60) { this._area(cvId, args.data, args.title, args.names, 1); return; }
+  const t0 = performance.now(), dur = 620;
+  const step = ts => {
+   const p = Math.min(1, Math.max(0, (ts - t0) / dur));
+   const e = 1 - Math.pow(1 - p, 3);
+   this._area(cvId, args.data, args.title, args.names, e);
+   if (p < 1) A[cvId] = { raf: requestAnimationFrame(step) };
+   else { A[cvId] = null; this._area(cvId, args.data, args.title, args.names, 1); }
+  };
+  A[cvId] = { raf: requestAnimationFrame(step) };
+ }
+_area(cvId, data, title, names, animP) {
  const R = this.shadowRoot, cv = R && R.getElementById(cvId); if (!cv) return;
  const box = cv.parentElement;
+ const isAnimFrame = typeof animP === 'number';
+ const prog = isAnimFrame ? Math.max(0, Math.min(1, animP)) : 1;
+ if (!isAnimFrame && this._areaA && this._areaA[cvId] && this._areaA[cvId].raf) { try { cancelAnimationFrame(this._areaA[cvId].raf); } catch (e) {} this._areaA[cvId] = null; }
+ box._plAreaArgs = { data: data, title: title, names: names };
  let ov = box.querySelector('.chov'), tip = box.querySelector('.chtip'), msg = box.querySelector('.chmsg');
  if (!ov) { ov = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ov.setAttribute('class', 'chov'); ov.setAttribute('aria-hidden', 'true'); box.appendChild(ov); }
  if (!tip) { tip = document.createElement('div'); tip.className = 'chtip'; tip.setAttribute('role', 'status'); tip.setAttribute('aria-live', 'polite'); box.appendChild(tip); }
@@ -3334,6 +3412,8 @@ _area(cvId, data, title, names) {
   ctx.textAlign = al; ctx.fillText(q[1], x, H - B + 4);
   lastTx = al === 'right' ? x : x + (al === 'left' ? fsp * 2 : fsp * 1.2);
  });
+  ctx.save();
+  if (prog < 1) { ctx.beginPath(); ctx.rect(L, 0, Math.max(0.01, w * prog), H); ctx.clip(); }
   data.forEach((s, si) => {
   const pts = s.pts, col = s.col.join(','), di = si % 3;
   const trace = () => {
@@ -3360,6 +3440,7 @@ _area(cvId, data, title, names) {
   else if (di === 1) { ctx.beginPath(); ctx.arc(X(lp[0]), Y(lp[1]), 2.8, 0, 6.2832); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
   else { const x0 = X(lp[0]), y0 = Y(lp[1]); ctx.beginPath(); ctx.moveTo(x0, y0 - 3.6); ctx.lineTo(x0 + 3.6, y0); ctx.lineTo(x0, y0 + 3.6); ctx.lineTo(x0 - 3.6, y0); ctx.closePath(); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
  });
+  ctx.restore();
  const nm = (names || []).map(x => T(x));
  const parts = data.map((s, i) => {
   const pts = s.pts; let hi = pts[0], lo = pts[0];
