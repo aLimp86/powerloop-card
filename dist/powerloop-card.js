@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.37
+ * PowerLoop Card v4.0.38
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.37';
+const VERSION = '4.0.38';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -3769,11 +3769,34 @@ const THEME_SWITCH_CSS = `
 class PowerLoopThemeSwitch extends HTMLElement {
  constructor() { super(); try { this.attachShadow({ mode: 'open' }); } catch (e) {} }
  connectedCallback() {
-  this._onSwitch = () => { this._sync(); };
+  this._onSwitch = () => { this._sync(); this._surface(); };
   try { window.addEventListener('powerloop-theme-change', this._onSwitch); window.addEventListener('storage', this._onSwitch); } catch (e) {}
   this._build();
+  this._surface();
+  clearTimeout(this._scTo); this._scTo = setTimeout(() => { this._scTo = 0; this._surface(); }, 300);
+  clearTimeout(this._scTo2); this._scTo2 = setTimeout(() => { this._scTo2 = 0; this._surface(); }, 900);
  }
- disconnectedCallback() { try { window.removeEventListener('powerloop-theme-change', this._onSwitch); window.removeEventListener('storage', this._onSwitch); } catch (e) {} try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} }
+ disconnectedCallback() { try { window.removeEventListener('powerloop-theme-change', this._onSwitch); window.removeEventListener('storage', this._onSwitch); } catch (e) {} clearTimeout(this._scTo); clearTimeout(this._scTo2); this._scTo = this._scTo2 = 0; try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} }
+ _surface() {
+  try {
+   const want = { 'POWERLOOP-CARD': 1, 'POWERLOOP-DETAILS-CARD': 1, 'POWERLOOP-MONEY-CARD': 1, 'POWERLOOP-YEAR-CARD': 1, 'POWERLOOP-TECH-CARD': 1, 'POWERLOOP-CONSUMER-CARD': 1 };
+   const peers = [];
+   const walk = root => {
+    let list; try { list = root.querySelectorAll('*'); } catch (e) { return; }
+    for (const el of list) {
+     if (el !== this && want[el.tagName]) { peers.push(el); if (peers.length >= 12) return; }
+     if (el.shadowRoot) { walk(el.shadowRoot); if (peers.length >= 12) return; }
+    }
+   };
+   walk(document);
+   if (!peers.length) return;
+   for (const prop of ['--ha-card-box-shadow', '--ha-card-background', '--ha-card-border-color', '--ha-card-border-width', '--ha-card-border-radius']) {
+    let v = '';
+    for (const p of peers) { v = getComputedStyle(p).getPropertyValue(prop).trim(); if (v) break; }
+    if (v && this.style.getPropertyValue(prop).trim() !== v) this.style.setProperty(prop, v);
+   }
+  } catch (e) {}
+ }
  setConfig(c) { this._c = c || {}; }
  getCardSize() { return 1; }
  set hass(h) { this._h = h; this._theme(); }

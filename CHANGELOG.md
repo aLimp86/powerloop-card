@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.38 – 2026-12-19
+
+### Fixed
+
+- **Design switch card matches the other cards:** the theme switch now adopts the card-surface variables (`--ha-card-box-shadow`, background, border, radius) from the other PowerLoop cards on the dashboard. This fixes the case where a theme/extension injects a custom card shadow override into the PowerLoop cards but not into the design-switch element, leaving it with a darker/outlined fallback surface.
+
 ## 4.0.37 – 2026-12-19
 
 ### Changed
