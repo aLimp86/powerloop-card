@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.24 – 2026-12-19
+
+### Changed
+
+- **Slimmer selection pills:** segmented-control pills are now 36 px high visually instead of 44 px (including the design switch card), while the tappable area remains 44 px high via an invisible ::after hit zone. Large-text mode keeps 44 px visual height. More compact look, HIG touch-target compliant.
+
 ## 4.0.23 – 2026-12-19
 
 ### Changed
