@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.31 – 2026-12-19
+
+### Changed
+
+- **Solid data-series lines in all 24-hour charts:** removed the index-based dash/dot strokes from the shared area chart, so Photovoltaik, Netz, Batterie, PV-Strings, Netzbezug/Einspeisung and Batterieleistung are all drawn as solid lines. Dashed guide lines (zero baseline, hover crosshair) remain only where they serve as a reference.
+- **Clearly separated PV string colours:** String 1/2/3 now use distinctly spaced, contrast-checked warm tones derived from the PV hue anchor (gold, orange, rose-coral) instead of near-identical yellow/orange picks, so overlapping strings stay distinguishable by colour as well as by their legend markers. End-point and hover markers now use the same square/circle/diamond shapes as the legend.
+
 ## 4.0.30 – 2026-12-19
 
 ### Changed

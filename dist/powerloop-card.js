@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.30
+ * PowerLoop Card v4.0.31
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.30';
+const VERSION = '4.0.31';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -889,9 +889,23 @@ _applyTheme(t, force) {
  const ok = success;
  const bad = error;
  const cons = disabled;
- const s1 = pick(warning);
- const s2 = pick(accent);
- const s3 = pick(primary);
+ const strCol = (hue, s0) => {
+  let l = isLight ? 0.5 : 0.65;
+  const step = isLight ? -0.02 : 0.02;
+  let col = [128, 128, 128];
+  for (let i = 0; i < 22; i++) {
+   const c = hsl2rgb(hue, s0, Math.max(0.16, Math.min(0.84, l)));
+   col = mix(c, bg, 0.06);
+   const cl = this._relLum(col);
+   const cr = (Math.max(cl, bgLum) + 0.05) / (Math.min(cl, bgLum) + 0.05);
+   if (cr >= 4.5) break;
+   l += step;
+  }
+  return col;
+ };
+ const s1 = strCol(hPv + 26, 0.66);
+ const s2 = strCol(hPv, 0.80);
+ const s3 = strCol(hPv - 40, 0.62);
  const nav = primary;
  const setVar = (n, c) => { try { this.style.setProperty('--pl-' + n, toHex(c)); } catch (e) {} };
  setVar('pv', pv); setVar('pv-line', pv); setVar('pv-viv', pv); setVar('pv-ink', pv);
@@ -3005,8 +3019,7 @@ _area(cvId, data, title, names) {
   ctx.textAlign = al; ctx.fillText(q[1], x, H - B + 4);
   lastTx = al === 'right' ? x : x + (al === 'left' ? fsp * 2 : fsp * 1.2);
  });
- const DASH = [[], [fsp * .7, fsp * .45], [fsp * .22, fsp * .32]];
- data.forEach((s, si) => {
+  data.forEach((s, si) => {
   const pts = s.pts, col = s.col.join(','), di = si % 3;
   const trace = () => {
    ctx.beginPath();
@@ -3026,10 +3039,10 @@ _area(cvId, data, title, names) {
   ctx.fillStyle = gr; ctx.fill();
   trace();
   ctx.strokeStyle = 'rgba(' + col + ',.95)'; ctx.lineWidth = 2;
-  ctx.setLineDash(DASH[di]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.stroke();
   const lp = pts[pts.length - 1];
-  if (di === 0) { ctx.beginPath(); ctx.arc(X(lp[0]), Y(lp[1]), 2.8, 0, 6.2832); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
-  else if (di === 1) { ctx.fillStyle = 'rgb(' + col + ')'; ctx.fillRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); }
+  if (di === 0) { ctx.fillStyle = 'rgb(' + col + ')'; ctx.fillRect(X(lp[0]) - 2.8, Y(lp[1]) - 2.8, 5.6, 5.6); }
+  else if (di === 1) { ctx.beginPath(); ctx.arc(X(lp[0]), Y(lp[1]), 2.8, 0, 6.2832); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
   else { const x0 = X(lp[0]), y0 = Y(lp[1]); ctx.beginPath(); ctx.moveTo(x0, y0 - 3.6); ctx.lineTo(x0 + 3.6, y0); ctx.lineTo(x0, y0 + 3.6); ctx.lineTo(x0 - 3.6, y0); ctx.closePath(); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill(); }
  });
  const nm = (names || []).map(x => T(x));
@@ -3093,8 +3106,8 @@ _areaShow(cvId, t) {
  let g = '<line x1="' + px.toFixed(1) + '" y1="' + P.Tp + '" x2="' + px.toFixed(1) + '" y2="' + (P.Tp + P.h) + '" stroke="rgba(128,128,128,.65)" stroke-width="1" stroke-dasharray="3 3"/>';
  rows.forEach(r => {
   const x = P.X(t), y = P.Y(r.v), c = r.col.join(','), di = r.si % 3, sw = 'var(--ha-card-background,#fff)';
-  if (di === 0) g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="rgb(' + c + ')" stroke="' + sw + '" stroke-width="2"/>';
-  else if (di === 1) g += '<rect x="' + (x - 3.5).toFixed(1) + '" y="' + (y - 3.5).toFixed(1) + '" width="7" height="7" fill="rgb(' + c + ')" stroke="' + sw + '" stroke-width="1.5"/>';
+  if (di === 0) g += '<rect x="' + (x - 3.5).toFixed(1) + '" y="' + (y - 3.5).toFixed(1) + '" width="7" height="7" fill="rgb(' + c + ')" stroke="' + sw + '" stroke-width="1.5"/>';
+  else if (di === 1) g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="rgb(' + c + ')" stroke="' + sw + '" stroke-width="2"/>';
   else g += '<path d="M' + x.toFixed(1) + ' ' + (y - 4.5).toFixed(1) + ' L' + (x + 4.5).toFixed(1) + ' ' + y.toFixed(1) + ' L' + x.toFixed(1) + ' ' + (y + 4.5).toFixed(1) + ' L' + (x - 4.5).toFixed(1) + ' ' + y.toFixed(1) + ' Z" fill="rgb(' + c + ')" stroke="' + sw + '" stroke-width="1.5"/>';
  });
  P.ov.setAttribute('viewBox', '0 0 ' + P.W + ' ' + P.H);
