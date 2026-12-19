@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.27
+ * PowerLoop Card v4.0.28
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.27';
+const VERSION = '4.0.28';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -626,14 +626,14 @@ button{font-family:inherit}
 /* Consumer card redesign: top 5 list without scrolling + focused usage chart */
 :host([data-sec="cons"]) .cpanel{display:flex;flex-direction:column;gap:0;height:auto!important;min-height:0;min-width:0;flex:1 1 auto}
 :host([data-sec="cons"]) .clist{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;min-height:0;max-height:none!important;overflow:visible!important;padding:0;margin:6px 0 0;min-width:0}
-:host([data-sec="cons"]) .clist .crow{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:6px 10px 6px 8px;margin:0;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--primary-text-color);font:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:manipulation;transition:background .18s ease,border-color .18s ease;flex:0 0 auto}
+:host([data-sec="cons"]) .clist .crow{box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:6px 10px 6px 8px;margin:0;border-radius:15px;border:1px solid transparent;background:transparent;color:var(--primary-text-color);font:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:manipulation;transition:background .18s ease,border-color .18s ease,box-shadow .2s ease,color .18s ease;flex:0 0 auto}
 :host([data-sec="cons"]) .clist .crow:hover{background:color-mix(in srgb, var(--pl-cons) 5%, transparent);border-color:color-mix(in srgb, var(--pl-cons) 12%, transparent)}
-:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(--pl-cons) 7%, transparent);border-color:color-mix(in srgb, var(--pl-cons) 20%, transparent)}
-:host([data-sec="cons"]) .clist .crow.sel:hover{background:color-mix(in srgb, var(--pl-cons) 9%, transparent)}
+:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(--pl-nav) 10%, transparent);border-color:color-mix(in srgb, var(--pl-nav) 42%, transparent);box-shadow:0 0 12px -5px color-mix(in srgb, var(--pl-nav) 60%, transparent),inset 0 0 12px -6px color-mix(in srgb, var(--pl-nav) 40%, transparent)}
+:host([data-sec="cons"]) .clist .crow.sel:hover{background:color-mix(in srgb, var(--pl-nav) 13%, transparent)}
 :host([data-sec="cons"]) .clist .crow:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px}
 :host([data-sec="cons"]) .clist .crow .cico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--pl-cons) 10%, transparent);color:var(--secondary-text-color);transition:background .18s ease,color .18s ease}
 :host([data-sec="cons"]) .clist .crow .cico svg{width:19px;height:19px;display:block}
-:host([data-sec="cons"]) .clist .crow.sel .cico{background:color-mix(in srgb, var(--pl-cons) 20%, transparent);color:var(--secondary-text-color);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-cons) 22%, transparent)}
+:host([data-sec="cons"]) .clist .crow.sel .cico{background:color-mix(in srgb, var(--pl-nav) 18%, transparent);color:var(--pl-nav);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pl-nav) 30%, transparent)}
 :host([data-sec="cons"]) .clist .crow .cmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
 :host([data-sec="cons"]) .clist .crow .crow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
 :host([data-sec="cons"]) .clist .crow .l{flex:1 1 auto;min-width:0;font-size:var(--pl-fs-md);font-weight:500;letter-spacing:0;color:var(--primary-text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -642,6 +642,8 @@ button{font-family:inherit}
 :host([data-sec="cons"]) .clist .crow .v small{margin:0;font-size:var(--pl-fs-xs);font-weight:400;color:var(--secondary-text-color)}
 :host([data-sec="cons"]) .clist .crow .cb{position:relative;left:auto;right:auto;bottom:auto;display:block;width:100%;height:4px;border-radius:999px;background:color-mix(in srgb, var(--secondary-text-color) 12%, transparent);overflow:hidden}
 :host([data-sec="cons"]) .clist .crow .cb b{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--secondary-text-color),color-mix(in srgb, var(--secondary-text-color) 40%, transparent));transition:width .35s ease}
+:host([data-sec="cons"]) .clist .crow.sel .cb b{background:linear-gradient(90deg,var(--pl-nav),color-mix(in srgb, var(--pl-nav) 45%, transparent))}
+@media (prefers-contrast: more){:host([data-sec="cons"]) .clist .crow.sel{background:color-mix(in srgb, var(--pl-nav) 16%, transparent);border-color:color-mix(in srgb, var(--pl-nav) 75%, transparent)}}
 :host([data-sec="cons"]) .cmore{margin:6px 10px 0;font-size:var(--pl-fs-xs);color:var(--secondary-text-color);letter-spacing:.01em}
 :host([data-sec="cons"]) .cmore[hidden]{display:none}
 :host([data-sec="cons"]) .cempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:auto;min-height:150px;margin-top:8px;padding:18px 14px;border-radius:16px;border:1px dashed color-mix(in srgb, var(--pl-cons) 20%, transparent);background:color-mix(in srgb, var(--pl-cons) 3.5%, transparent);color:var(--secondary-text-color);font-size:var(--pl-fs-sm);text-align:center}

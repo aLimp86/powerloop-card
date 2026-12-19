@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.28 – 2026-12-19
+
+### Changed
+
+- **Consumer selection highlight:** the selected consumer row now uses the theme navigation/primary colour for tint, border, icon, share bar and a subtle inner/outer glow instead of the dim neutral consumer tone, making it clearly stand out from the other rows. Classic mode uses its neutral white/black highlight automatically.
+
 ## 4.0.27 – 2026-12-19
 
 ### Fixed
