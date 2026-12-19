@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.30 – 2026-12-19
+
+### Changed
+
+- **Modern prior-year bars in Jahresvergleich:** replaced the diagonal hatching of previous-year bars and the legend swatch with a soft tonal gradient and subtle 1 px outline in the active metric colour. Current-year bars remain solid for clear contrast in light and dark themes (high-contrast mode strengthens the outline).
+- **Consumer history chart matches the selected consumer:** the chart line, area fill, current-point marker, crosshair and plot surface now use the same theme navigation/primary colour as the highlighted consumer row. Classic mode automatically keeps the neutral white/black accent.
+
 ## 4.0.29 – 2026-12-19
 
 ### Fixed
