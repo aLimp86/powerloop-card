@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.0.47 – 2026-12-19
+
+### Fixed
+
+- **Year comparison no longer reloads in a loop:** with a localStorage cache older than 10 minutes, the scheduled background refresh read the same stale cache entry again and rescheduled itself every 1.2 seconds. The stale entry is now removed before the refresh request, so it fetches fresh data once and stops.
+
+### Changed
+
+- **Year comparison updates in place:** switching the category or comparison year no longer rebuilds the whole chart DOM or replays the bar entrance animation. Only changed bar heights, colours, labels, tooltip texts and summary/legend/table contents are written; unchanged markup is skipped. The now-unused `pl-bars-in` / `plGBar` animation code was removed.
+
 ## 4.0.46 – 2026-12-19
 
 ### Changed
