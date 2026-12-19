@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.50 – 2026-12-19
+
+### Fixed
+
+- **Kostenbilanz chart animation restored and smoothed:** live state updates during an animation called `_kcLoad()` on the same cached hour, which redrew the chart and cancelled the running bar animation. Cached loads now leave a running animation alone, and clicking the already active range no longer replays it. The bars now grow over a 1.2 s ease-in-out animation while axes and labels come from a cached static layer, with no text/layout redraw per frame; reduced motion and hidden tabs show the chart instantly.
+
 ## 4.0.49 – 2026-12-19
 
 ### Changed
