@@ -1,10 +1,16 @@
 # Changelog
 
+## 4.0.46 – 2026-12-19
+
+### Changed
+
+- **Colorloop frame removed:** the separate conic-gradient outline around the ring card (`hero::after` / `--ring-grad`) was removed. When `bg_spiral` is enabled, only the soft coloured background tint and inner glow show inside the card; the visible border, radius and shadow always come from the active Home Assistant theme. Dead ring-gradient code was removed.
+
 ## 4.0.44 – 2026-12-19
 
 ### Changed
 
-- **Ring card follows the theme shape:** the ring hero, frame and spiral layers now inherit their border radius directly from `ha-card` (`.cnt`/`.hero` use `border-radius: inherit`), so the ring always matches the active theme card shape instead of a fixed 24px fallback.
+- **Ring card follows the theme shape:** the ring frame, hero and spiral layers now use the same theme radius chain as `ha-card` (`--ha-card-border-radius` → `--lumina-card-radius` → `--ha-border-radius-lg` → 12px) instead of a fixed 24px fallback, so the coloured background stays inside the rounded theme card shape.
 - **Background spiral is opt-in:** “Farbspirale im Hintergrund” (`bg_spiral`) now defaults to off when the option is not set – the card then uses the plain theme surface and frame. Only with `bg_spiral: true` are the coloured spiral background, ring outline and glow shown, overlaying the theme frame.
 
 ## 4.0.43 – 2026-12-19
