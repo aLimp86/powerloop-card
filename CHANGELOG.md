@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.40 – 2026-12-19
+
+### Changed
+
+- **Classic theme removed:** the classic design is gone completely – the global design-switch card (`powerloop-theme-switch`), the saved classic preference (`powerloop_classic_design`), the per-card `classic_layout` option, all classic styles and the classic colour branch were removed. PowerLoop cards now always follow the active Home Assistant theme.
+- **Ring background spiral kept as a card option:** the former classic background setting is now **“Farbspirale im Hintergrund”** (`bg_spiral`, enabled by default). It tints the ring card background with the theme-derived PV/battery/grid spiral and can be switched off in the editor.
+- **Dead code cleanup:** removed CSS custom properties, rules, translations and editor fields left behind by the classic design, plus the theme-switch registration.
+
 ## 4.0.39 – 2026-12-19
 
 ### Fixed
