@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.37 – 2026-12-19
+
+### Changed
+
+- **Cards follow the Home Assistant theme surface:** PowerLoop no longer paints its own opaque card background, section/category tint gradients, custom border/shadow or ring background-glow layer in HA-Theme mode. The standard `ha-card` now provides background, border, radius and shadow from the active theme (so transparent/glass themes show through). The design-switch card uses `ha-card` as well.
+- **Classic mode keeps its original surfaces:** with "Klassisch" active, the fixed classic card backgrounds, borders, shadows and ring tint layer remain unchanged. Obsolete duplicate normal-mode surface rules were removed.
+
 ## 4.0.36 – 2026-12-19
 
 ### Changed
