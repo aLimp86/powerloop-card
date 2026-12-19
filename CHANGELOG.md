@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.44 – 2026-12-19
+
+### Changed
+
+- **Ring card follows the theme shape:** the ring hero, frame and spiral layers now inherit their border radius directly from `ha-card` (`.cnt`/`.hero` use `border-radius: inherit`), so the ring always matches the active theme card shape instead of a fixed 24px fallback.
+- **Background spiral is opt-in:** “Farbspirale im Hintergrund” (`bg_spiral`) now defaults to off when the option is not set – the card then uses the plain theme surface and frame. Only with `bg_spiral: true` are the coloured spiral background, ring outline and glow shown, overlaying the theme frame.
+
 ## 4.0.43 – 2026-12-19
 
 ### Fixed
