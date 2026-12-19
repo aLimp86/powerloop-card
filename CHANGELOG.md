@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.23 – 2026-12-19
+
+### Changed
+
+- **Design switch pill styling:** the `HA-THEME` button now uses the same active-pill style as the other PowerLoop navigation pills – primary colour directly for text, 15 %/46 % tint and border in light themes (16 %/50 % dark), 11 px horizontal padding, normal weight inactive / 600 active. Classic mode keeps its neutral black/white/grey styling.
+
 ## 4.0.22 – 2026-12-19
 
 ### Fixed

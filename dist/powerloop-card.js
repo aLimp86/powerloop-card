@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.22
+ * PowerLoop Card v4.0.23
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.22';
+const VERSION = '4.0.23';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -4050,10 +4050,11 @@ const THEME_SWITCH_CSS = `
 .card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-sizing:border-box;min-height:58px;padding:6px 10px 6px 16px;border-radius:var(--ha-card-border-radius,18px);background:var(--ha-card-background,var(--card-background-color,#1f2027));border:var(--ha-card-border-width,1px) solid var(--ha-card-border-color,var(--divider-color,rgba(128,128,128,.3)));box-shadow:0 10px 30px rgba(0,0,0,.20);color:var(--primary-text-color)}
 .lbl{font-size:max(12px,.75rem);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap}
 .seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.22);margin-left:auto}
-.seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:999px;font-size:max(12px,.75rem);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .2s,color .2s,box-shadow .2s}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 11px;border-radius:999px;font-size:max(12px,.75rem);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary-text-color);white-space:nowrap;touch-action:manipulation;transition:background .22s,color .22s,box-shadow .22s}
 .seg button:hover{color:var(--primary-text-color)}
 .seg button:focus-visible{outline:2px solid var(--primary-color,var(--accent-color,#8a8f98));outline-offset:2px}
-.seg button.on{color:color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 55%, var(--primary-text-color,#14151a));background:color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 50%, transparent)}
+.seg button.on{color:var(--primary-color,var(--accent-color,#8a8f98));font-weight:600;background:color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 16%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 50%, transparent)}
+:host([data-pl-theme="light"]) .seg button.on{background:color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 15%, transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--primary-color,var(--accent-color,#8a8f98)) 46%, transparent)}
 :host([data-pl-classic="1"]) .card{background:#1f2027;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.20);color:#ffffff}
 :host([data-pl-classic="1"]) .lbl{color:#b9c0cc}
 :host([data-pl-classic="1"]) .seg button{color:#b9c0cc}
