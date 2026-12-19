@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.32 – 2026-12-19
+
+### Added
+
+- **Animated draggable pill thumb for segmented switches:** every segmented pill control (period, details tabs, year metric/year, cost period, plant tabs, consumer range and design switch) now has a sliding thumb with spring animation to the active field. The thumb uses the active label colour as its 1 px ring with a subtle tint.
+- **Touch/pen drag with stretch and snap:** on touch and pen the active thumb can be dragged; it follows the finger, morphs to the neighbour field width, highlights and slightly zooms the target once past the halfway point, and snaps to the chosen field on release. Mouse interaction stays click-only.
+- **Keyboard and motion support:** Arrow keys (plus Home/End) move selection and focus; `prefers-reduced-motion` disables spring, zoom and colour transitions so changes snap immediately. Thumb colours adapt to HA theme, classic mode and high-contrast mode; forced-colors falls back to native Highlight styling.
+
 ## 4.0.31 – 2026-12-19
 
 ### Changed

@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.31
+ * PowerLoop Card v4.0.32
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.31';
+const VERSION = '4.0.32';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -738,7 +738,333 @@ button{font-family:inherit}
 /* Optional category-following background layer (classic ring background) */
 :host(.ring[data-pl-ringbg="0"]) .hero::before{display:none!important}
 :host(.ring[data-pl-ringbg="0"]) .hero{--ring-glow:transparent!important}
+/* Animated draggable segment thumb */
+.pl-seg{position:relative;isolation:isolate;touch-action:pan-y}
+.pl-seg button{z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pl-thumb{position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:999px;color:var(--pl-nav-ink);background:color-mix(in srgb,currentColor 15%,transparent);box-shadow:inset 0 0 0 1px currentColor;opacity:0;will-change:transform,width,height;transition:color .14s ease,background .14s ease,box-shadow .14s ease,opacity .16s ease}
+.pl-thumb.pl-thumb-ready{opacity:1}
+:host .seg.pl-thumb-on button.on,
+:host .seg.pl-thumb-on button.on:hover,
+:host #mp.pl-thumb-on button.on[data-m],
+:host #pseg.pl-thumb-on button.on[data-p],
+:host #kseg.pl-thumb-on button.on,
+:host #kseg.pl-thumb-on button.on:hover,
+:host #tseg.pl-thumb-on button.on[data-t],
+:host .crng.pl-thumb-on button.on,
+:host([data-pl-classic="1"]) .seg.pl-thumb-on button.on,
+:host([data-pl-classic="1"]) #mp.pl-thumb-on button.on[data-m],
+:host([data-pl-classic="1"]) #pseg.pl-thumb-on button.on[data-p],
+:host([data-pl-classic="1"]) #kseg.pl-thumb-on button.on,
+:host([data-pl-classic="1"]) #tseg.pl-thumb-on button.on[data-t],
+:host([data-pl-classic="1"]) .crng.pl-thumb-on button.on{background:transparent!important;box-shadow:none!important}
+.pl-dragging{user-select:none;-webkit-user-select:none}
+.pl-dragging button{font-weight:400!important;transition:transform .16s ease!important}
+.pl-dragging button.on{transform:scale(1.06);transform-origin:center;z-index:2}
+@media (prefers-contrast: more){
+ .pl-thumb{background:color-mix(in srgb,currentColor 26%,transparent);box-shadow:inset 0 0 0 1.5px currentColor}
+}
+@media (prefers-reduced-transparency: reduce){
+ .pl-thumb{background:color-mix(in srgb,currentColor 18%,var(--ha-card-background,var(--card-background-color,#fff)))}
+}
+@media (prefers-reduced-motion: reduce){
+ .pl-thumb{transition:none!important}
+ .pl-dragging button.on{transform:none!important}
+}
+@media (forced-colors: active){
+ .pl-thumb{display:none!important}
+ :host .seg.pl-thumb-on button.on,
+ :host .seg.pl-thumb-on button.on:hover,
+ :host #mp.pl-thumb-on button.on[data-m],
+ :host #pseg.pl-thumb-on button.on[data-p],
+ :host #kseg.pl-thumb-on button.on,
+ :host #kseg.pl-thumb-on button.on:hover,
+ :host #tseg.pl-thumb-on button.on[data-t],
+ :host .crng.pl-thumb-on button.on,
+ :host([data-pl-classic="1"]) .seg.pl-thumb-on button.on,
+ :host([data-pl-classic="1"]) #mp.pl-thumb-on button.on[data-m],
+ :host([data-pl-classic="1"]) #pseg.pl-thumb-on button.on[data-p],
+ :host([data-pl-classic="1"]) #kseg.pl-thumb-on button.on,
+ :host([data-pl-classic="1"]) #tseg.pl-thumb-on button.on[data-t],
+ :host([data-pl-classic="1"]) .crng.pl-thumb-on button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important}
+}
 `;
+const plSegReduce = () => { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } };
+const plAttachSegs = (root, host) => {
+ const list = [];
+ const attach = seg => {
+  if (seg._plSegCtl) { list.push(seg._plSegCtl); return seg._plSegCtl; }
+  const ctl = {}; seg._plSegCtl = ctl; ctl.seg = seg; list.push(ctl);
+  seg.classList.add('pl-seg');
+  let thumb = null, cur = null, tgt = null, raf = 0, lastT = 0, ready = false, activeIdx = -1, drag = null, suppressClick = false, supT = 0;
+  let vel = { x: 0, y: 0, w: 0, h: 0 };
+  let mo = null, ro = null, hmo = null;
+  const getBtns = () => Array.from(seg.children).filter(el => el.tagName === 'BUTTON');
+  const activeBtn = () => getBtns().find(b => b.classList.contains('on')) || null;
+  const apply = g => {
+   if (!thumb) return;
+   thumb.style.transform = 'translate3d(' + g.x.toFixed(2) + 'px,' + g.y.toFixed(2) + 'px,0)';
+   thumb.style.width = Math.max(0, g.w).toFixed(2) + 'px';
+   thumb.style.height = Math.max(0, g.h).toFixed(2) + 'px';
+  };
+  const ensureThumb = () => {
+   let t = Array.from(seg.children).find(el => el.classList.contains('pl-thumb')) || null;
+   if (!t) {
+    t = document.createElement('span'); t.className = 'pl-thumb'; t.setAttribute('aria-hidden', 'true');
+    seg.insertBefore(t, seg.firstChild);
+   }
+   if (thumb !== t) {
+    thumb = t;
+    if (cur) apply(cur);
+    if (ready) thumb.classList.add('pl-thumb-ready');
+   }
+   return thumb;
+  };
+  const geomOf = b => {
+   if (!b || !b.isConnected) return null;
+   const w = b.offsetWidth, h = b.offsetHeight;
+   if (!w || !h) return null;
+   return { x: b.offsetLeft, y: b.offsetTop, w: w, h: h };
+  };
+  const sameG = (a, b) => !!a && !!b && Math.abs(a.x - b.x) < 0.25 && Math.abs(a.y - b.y) < 0.25 && Math.abs(a.w - b.w) < 0.25 && Math.abs(a.h - b.h) < 0.25;
+  const stopSpring = () => { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; };
+  const snap = g => {
+   if (!g) return;
+   stopSpring(); cur = { x: g.x, y: g.y, w: g.w, h: g.h }; tgt = { x: g.x, y: g.y, w: g.w, h: g.h };
+   ensureThumb(); apply(cur);
+   if (thumb) thumb.classList.add('pl-thumb-ready');
+   ready = true;
+  };
+  const step = ts => {
+   if (!cur || !tgt) { raf = 0; return; }
+   const dt = Math.min(0.032, lastT ? (ts - lastT) / 1000 : 0.016); lastT = ts;
+   const k = 520, c = 32; let settled = true;
+   ['x', 'y', 'w', 'h'].forEach(p => {
+    const a = k * (tgt[p] - cur[p]) - c * vel[p];
+    vel[p] += a * dt; cur[p] += vel[p] * dt;
+    if (Math.abs(tgt[p] - cur[p]) > 0.18 || Math.abs(vel[p]) > 1.5) settled = false;
+    else { cur[p] = tgt[p]; vel[p] = 0; }
+   });
+   apply(cur);
+   if (settled) { raf = 0; lastT = 0; } else raf = requestAnimationFrame(step);
+  };
+  const springTo = g => {
+   if (!g) return;
+   ensureThumb();
+   if (plSegReduce() || !cur) { snap(g); return; }
+   if (raf && sameG(tgt, g)) return;
+   if (!raf && sameG(cur, g)) { tgt = { x: g.x, y: g.y, w: g.w, h: g.h }; return; }
+   tgt = { x: g.x, y: g.y, w: g.w, h: g.h };
+   vel = { x: 0, y: 0, w: 0, h: 0 }; lastT = 0;
+   if (!raf) raf = requestAnimationFrame(step);
+  };
+  const readColor = b => {
+   if (!b) return '';
+   const prev = b.style.transition;
+   b.style.transition = 'none';
+   let col = '';
+   try { col = getComputedStyle(b).color || ''; } catch (e) {}
+   b.style.transition = prev;
+   return col;
+  };
+  const refreshColor = b => {
+   ensureThumb(); if (!thumb) return;
+   const act = b || activeBtn(); if (!act) return;
+   const col = readColor(act); if (col) thumb.style.color = col;
+  };
+  const sync = (animate, opts) => {
+   const btns = getBtns(); const act = btns.find(b => b.classList.contains('on')) || null;
+   if (!act) { activeIdx = -1; if (thumb) thumb.classList.remove('pl-thumb-ready'); ready = false; return; }
+   const g = geomOf(act); if (!g) return;
+   ensureThumb(); activeIdx = btns.indexOf(act); refreshColor(act);
+   if (!thumb) return;
+   if (!ready || !cur || (opts && opts.snap)) snap(g);
+   else if (animate) { if (plSegReduce()) snap(g); else springTo(g); }
+   else if (!raf && !sameG(cur, g)) snap(g);
+   thumb.classList.add('pl-thumb-ready'); ready = true;
+  };
+  const mapLogical = (px, btns) => {
+   const centers = btns.map(b => b.offsetLeft + b.offsetWidth / 2);
+   const n = centers.length; if (!n) return 0;
+   if (n === 1 || px <= centers[0]) return 0;
+   if (px >= centers[n - 1]) return n - 1;
+   let i = 0; while (i < n - 2 && px > centers[i + 1]) i++;
+   const den = centers[i + 1] - centers[i];
+   return i + (den > 0 ? Math.max(0, Math.min(1, (px - centers[i]) / den)) : 0);
+  };
+  const setPreview = idx => {
+   if (!drag) return;
+   drag.btns.forEach((b, i) => b.classList.toggle('on', i === idx));
+   if (drag.btns[idx]) refreshColor(drag.btns[idx]);
+  };
+  const updateDrag = ev => {
+   if (!drag || !drag.active) return;
+   const btns = drag.btns; if (!btns || !btns.length) return;
+   const centers = btns.map(b => b.offsetLeft + b.offsetWidth / 2);
+   const s = Math.max(0, Math.min(btns.length - 1, drag.startIdx));
+   const logical = centers[s] + (ev.clientX - drag.x0);
+   const f = mapLogical(logical, btns);
+   const lo = Math.max(0, Math.min(btns.length - 1, Math.floor(f)));
+   const hi = Math.min(btns.length - 1, lo + 1);
+   const t = Math.max(0, Math.min(1, f - lo));
+   const ga = geomOf(btns[lo]) || geomOf(drag.btn), gb = geomOf(btns[hi]) || ga;
+   if (!ga || !gb) return;
+   cur = { x: ga.x + (gb.x - ga.x) * t, y: ga.y + (gb.y - ga.y) * t, w: ga.w + (gb.w - ga.w) * t, h: ga.h + (gb.h - ga.h) * t };
+   tgt = { x: cur.x, y: cur.y, w: cur.w, h: cur.h };
+   apply(cur);
+   const ti = Math.max(0, Math.min(btns.length - 1, Math.round(f)));
+   if (ti !== drag.idx) { drag.idx = ti; setPreview(ti); }
+  };
+  const onDown = ev => {
+   if (suppressClick) { suppressClick = false; ctl.suppressClick = false; clearTimeout(supT); }
+   if (ev.pointerType === 'mouse' || ev.isPrimary === false) return;
+   if (drag) return;
+   const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+   if (!btn || btn.parentElement !== seg || !btn.classList.contains('on')) return;
+   const btns = getBtns(); const idx = btns.indexOf(btn); if (idx < 0) return;
+   drag = { pointerId: ev.pointerId, x0: ev.clientX, y0: ev.clientY, btn: btn, startIdx: idx, idx: idx, btns: btns, active: false };
+  };
+  const onMove = ev => {
+   if (!drag || ev.pointerId !== drag.pointerId) return;
+   const dx = ev.clientX - drag.x0, dy = ev.clientY - drag.y0, adx = Math.abs(dx), ady = Math.abs(dy);
+   if (!drag.active) {
+    if (ady > 8 && ady >= adx) { drag = null; return; }
+    if (adx < 6 || adx <= ady) return;
+    drag.active = true;
+    seg.classList.add('pl-dragging');
+    try { seg.setPointerCapture(ev.pointerId); } catch (e) {}
+    stopSpring();
+    drag.btns = getBtns(); drag.startIdx = drag.btns.indexOf(drag.btn); drag.idx = drag.startIdx;
+    if (drag.startIdx < 0) { drag = null; seg.classList.remove('pl-dragging'); return; }
+    ensureThumb(); if (thumb) thumb.classList.add('pl-thumb-ready');
+    drag.btn.classList.add('on'); refreshColor(drag.btn);
+   }
+   if (ev.cancelable) ev.preventDefault();
+   updateDrag(ev);
+  };
+  const onUp = ev => {
+   if (!drag || ev.pointerId !== drag.pointerId) return;
+   const d = drag;
+   if (!d.active) { drag = null; return; }
+   drag = null;
+   if (ev.cancelable) ev.preventDefault();
+   try { if (seg.hasPointerCapture && seg.hasPointerCapture(d.pointerId)) seg.releasePointerCapture(d.pointerId); } catch (e) {}
+   seg.classList.remove('pl-dragging');
+   const changed = d.idx !== d.startIdx;
+   if (changed) {
+    const target = d.btns[d.idx];
+    if (target && target.isConnected) target.click();
+    activeIdx = d.idx;
+    sync(true);
+   } else {
+    d.btns.forEach((b, i) => b.classList.toggle('on', i === d.startIdx));
+    activeIdx = d.startIdx;
+    sync(true);
+   }
+   suppressClick = true; ctl.suppressClick = true;
+   clearTimeout(supT); supT = setTimeout(() => { suppressClick = false; ctl.suppressClick = false; }, 400);
+  };
+  const onCancel = ev => {
+   if (!drag || ev.pointerId !== drag.pointerId) return;
+   const d = drag; drag = null;
+   try { if (seg.hasPointerCapture && seg.hasPointerCapture(d.pointerId)) seg.releasePointerCapture(d.pointerId); } catch (e) {}
+   seg.classList.remove('pl-dragging');
+   if (!d.active) return;
+   d.btns.forEach((b, i) => b.classList.toggle('on', i === d.startIdx));
+   activeIdx = d.startIdx;
+   sync(true);
+  };
+  const onClickCap = ev => {
+   if (!suppressClick) return;
+   suppressClick = false; ctl.suppressClick = false; clearTimeout(supT);
+   ev.preventDefault(); ev.stopPropagation();
+   if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+  };
+  const onKey = ev => {
+   const k = ev.key;
+   if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown' && k !== 'Home' && k !== 'End') return;
+   const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+   if (!btn || btn.parentElement !== seg) return;
+   if (drag && drag.active) return;
+   const btns = getBtns(); const n = btns.length; const curI = btns.indexOf(btn);
+   if (n < 2 || curI < 0) return;
+   let ni = curI;
+   if (k === 'ArrowLeft' || k === 'ArrowUp') ni = (curI - 1 + n) % n;
+   else if (k === 'ArrowRight' || k === 'ArrowDown') ni = (curI + 1) % n;
+   else if (k === 'Home') ni = 0;
+   else if (k === 'End') ni = n - 1;
+   ev.preventDefault(); ev.stopPropagation();
+   if (ni === curI) return;
+   const target = btns[ni]; const idx = ni;
+   try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} }
+   target.click();
+   requestAnimationFrame(() => {
+    const now = getBtns(); const curB = now[idx];
+    if (!curB) return;
+    let ae = null; try { ae = curB.getRootNode().activeElement; } catch (e) {}
+    if (ae !== curB) { try { curB.focus({ preventScroll: true }); } catch (e2) {} }
+   });
+  };
+  const refresh = () => { try { refreshColor(); } catch (e) {} };
+  const handleMuts = muts => {
+   if (drag && drag.active) {
+    if (muts.some(m => m.type === 'childList')) {
+     try { if (seg.hasPointerCapture && seg.hasPointerCapture(drag.pointerId)) seg.releasePointerCapture(drag.pointerId); } catch (e) {}
+     drag = null; seg.classList.remove('pl-dragging');
+     ensureThumb();
+     if (thumb) { thumb.classList.remove('pl-thumb-ready'); ready = false; }
+     activeIdx = -1; sync(false, { snap: true });
+    }
+    return;
+   }
+   let child = false, rel = false;
+   for (const m of muts) {
+    if (m.type === 'childList') { child = true; rel = true; }
+    else if (m.type === 'attributes' && m.target !== seg && m.target !== thumb) rel = true;
+   }
+   if (!rel && seg.querySelector('.pl-thumb')) return;
+   ensureThumb();
+   const btns = getBtns(); const act = btns.find(b => b.classList.contains('on')) || null;
+   if (!act) { activeIdx = -1; if (thumb) thumb.classList.remove('pl-thumb-ready'); ready = false; return; }
+   const idx = btns.indexOf(act);
+   if (child) {
+    if (raf) { activeIdx = idx; refreshColor(act); return; }
+    if (idx !== activeIdx || !ready) sync(true);
+    else sync(false);
+   } else if (idx !== activeIdx || !ready) sync(true);
+  };
+  const destroy = () => {
+   stopSpring(); clearTimeout(supT);
+   try { if (mo) mo.disconnect(); } catch (e) {}
+   try { if (ro) ro.disconnect(); } catch (e) {}
+   try { if (hmo) hmo.disconnect(); } catch (e) {}
+   seg.removeEventListener('pointerdown', onDown);
+   seg.removeEventListener('pointermove', onMove);
+   seg.removeEventListener('pointerup', onUp);
+   seg.removeEventListener('pointercancel', onCancel);
+   seg.removeEventListener('lostpointercapture', onCancel);
+   seg.removeEventListener('keydown', onKey);
+   seg.removeEventListener('click', onClickCap, true);
+   try { delete seg._plSegCtl; } catch (e) { seg._plSegCtl = null; }
+  };
+  ctl.refresh = refresh; ctl.destroy = destroy;
+  seg.addEventListener('pointerdown', onDown);
+  seg.addEventListener('pointermove', onMove, { passive: false });
+  seg.addEventListener('pointerup', onUp);
+  seg.addEventListener('pointercancel', onCancel);
+  seg.addEventListener('lostpointercapture', onCancel);
+  seg.addEventListener('keydown', onKey);
+  seg.addEventListener('click', onClickCap, true);
+  ensureThumb();
+  sync(false, { snap: true });
+  seg.classList.add('pl-thumb-on');
+  try { mo = new MutationObserver(handleMuts); mo.observe(seg, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  try { ro = new ResizeObserver(() => { if (drag && drag.active) return; if (seg.getBoundingClientRect().width) sync(false); }); ro.observe(seg); } catch (e) {}
+  if (host) { try { hmo = new MutationObserver(() => { refreshColor(); }); hmo.observe(host, { attributes: true, attributeFilter: ['data-pl-theme', 'data-pl-classic'] }); } catch (e) {} }
+  return ctl;
+ };
+ root.querySelectorAll('.seg, .crng').forEach(el => { try { attach(el); } catch (e) {} });
+ return { list: list, refresh: () => { list.forEach(c => { try { c.refresh(); } catch (e) {} }); }, destroy: () => { list.forEach(c => { try { c.destroy(); } catch (e) {} }); } };
+};
 class PowerLoopCard extends HTMLElement {
 setConfig(c) {
 c = c || {};
@@ -820,6 +1146,7 @@ _applyTheme(t, force) {
   this._dc = null; this._rcKey = null;
   if (!this._srcInit) this._srcInit = true;
   if (this._built && (prev !== t || !wasClassic || force || chg)) this._redraw();
+  try { if (this._plSegs) this._plSegs.refresh(); } catch (e) {}
   return;
  }
  const opt = n => this._lumColor(cs.getPropertyValue(n));
@@ -927,6 +1254,7 @@ _applyTheme(t, force) {
  this._dc = null; this._rcKey = null;
  if (!this._srcInit) this._srcInit = true;
  if (this._built && (prev !== t || wasClassic || (force && chg))) this._redraw();
+ try { if (this._plSegs) this._plSegs.refresh(); } catch (e) {}
 }
 
 _redraw() {
@@ -1057,8 +1385,8 @@ return {};
 static getConfigElement() { return document.createElement('powerloop-card-editor'); }
 getConfigElement() { return document.createElement('powerloop-card-editor'); }
 getCardSize() { const s = this._sec || 'ring'; return s === 'details' ? 12 : 10; }
-connectedCallback() { this._reducedSetup(); this._initThemeWatch(); this._initGlobalTheme(); this._autoTheme(true); this._obsAria(); this._fitMobile(); if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) this._reObserve(); this._watchSeen(); }
-disconnectedCallback() { try { if (this._plGEv) { window.removeEventListener('powerloop-theme-change', this._plGEv); window.removeEventListener('storage', this._plGSt); } } catch (e) {} try { if (this._yTipDoc) { document.removeEventListener('pointerdown', this._yTipDoc, true); this._yTipDoc = null; } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._mt); if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} }
+connectedCallback() { this._reducedSetup(); this._initThemeWatch(); this._initGlobalTheme(); this._autoTheme(true); this._obsAria(); this._fitMobile(); if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) { this._reObserve(); this._plSegAttach(); } this._watchSeen(); }
+disconnectedCallback() { try { if (this._plGEv) { window.removeEventListener('powerloop-theme-change', this._plGEv); window.removeEventListener('storage', this._plGSt); } } catch (e) {} try { if (this._yTipDoc) { document.removeEventListener('pointerdown', this._yTipDoc, true); this._yTipDoc = null; } } catch (e) {} try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._mt); if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} }
 _autoMini() {
 if (this._autoTried || !this._h || !this._c) return;
 if (this._c._auto !== true) return;
@@ -1401,10 +1729,12 @@ this._drawChart(); this._drawStrings(); this._drawGrid(); this._drawBatt();
 }
 this._watchSeen();
 if (sec === 'ring' && c.year && !this._Y && this._seen && !this._yerr) { clearTimeout(this._yt); this._yt = setTimeout(() => { this._yt = 0; if (this._h && this._c && !this._Y && !this._yerr) this._year(true); }, 1200); }
+this._plSegAttach();
 this._ch = {};
 if (sec === 'year' && !this._Y) this._ySkeleton();
 if (this._d) this._ui();
 }
+_plSegAttach() { try { if (this._plSegs && this._plSegs.destroy) this._plSegs.destroy(); this._plSegs = plAttachSegs(this.shadowRoot, this); } catch (e) {} }
 _read() {
 const c = this._c, n = e => { if (typeof e === 'number') return e; const s = e && this._h.states[e]; const v = s ? parseFloat(s.state) : NaN; return isNaN(v) ? 0 : v; };
 const d = c.day || (this._dmd || {}), m = c.month || (this._dmm || {});
@@ -4098,6 +4428,32 @@ const THEME_SWITCH_CSS = `
 :host([data-pl-classic="1"][data-pl-theme="light"]) .seg button.on{color:#000000;background:rgba(0,0,0,.08);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
 @media (prefers-contrast: more){:host([data-pl-classic="1"]) .seg button.on{background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.72)}:host([data-pl-classic="1"][data-pl-theme="light"]) .seg button.on{background:rgba(0,0,0,.14);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.66)}}
 @media (forced-colors: active){.seg button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important;border:1px solid Highlight}}
+.seg{position:relative;isolation:isolate;touch-action:pan-y}
+.seg button{z-index:1;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pl-thumb{position:absolute;left:0;top:0;z-index:0;pointer-events:none;box-sizing:border-box;border-radius:999px;color:var(--primary-color,var(--accent-color,#8a8f98));background:color-mix(in srgb,currentColor 15%,transparent);box-shadow:inset 0 0 0 1px currentColor;opacity:0;will-change:transform,width,height;transition:color .14s ease,background .14s ease,box-shadow .14s ease,opacity .16s ease}
+.pl-thumb.pl-thumb-ready{opacity:1}
+:host .seg.pl-thumb-on button.on,
+:host([data-pl-classic="1"]) .seg.pl-thumb-on button.on,
+:host([data-pl-classic="1"][data-pl-theme="light"]) .seg.pl-thumb-on button.on{background:transparent!important;box-shadow:none!important}
+.seg.pl-dragging{user-select:none;-webkit-user-select:none}
+.seg.pl-dragging button{font-weight:400!important;transition:transform .16s ease!important}
+.seg.pl-dragging button.on{transform:scale(1.06);transform-origin:center;z-index:2}
+@media (prefers-contrast: more){
+ .pl-thumb{background:color-mix(in srgb,currentColor 26%,transparent);box-shadow:inset 0 0 0 1.5px currentColor}
+}
+@media (prefers-reduced-transparency: reduce){
+ .pl-thumb{background:color-mix(in srgb,currentColor 18%,var(--ha-card-background,var(--card-background-color,#fff)))}
+}
+@media (prefers-reduced-motion: reduce){
+ .pl-thumb{transition:none!important}
+ .seg.pl-dragging button.on{transform:none!important}
+}
+@media (forced-colors: active){
+ .pl-thumb{display:none!important}
+ :host .seg.pl-thumb-on button.on,
+ :host([data-pl-classic="1"]) .seg.pl-thumb-on button.on,
+ :host([data-pl-classic="1"][data-pl-theme="light"]) .seg.pl-thumb-on button.on{background:Highlight!important;color:HighlightText!important;box-shadow:none!important}
+}
 `;
 class PowerLoopThemeSwitch extends HTMLElement {
  constructor() { super(); try { this.attachShadow({ mode: 'open' }); } catch (e) {} }
@@ -4106,7 +4462,7 @@ class PowerLoopThemeSwitch extends HTMLElement {
   try { window.addEventListener('powerloop-theme-change', this._onSwitch); window.addEventListener('storage', this._onSwitch); } catch (e) {}
   this._build();
  }
- disconnectedCallback() { try { window.removeEventListener('powerloop-theme-change', this._onSwitch); window.removeEventListener('storage', this._onSwitch); } catch (e) {} }
+ disconnectedCallback() { try { window.removeEventListener('powerloop-theme-change', this._onSwitch); window.removeEventListener('storage', this._onSwitch); } catch (e) {} try { if (this._plSegs && this._plSegs.destroy) { this._plSegs.destroy(); this._plSegs = null; } } catch (e) {} }
  setConfig(c) { this._c = c || {}; }
  getCardSize() { return 1; }
  set hass(h) { this._h = h; this._theme(); }
@@ -4128,6 +4484,7 @@ class PowerLoopThemeSwitch extends HTMLElement {
   this.shadowRoot.innerHTML = '<style>' + THEME_SWITCH_CSS + '</style><div class="card"><span class="lbl">Design</span><div class="seg" role="group" aria-label="Design"><button type="button" data-v="theme">HA-Theme</button><button type="button" data-v="classic">Klassisch</button></div></div>';
   this.shadowRoot.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { plSetClassicGlobal(b.dataset.v === 'classic'); this._sync(); }));
   this._theme();
+  try { if (this._plSegs && this._plSegs.destroy) this._plSegs.destroy(); this._plSegs = plAttachSegs(this.shadowRoot, this); } catch (e) {}
  }
  _sync() {
   if (!this.shadowRoot) return;
@@ -4136,6 +4493,7 @@ class PowerLoopThemeSwitch extends HTMLElement {
   const b1 = this.shadowRoot.querySelector('[data-v="theme"]'), b2 = this.shadowRoot.querySelector('[data-v="classic"]');
   if (b1) { b1.classList.toggle('on', !on); b1.setAttribute('aria-pressed', String(!on)); }
   if (b2) { b2.classList.toggle('on', on); b2.setAttribute('aria-pressed', String(on)); }
+  try { if (this._plSegs) this._plSegs.refresh(); } catch (e) {}
  }
 }
 if (!customElements.get('powerloop-theme-switch')) customElements.define('powerloop-theme-switch', PowerLoopThemeSwitch);
