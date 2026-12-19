@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.39 – 2026-12-19
+
+### Fixed
+
+- **No unstyled card flash on page reload:** `ha-card` now receives an immediate theme-based card surface (Lumina card variables when present, otherwise standard HA `--ha-card-*` variables) on first paint. Cards appear rounded with the theme background/glass effect right away instead of showing a square white outline until the theme injects its card CSS.
+
 ## 4.0.38 – 2026-12-19
 
 ### Fixed
