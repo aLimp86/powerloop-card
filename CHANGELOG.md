@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.41 – 2026-12-19
+
+### Fixed
+
+- **Energy-dashboard device import uses the configured power sensors:** “Aus Energie-Dashboard übernehmen” now takes each device's `stat_rate` power sensor directly from the Energy dashboard configuration instead of guessing it through the device registry. Devices without a registry link (e.g. Netzwerktechnik) are now imported, and devices sharing a device ID (e.g. LWZ Heizen/Warmwasser/Kühlung) get their own power sensors instead of all picking the same compressor sensor. The registry lookup stays as fallback for older Energy dashboard configs without `stat_rate`.
+- **Device power values respect sensor units:** consumer list, top-consumer display and history charts normalize `kW`/`MW`/`mW` device power sensors to watts, so mixed-unit devices sort, sum and plot correctly.
+
 ## 4.0.40 – 2026-12-19
 
 ### Changed
