@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.0.28
+ * PowerLoop Card v4.0.29
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.0.28';
+const VERSION = '4.0.29';
 
 let LANG = 'de';
 const PL_GLOBAL_KEY = 'powerloop_classic_design';
@@ -166,11 +166,11 @@ ha-card{background:none;border:none;box-shadow:none;border-radius:var(--ha-card-
 .yax{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-bottom:var(--pl-ymonth);min-width:58px;font-size:var(--pl-fs-xs);line-height:1;color:var(--secondary-text-color);font-variant-numeric:tabular-nums;white-space:nowrap}
 .yax .sk{width:38px;height:10px}.mg{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
 .mg[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%) translateY(4px);background:rgba(24,24,28,.94);color:#f2f2f4;font-size:var(--pl-fs-xs);font-weight:500;letter-spacing:0;line-height:1.35;padding:6px 10px;border-radius:9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,transform .12s;z-index:6;box-shadow:0 8px 20px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12)}
-.mg[data-tip]:hover::after,.mg[data-tip]:focus::after{opacity:1;transform:translateX(-50%)}
+.mg[data-tip]:focus::after,.mg[data-tip].tipon::after{opacity:1;transform:translateX(-50%)}
 .mg:first-child[data-tip]::after{left:0;transform:translateY(4px)}
-.mg:first-child[data-tip]:hover::after,.mg:first-child[data-tip]:focus::after{transform:none}
+.mg:first-child[data-tip]:focus::after,.mg:first-child[data-tip].tipon::after{transform:none}
 .mg:last-child[data-tip]::after{left:auto;right:0;transform:translateY(4px)}
-.mg:last-child[data-tip]:hover::after,.mg:last-child[data-tip]:focus::after{transform:none}.mb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.mb i{display:block;flex:1;max-width:14px;border-radius:4px 4px 0 0;transition:height .8s ease;height:0}.mb i.p{background:rgba(128,150,190,.5)}.mg span{margin-top:6px;font-size:var(--pl-fs-sm);color:var(--secondary-text-color)}.mg.cur span{color:var(--primary-text-color);font-weight:700}.mg:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px;border-radius:4px}.ylg b.swp{background-color:rgba(128,128,128,.10);background-image:repeating-linear-gradient(135deg,var(--pl-bar) 0 2px,transparent 2px 4.5px);box-shadow:inset 0 0 0 1px var(--pl-bar)}.ylg .yunit{margin-left:auto;font-variant-numeric:tabular-nums}
+.mg:last-child[data-tip]:focus::after,.mg:last-child[data-tip].tipon::after{transform:none}@media (hover:hover) and (pointer:fine){.mg[data-tip]:hover::after{opacity:1;transform:translateX(-50%)}.mg:first-child[data-tip]:hover::after,.mg:last-child[data-tip]:hover::after{transform:none}}.mb{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.mb i{display:block;flex:1;max-width:14px;border-radius:4px 4px 0 0;transition:height .8s ease;height:0}.mb i.p{background:rgba(128,150,190,.5)}.mg span{margin-top:6px;font-size:var(--pl-fs-sm);color:var(--secondary-text-color)}.mg.cur span{color:var(--primary-text-color);font-weight:700}.mg:focus-visible{outline:2px solid var(--pl-focus);outline-offset:2px;border-radius:4px}.ylg b.swp{background-color:rgba(128,128,128,.10);background-image:repeating-linear-gradient(135deg,var(--pl-bar) 0 2px,transparent 2px 4.5px);box-shadow:inset 0 0 0 1px var(--pl-bar)}.ylg .yunit{margin-left:auto;font-variant-numeric:tabular-nums}
 .ylg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:var(--pl-fs-sm);letter-spacing:.02em;color:var(--secondary-text-color)}.ylg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .yr{border-radius:24px;padding:8px 19px 10px;border:1px solid transparent;transition:background .3s ease,border-color .3s ease}
 .yr.pv{background:linear-gradient(160deg,color-mix(in srgb, var(--pl-pv-viv) 13%, transparent),color-mix(in srgb, var(--pl-pv-viv) 3%, transparent));border-color:color-mix(in srgb, var(--pl-pv-viv) 24%, transparent)}
@@ -1043,7 +1043,7 @@ static getConfigElement() { return document.createElement('powerloop-card-editor
 getConfigElement() { return document.createElement('powerloop-card-editor'); }
 getCardSize() { const s = this._sec || 'ring'; return s === 'details' ? 12 : 10; }
 connectedCallback() { this._reducedSetup(); this._initThemeWatch(); this._initGlobalTheme(); this._autoTheme(true); this._obsAria(); this._fitMobile(); if (this._invalid) return; if ((this._sec || 'ring') === 'ring') this._start(); if (this._built) this._reObserve(); this._watchSeen(); }
-disconnectedCallback() { try { if (this._plGEv) { window.removeEventListener('powerloop-theme-change', this._plGEv); window.removeEventListener('storage', this._plGSt); } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._mt); if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} }
+disconnectedCallback() { try { if (this._plGEv) { window.removeEventListener('powerloop-theme-change', this._plGEv); window.removeEventListener('storage', this._plGSt); } } catch (e) {} try { if (this._yTipDoc) { document.removeEventListener('pointerdown', this._yTipDoc, true); this._yTipDoc = null; } } catch (e) {} this._run = false; cancelAnimationFrame(this._raf); clearTimeout(this._yt); clearTimeout(this._mt); if (this._vo) { try { this._vo.disconnect(); } catch (e) {} this._vo = null; } if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); if (this._cro) this._cro.disconnect(); if (this._kro) this._kro.disconnect(); if (this._pro) this._pro.disconnect(); try { if (this._ariaObs) { this._ariaObs.disconnect(); this._ariaObs = null; } } catch (e) {} try { if (this._thMo) { this._thMo.disconnect(); this._thMo = null; } this._thW = false; if (this._thMq && this._thMc) { if (this._thMq.removeEventListener) this._thMq.removeEventListener('change', this._thMc); else if (this._thMq.removeListener) this._thMq.removeListener(this._thMc); } if (this._vc) document.removeEventListener('visibilitychange', this._vc); } catch (e) {} try { this._fitRestore(); } catch (e) {} }
 _autoMini() {
 if (this._autoTried || !this._h || !this._c) return;
 if (this._c._auto !== true) return;
@@ -2468,7 +2468,17 @@ for (let i = 0; i < 12; i++) {
 }
 const ybEl = R.getElementById('yb');
 const yaxEl = R.getElementById('yax'); if (yaxEl) yaxEl.innerHTML = '<span>' + f(mx, 0) + '</span><span>' + f(mx / 2, 0) + '</span><span>0 kWh</span>';
-if (ybEl) { ybEl.removeAttribute('aria-busy'); ybEl.setAttribute('role', 'group'); ybEl.setAttribute('aria-label', T(m.n) + ': ' + T('Monatsvergleich') + ' ' + CY + ' ' + T('und') + ' ' + Y + ', ' + T('Skala 0 bis') + ' ' + f(mx, 0) + ' kWh'); ybEl.innerHTML = b; }
+if (ybEl) { ybEl.removeAttribute('aria-busy'); ybEl.setAttribute('role', 'group'); ybEl.setAttribute('aria-label', T(m.n) + ': ' + T('Monatsvergleich') + ' ' + CY + ' ' + T('und') + ' ' + Y + ', ' + T('Skala 0 bis') + ' ' + f(mx, 0) + ' kWh'); ybEl.innerHTML = b;
+if (this._yTipIdx != null) { const ab = ybEl.querySelectorAll('.mg[data-tip]')[this._yTipIdx]; if (ab) ab.classList.add('tipon'); else this._yTipIdx = null; }
+if (!ybEl._plTipBound) {
+ ybEl._plTipBound = true;
+ ybEl.addEventListener('pointerdown', e => { const bar = e.target && e.target.closest ? e.target.closest('.mg[data-tip]') : null; if (!bar) return; const bars = Array.from(ybEl.querySelectorAll('.mg[data-tip]')); const idx = bars.indexOf(bar); ybEl.querySelectorAll('.mg.tipon').forEach(x => { if (x !== bar) x.classList.remove('tipon'); }); bar.classList.add('tipon'); this._yTipIdx = idx; });
+}
+if (!this._yTipDoc) {
+ this._yTipDoc = ev => { try { const r = this.shadowRoot; if (!r) return; const path = ev.composedPath ? ev.composedPath() : []; const hit = path.some(n => n && n.classList && n.classList.contains && n.classList.contains('mg')); if (!hit) { r.querySelectorAll('#yb .mg.tipon').forEach(x => x.classList.remove('tipon')); this._yTipIdx = null; } } catch (e) {} };
+ document.addEventListener('pointerdown', this._yTipDoc, true);
+}
+}
 R.getElementById('ylg').innerHTML = '<span><b class="swp"></b>' + CY + ' \u00b7 ' + f(tPrev, 0) + ' kWh</span><span><b style="background:' + m.c + '"></b>' + Y + ' \u00b7 ' + f(tCur, 0) + ' kWh</span><span class="yunit">' + T('Skala') + ' 0\u2013' + f(mx, 0) + ' kWh</span>';
 const tb = R.getElementById('ybtb');
 if (tb) tb.innerHTML = '<table><caption>' + T(m.n) + ', ' + T('Monatswerte in kWh') + '</caption><thead><tr><th>' + T('Monat') + '</th><th>' + CY + '</th><th>' + Y + '</th></tr></thead><tbody>' + trs + '</tbody></table>';

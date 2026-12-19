@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.29 – 2026-12-19
+
+### Fixed
+
+- **iPhone tooltip flicker in the year chart:** tapping a month bar no longer relies on sticky iOS `:hover`, which briefly closed and reopened the overlay. On touch devices the tooltip is now opened explicitly via a persistent `tipon` state on pointerdown, stays open until tapping another bar or outside, survives live data re-renders, and only one tooltip is active at a time. Mouse hover styling is limited to fine-pointer devices; keyboard focus behaviour is unchanged.
+
 ## 4.0.28 – 2026-12-19
 
 ### Changed
