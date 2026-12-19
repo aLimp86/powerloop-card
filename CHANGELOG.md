@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.34 – 2026-12-19
+
+### Changed
+
+- **Dragged thumb adopts the colour of the field under it:** while dragging, the thumb ring and subtle tint blend into the active colour of the field currently under the thumb (e.g. PV, grid, battery or metric colours), without activating intermediate fields or switching panels. On release it stays on the final target's colour.
+
 ## 4.0.33 – 2026-12-19
 
 ### Fixed
