@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.36 – 2026-12-19
+
+### Changed
+
+- **Code cleanup without behaviour changes:** removed unused CSS classes/rules (old stats, all-list, legend, hover-card and `clst` leftovers) and redundant opacity overrides; deleted dead helper methods/branches (`_consLockScroll`, `_setDeep`, unused ring `_fov`, unused `flyTo`/`isYr` and a disabled `if (false)` motion branch); and trimmed trivial properties from the segmented-thumb helper. Bundle size reduced by about 7 KB (card) and 6.6 KB (extra).
+
 ## 4.0.35 – 2026-12-19
 
 ### Added
