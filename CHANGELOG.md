@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.54 – 2026-12-24
+
+### Fixed
+
+- **Ring callouts keep clear of the main consumer on narrow cards:** the PV callout can now move up to 1.2 rad instead of staying behind the main-consumer keep-out zone on narrow rings.
+- **Small active energy sources remain visible:** the ring, arcs and overlays keep a minimum share for active PV, grid and battery sources, and day/month ring weights no longer drop small active contributions during rounding.
+- **Battery SOC display:** nonzero SOC is shown as at least 1%; 0% remains 0%, and the charge/discharge ETA uses the raw SOC.
+
 ## 4.0.51 – 2026-12-20
 
 ### Fixed
