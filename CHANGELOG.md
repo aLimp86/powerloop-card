@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.58 – 2026-12-28
+
+### Fixed
+
+- **English ring sidebar label:** the right-hand side label on the ring now translates `VERGÜTUNG` to **FEED-IN** in English mode instead of staying German when feed-in exceeds grid cost.
+
 ## 4.0.57 – 2026-12-28
 
 ### Fixed
