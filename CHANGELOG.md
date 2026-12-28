@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.56 – 2026-12-28
+
+### Fixed
+
+- **English ring labels no longer clip on iPhone:** English arc labels now switch to the short form (**SELF-SUFF.** / **SELF-CONS.**) based on the measured text width and a safety margin. The full `SELF-SUFFICIENCY` / `SELF-CONSUMPTION` labels are only used on wide rings where they fit without relying on SVG text compression.
+
 ## 4.0.55 – 2026-12-28
 
 ### Fixed
