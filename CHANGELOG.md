@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.57 – 2026-12-28
+
+### Fixed
+
+- **English ring abbreviations on iPhone:** English arc labels now use fixed path-length thresholds instead of browser text measurement, so Safari/iOS reliably shows **SELF-SUFF.** and **SELF-CONS.** on mobile and tablet rings instead of clipping `SELF-SUFFICIENCY`. Full English labels are used only on wide desktop rings.
+
 ## 4.0.56 – 2026-12-28
 
 ### Fixed
