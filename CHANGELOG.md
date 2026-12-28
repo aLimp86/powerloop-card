@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.55 – 2026-12-28
+
+### Fixed
+
+- **English translation completeness:** added missing translations for PV and grid status labels, battery charge/backup modes, cost-balance period headings, comparison labels and battery ETA (`until`).
+- **English abbreviations and wording:** narrow ring labels now use **SELF-SUFF.** and **SELF-CONS.** instead of `AUT.`/`SV`; `BEREIT` is **READY** (distinct from `RUHT`/**IDLE**), `WEITERES GERÄT` is **MORE DEVICES**, `Eintrag` is **Entry**, and monthly chart labels use **kWh**.
+- **Unconfigured card:** the empty-state and editor hint are now translated in English.
+
 ## 4.0.54 – 2026-12-24
 
 ### Fixed
