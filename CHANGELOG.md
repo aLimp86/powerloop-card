@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.59 – 2026-12-29
+
+### Fixed
+
+- **Daily values after midnight:** the Tag/Heute view no longer turns empty after the first day. The year statistics cache key now includes the local date, so cached data from the previous day is ignored instead of being reused for up to 24 hours.
+- **Fresh daily values:** today's PV, grid, feed-in, battery and consumption values are now fetched separately with a short in-memory cache, refreshed every 5 minutes, when the tab becomes visible and at midnight. Month/year history remains cached. Previously the day values were only derived from the cached year query and could stay empty or frozen until a reload.
+
 ## 4.0.58 – 2026-12-28
 
 ### Fixed
