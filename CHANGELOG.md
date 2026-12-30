@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.0.60 – 2026-12-30
+
+### Added
+
+- **Energy values below euro amounts (default on):** the ring now shows the matching physical value beneath the price values — live power in W/kW and energy in kWh/MWh for Tag, Monat and Jahr — for savings, feed-in tariff and grid cost. Can be turned off with the new editor option **„Energiewerte unter Euro-Beträgen anzeigen“**.
+
+### Fixed
+
+- **Editor categories stay open:** expanding a category and changing an option no longer collapses it on the next re-render. Categories now keep their open/closed state until the user closes them.
+
 ## 4.0.59 – 2026-12-29
 
 ### Fixed
