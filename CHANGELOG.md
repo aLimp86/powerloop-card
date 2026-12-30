@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.0.61 – 2026-12-30
+
+### Added
+
+- **Battery charge/discharge values on the ring:** in Tag, Monat and Jahr the battery arc now shows the charged and discharged energy beneath it (`↑ … ↓ … kWh`), with a single unit at the end. Month values use whole numbers; small positive values round up to the smallest display step, matching the battery callout and arc values. The values use the same state-of-charge colour as the battery percentage and arc.
+- **Charging/discharging values coloured by state of charge:** the charge/discharge line under the battery arc follows the same red → orange → green colour blend as the battery percentage and arc.
+
+### Changed
+
+- **Energy values below euro amounts:** the numeric value now uses the bold primary text colour while the unit stays in the regular secondary colour, matching the main-consumer watt value. This applies consistently in Live, Tag, Monat and Jahr for savings, grid cost and feed-in tariff.
+- **Ring callouts know their final positions immediately:** during Live → Tag/Monat/Jahr transitions the overlays are placed in a fixed priority order (PV → battery → grid) within the same frame, so newly appearing values start at their final position and the battery makes room for PV instead of PV moving afterwards.
+- **Protected text zones:** keep-out zones are now computed per text line, including the new energy/watt subvalues, with a tight 2 px margin. Callouts stay clear of the main-consumer, feed-in, savings and grid-cost text, and may move sideways beyond their colour segment when no space remains inside it.
+
+### Fixed
+
+- **Ring callout overlaps on narrow cards:** PV, battery and grid values no longer overlap the euro/energy values or each other in Live, Tag, Monat and Jahr; the battery overlay remains visible in Tag/Monat/Jahr.
+
 ## 4.0.60 – 2026-12-30
 
 ### Added
