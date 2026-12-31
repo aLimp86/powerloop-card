@@ -1,10 +1,10 @@
 /*!
- * PowerLoop Card v4.1.1
+ * PowerLoop Card v4.1.2
  * Animated energy ring for Home Assistant (PV · battery · grid)
  * MIT License · https://github.com/aLimp86/powerloop-card
  */
 (() => {
-const VERSION = '4.1.1';
+const VERSION = '4.1.2';
 
 let LANG = 'de';
 const EN = {"PHOTOVOLTAIK": "PHOTOVOLTAIC", "HAUPTVERBRAUCHER": "MAIN CONSUMER", "HAUSVERBRAUCH": "HOUSE CONSUMPTION", "AUTARKIE": "SELF-SUFFICIENCY", "AUTARKIE HEUTE": "SELF-SUFFICIENCY TODAY", "AUTARKIE JETZT": "SELF-SUFFICIENCY NOW", "SELBSTVERBRAUCH": "SELF-CONSUMPTION", "SELBSTVERBRAUCH HEUTE": "SELF-CONSUMPTION TODAY", "SELBSTVERBRAUCH JETZT": "SELF-CONSUMPTION NOW", "GESPART": "SAVED", "VERG\u00dcTUNG": "FEED-IN", "NETZKOSTEN": "GRID COST", "BATTERIE": "BATTERY", "NETZ": "GRID", "ERZEUGUNG": "GENERATION", "VERBRAUCH": "CONSUMPTION", "\u00dcBERSCHUSS": "SURPLUS", "DEFIZIT": "DEFICIT", "BEZUG": "IMPORT", "EINSPEISUNG": "EXPORT", "ALLE": "ALL", "ALLE WERTE": "ALL VALUES", "JETZT": "NOW", "HEUTE": "TODAY", "GESTERN": "YESTERDAY", "TAG": "DAY", "MONAT": "MONTH", "JAHR": "YEAR", "JAHRE": "YEARS", "GESAMT": "TOTAL", "DETAILS": "DETAILS", "KOSTENBILANZ": "COST BALANCE", "JAHRESVERGLEICH": "YEAR COMPARISON", "ANLAGE": "PLANT", "VERBRAUCHER": "CONSUMERS", "GER\u00c4TE": "DEVICES", "TECHNIK": "TECH", "KENNDATEN": "KEY DATA", "INBETRIEBNAHME": "COMMISSIONED", "BETRIEBSDAUER": "OPERATING TIME", "LEISTUNGSDATEN": "POWER DATA", "PV-GR\u00d6SSE": "PV SIZE", "SPEICHER": "STORAGE", "WECHSELRICHTER": "INVERTER", "STRINGS": "STRINGS", "GESAMTERTRAG": "TOTAL YIELD", "ERTRAG": "YIELD", "ERTRAG HEUTE": "YIELD TODAY", "ERTRAG PRO JAHR": "YIELD PER YEAR", "MODELL": "MODEL", "SERIENNUMMER": "SERIAL NUMBER", "SPEICHERTYP": "BATTERY TYPE", "EINSPEISEBEGRENZUNG": "EXPORT LIMIT", "ANSCHAFFUNG": "ACQUISITION", "AMORTISATION": "PAYBACK", "INVESTITION UND TARIFE": "INVESTMENT AND TARIFFS", "STROMPREIS": "ELECTRICITY PRICE", "EINSPEISESATZ": "FEED-IN RATE", "EINSPEISEVERG\u00dcTUNG": "FEED-IN TARIFF", "ERTR\u00c4GE UND PROGNOSE": "YIELD AND FORECAST", "GESPEICHERT": "STORED", "GELADEN": "CHARGED", "ENTLADEN": "DISCHARGING", "LADEMODUS": "CHARGE MODE", "BACKUP-MODUS": "BACKUP MODE", "ERL\u00d6S": "REVENUE", "PROGNOSE": "FORECAST", "GESAMTJAHR": "FULL YEAR", "BIS HEUTE": "TO DATE", "ERWARTET": "EXPECTED", "GLEICHER ZEITRAUM": "SAME PERIOD", "RESTBETRAG": "REMAINING", "EINSPARUNG UND EINSPEISUNG": "SAVINGS AND EXPORT", "STROMKOSTEN GESPART": "ELECTRICITY COST SAVED", "KOSTEN": "COSTS", "JETZT \u00b7 AUFTEILUNG DER LAST": "NOW \u00b7 LOAD BREAKDOWN", "BEREIT": "READY", "RUHT": "IDLE", "L\u00c4DT": "CHARGING", "L\u00c4DT \u2026": "CHARGING\u2026", "ENTL\u00c4DT": "DISCHARGING", "KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE", "MOMENTAN KEINE LAST": "NO LOAD RIGHT NOW", "VERBRAUCHER W\u00c4HLEN": "SELECT CONSUMER", "DATEN WERDEN GELADEN \u2026": "LOADING DATA\u2026", "VERLAUF ANZEIGEN": "SHOW HISTORY", "ERST AB MONAT": "MONTHLY ONWARDS", "SONNENAUFGANG": "SUNRISE", "SONNENUNTERGANG": "SUNSET", "TECHNISCHE FAKTEN ZUR ANLAGE": "TECHNICAL FACTS ABOUT THE PLANT", "VORJAHR": "PREVIOUS YEAR", "LAUFEND": "CURRENT", "MWh/Jahr": "MWh/year", "\u20ac/Jahr": "\u20ac/year", "\u20ac/JAHR": "\u20ac/YEAR", "AUS": "OFF", "EIN": "ON", "JAHRESVERGLEICH (STATISTIKEN)": "YEAR COMPARISON (STATISTICS)", "Allgemein": "General", "Live-Leistung (W)": "Live power (W)", "Preise": "Prices", "Tageswerte (kWh)": "Daily values (kWh)", "Monatswerte (kWh)": "Monthly values (kWh)", "Batterie, Autarkie & Modi": "Battery, self-sufficiency & modes", "Kosten & Verg\u00fctung (\u20ac)": "Cost & feed-in (\u20ac)", "Jahresvergleich (Statistiken)": "Year comparison (statistics)", "Referenzwerte f\u00fcr Skalen": "Reference values for scales", "Anlage (Kartentyp \u201eAnlage\u201c)": "Plant (card type \"Plant\")", "PV-Strings": "PV strings", "Verbraucher (Kartentyp \u201eVerbraucher\u201c)": "Consumers (card type \"Consumers\")", "Hauptverbraucher (optional)": "Main consumers (optional)", "Anlagen-Kennzahlen": "Plant figures", "Batterieleistung (Vorzeichen, + = entladen)": "Battery power (signed, + = discharging)", "Batterie laden (W)": "Battery charging (W)", "Batterie entladen (W)": "Battery discharging (W)", "Batterieladung (kWh-Z\u00e4hler)": "Battery charge (kWh counter)", "Batterieentladung (kWh-Z\u00e4hler)": "Battery discharge (kWh counter)", "Netzleistung (Vorzeichen, + = Bezug)": "Grid power (signed, + = import)", "Netzbezug (W)": "Grid import (W)", "Netzeinspeisung (W)": "Grid export (W)", "Netzleistung": "Grid power", "Batterieleistung": "Battery power", "Batterie-Ladestand": "Battery level", "Batteriekapazit\u00e4t": "Battery capacity", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte. Ladezustand verbessert die Genauigkeit.": "Required: PV generation and house consumption. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones. State of charge improves accuracy.", "Optional: je String ein Leistungssensor. Ohne eigenen PV-Gesamtsensor summiert die Karte die Strings.": "Optional: one power sensor per string. Without a total PV sensor the card adds the strings up.", "Pflicht: PV-Erzeugung und Hausverbrauch. Batterie: ein Sensor mit Vorzeichen <b>oder</b> zwei (laden/entladen). Netz und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Battery: one signed sensor <b>or</b> two (charge/discharge). Grid and state of charge improve accuracy.", "Langzeitstatistiken (kWh-Z\u00e4hler). Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation. Ein Leistungssensor (W) allein liefert keine Tages- oder Jahreswerte.": "Long-term statistics (kWh counters). The card derives day, month, year and the payback from them. A power sensor (W) alone gives no daily or yearly values.", "Diese Karte nutzt keine der Werte aus dem Energie-Dashboard.": "This card does not use any of the Energy dashboard values.", "PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "PV: <b>one</b> total sensor <b>or</b> the strings below. House consumption: its own sensor <b>or</b> derived from PV + grid. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Pflicht ist die PV-Erzeugung. Hausverbrauch: eigener Sensor <b>oder</b> aus PV + Netz berechnet. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Only PV generation is required. House consumption: its own sensor <b>or</b> derived from PV + grid. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 die Karte berechnet ihn aus PV, Netz und Batterie. Du kannst ihn jederzeit selbst setzen.": "House consumption is not part of the Energy dashboard \u2013 the card derives it from PV, grid and battery. You can set it yourself at any time.", "Hausverbrauch steht nicht im Energie-Dashboard \u2013 bitte im Feld \u201eHausverbrauch\u201c selbst ausw\u00e4hlen.": "House consumption is not part of the Energy dashboard \u2013 please pick it in the \u201cHouse consumption\u201d field.", "PV wird aus den Strings summiert \u2013 ein eigener Gesamtsensor ist nicht n\u00f6tig.": "PV is summed from the strings \u2013 no separate total sensor needed.", "Tageswerte (kWh) (optional)": "Daily values (kWh) (optional)", "Monatswerte (kWh) (optional)": "Monthly values (kWh) (optional)", "Batterie & Modi (optional)": "Battery & modes (optional)", "Referenzwerte f\u00fcr Skalen (optional)": "Reference values for scales (optional)", "PV-Strings (optional)": "PV strings (optional)", "Nur Darstellung \u2013 Titel, Sprache, Zeitraum-Schalter, Design und Hintergrund.": "Display only \u2013 title, language, period switch, design and background.", "Pflicht: PV-Erzeugung und Hausverbrauch. Netz, Batterie und Ladezustand verbessern die Genauigkeit.": "Required: PV generation and house consumption. Grid, battery and state of charge improve accuracy.", "Wird f\u00fcr Kosten, Ersparnis und Verg\u00fctung gebraucht \u2013 Zahl oder Entit\u00e4t. Ohne Preis zeigt die Karte keine Kosten an.": "Used for cost, savings and feed-in \u2013 a number or an entity. Without a price the card shows no cost figures.", "Nur n\u00f6tig, wenn du eigene Tagesz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own daily counters. Otherwise the statistics are used.", "Nur n\u00f6tig, wenn du eigene Monatsz\u00e4hler hast. Sonst kommen die Werte aus den Statistiken.": "Only needed if you have your own monthly counters. Otherwise the statistics are used.", "Kapazit\u00e4t f\u00fcr Ladezeit und Winter-Reserve. Status und Modi gelten nur f\u00fcr die Detailkarte.": "Capacity for charge time and winter reserve. Status and modes apply to the details card only.", "Langzeitstatistiken. Daraus berechnet die Karte Tag, Monat, Jahr und die Amortisation.": "Long-term statistics. The card derives day, month, year and the payback from them.", "Nur wenn die Balken anders skaliert werden sollen als aus deinen Werten.": "Only if the bars should be scaled differently than from your values.", "Alles optional \u2013 leere Felder werden ausgeblendet.": "Everything optional \u2013 empty fields are hidden.", "Optional: je String ein Leistungssensor.": "Optional: one power sensor per string.", "Optional \u2013 der Ring zeigt den gr\u00f6\u00dften Verbraucher, die Verbraucherkarte alle.": "Optional \u2013 the ring shows the largest consumer, the consumer card all of them.", "Kartentyp": "Card type", "Ring (Live-\u00dcbersicht)": "Ring (live overview)", "Details (Verlaufsgrafen)": "Details (history charts)", "Kosten- und Einspeisebilanz": "Cost and feed-in balance", "Anlage (technische Daten)": "Plant (technical data)", "Verbraucher (Ger\u00e4teliste + Grafik)": "Consumers (device list + chart)", "Titel": "Title", "Untertitel": "Subtitle", "Zahlenformat (Locale)": "Number format (locale)", "Zeitraum-Schalter anzeigen": "Show period switch", "Farbspirale im Hintergrund": "Color spiral in background", "PV-Erzeugung": "PV generation", "PV-Erzeugung (Gesamtleistung)": "PV generation (total power)", "Pflicht: PV-Erzeugung und Hausverbrauch. PV: <b>ein</b> Gesamtsensor <b>oder</b> die Strings unten. Netz und Batterie: je <b>ein</b> Sensor mit Vorzeichen <b>oder zwei</b> getrennte.": "Required: PV generation and house consumption. PV: <b>one</b> total sensor <b>or</b> the strings below. Grid and battery: <b>one</b> signed sensor <b>or two</b> separate ones.", "Hausverbrauch": "House consumption", "Netzbezug": "Grid import", "Netzeinspeisung": "Grid export", "Batterieleistung (vorzeichenbehaftet)": "Battery power (signed)", "Batterie-Ladestand (%)": "Battery level (%)", "Sonnenstand": "Sun position", "Skala Maximalleistung": "Scale maximum power", "Skala Maximalleistung (leer = automatisch)": "Scale maximum power (empty = automatic)", "Strompreis": "Electricity price", "Einspeiseverg\u00fctung": "Feed-in tariff", "PV-Erzeugung heute": "PV generation today", "Verbrauch heute": "Consumption today", "Netzbezug heute": "Grid import today", "Einspeisung heute": "Grid export today", "Batterie-Entladung heute": "Battery discharge today", "PV-Erzeugung Monat": "PV generation this month", "Verbrauch Monat": "Consumption this month", "Netzbezug Monat": "Grid import this month", "Einspeisung Monat": "Grid export this month", "Batterie-Ladung Monat": "Battery charge this month", "Batterie-Entladung Monat": "Battery discharge this month", "Autarkie heute": "Self-sufficiency today", "Selbstverbrauch heute": "Self-consumption today", "Batterie-Status": "Battery status", "Lademodus": "Charge mode", "Backup-Modus": "Backup mode", "Wintermodus": "Winter mode", "Backup-Reserve (%)": "Backup reserve (%)", "Sicherheits-SOC (%)": "Safety SOC (%)", "Winter-Reserve (0\u20131)": "Winter reserve (0\u20131)", "Gespart \u2013 aktuell": "Saved \u2013 current", "Gespart \u2013 heute": "Saved \u2013 today", "Gespart \u2013 Monat": "Saved \u2013 month", "Gespart \u2013 Jahr": "Saved \u2013 year", "Gespart \u2013 gesamt": "Saved \u2013 total", "Verg\u00fctung \u2013 aktuell": "Feed-in \u2013 current", "Verg\u00fctung \u2013 heute": "Feed-in \u2013 today", "Verg\u00fctung \u2013 Monat": "Feed-in \u2013 month", "Verg\u00fctung \u2013 Jahr": "Feed-in \u2013 year", "Verg\u00fctung \u2013 gesamt": "Feed-in \u2013 total", "PV-Erzeugung \u2013 mehrere Statistik-IDs": "PV generation \u2013 several statistic IDs", "Startjahr": "Start year", "Referenz Tag (kWh)": "Reference day (kWh)", "Referenz Monat (kWh)": "Reference month (kWh)", "Referenz Jahr (kWh)": "Reference year (kWh)", "Inbetriebnahme (JJJJ-MM-TT)": "Commissioned (YYYY-MM-DD)", "Anlagenkosten": "Plant cost", "PV-Leistung (kWp)": "PV capacity (kWp)", "Batteriekapazit\u00e4t (kWh)": "Battery capacity (kWh)", "Wechselrichter-Leistung": "Inverter power", "Anzahl Strings": "Number of strings", "PV-Gesamterzeugung \u2013 Summe mehrerer Sensoren": "PV total \u2013 sum of several sensors", "Wechselrichter-Modell": "Inverter model", "Wechselrichter-Seriennr.": "Inverter serial", "Batterietyp": "Battery type", "Einspeisebegrenzung (%)": "Export limit (%)", "PMS-Version": "PMS version", "PMS-Build": "PMS build", "PCS-Version": "PCS version", "BMS-Version": "BMS version", "AUT.": "SELF-SUFF.", "SV": "SELF-CONS.", "SELBSTVERBR.": "SELF-CONS.", "ERZEUGT": "PRODUCING", "AUSGEGLICHEN": "BALANCED", "PFLEGE": "CARE", "SCHNELL": "FAST", "EINFACH": "SIMPLE", "VORMONAT": "PREVIOUS MONTH", "VORHER": "PREVIOUS", "LETZTES JAHR": "LAST YEAR", "VOR 2 JAHREN": "2 YEARS AGO", "BILANZ": "BALANCE", "BILANZ · PRO STUNDE": "BALANCE · PER HOUR", "BILANZ · PRO TAG": "BALANCE · PER DAY", "BILANZ · PRO MONAT": "BALANCE · PER MONTH", "BILANZ · PRO JAHR": "BALANCE · PER YEAR", "ÜBERSICHT": "OVERVIEW", "Name": "Name", "Leistungssensor": "Power sensor", "Icon": "Icon", "Statistik-ID": "Statistic ID", "Sensor": "Sensor", "String": "String", "Ger\u00e4t": "Device", "Eintrag": "Entry", "Entit\u00e4t": "Entity", "Batterie-Ladung": "Battery charge", "Batterie-Entladung": "Battery discharge", "Sprache": "Language", "Automatisch (Home-Assistant-Sprache)": "Automatic (Home Assistant language)", "Deutsch": "German", "English": "English", "Noch keine Eintr\u00e4ge.": "No entries yet.", "Standardm\u00e4\u00dfig wird die Sprache von Home Assistant verwendet.": "Home Assistant\u2019s language is used by default.", "ZEITRAUM": "PERIOD", "BEREICH": "AREA", "ZEITRAUM KOSTENBILANZ": "COST PERIOD", "ANLAGENANSICHT": "PLANT VIEW", "KENNZAHL": "METRIC", "VERGLEICHSJAHR": "COMPARISON YEAR", "ZEITRAUM VERBRAUCH": "CONSUMPTION PERIOD", "LIVE": "LIVE", "WERT": "VALUE", "ZEIT": "TIME", "LEISTUNG": "POWER", "LEISTUNGSVERLAUF": "POWER HISTORY", "NETZBEZUG UND EINSPEISUNG": "GRID IMPORT AND EXPORT", "NETZLEISTUNG": "GRID POWER", "BATTERIELEISTUNG": "BATTERY POWER", "VERBRAUCHSVERLAUF": "CONSUMPTION HISTORY", "MIT DEN PFEILTASTEN WERTE ABFRAGEN.": "USE THE ARROW KEYS TO INSPECT VALUES.", "PFEILTASTEN: WERTE": "ARROW KEYS: VALUES", "LETZTE 24 STUNDEN": "LAST 24 HOURS", "LETZTE 7 TAGE": "LAST 7 DAYS", "MAXIMAL": "MAX", "MAXIMUM": "MAXIMUM", "MINIMUM": "MINIMUM", "ZULETZT": "LATEST", "UM": "AT", "BEI": "AT", "NOCH KEINE DATEN": "NO DATA YET", "NOCH KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS YET", "KEINE DATEN IN DEN LETZTEN 24 STUNDEN": "NO DATA IN THE LAST 24 HOURS", "KEINE DATEN VERF\u00dcGBAR": "NO DATA AVAILABLE", "KEINE MESSWERTE F\u00dcR DIE LETZTEN 24 STUNDEN": "NO READINGS FOR THE LAST 24 HOURS", "KEIN GER\u00c4T GEW\u00c4HLT": "NO DEVICE SELECTED", "UNBEKANNT": "UNKNOWN", "PRO STUNDE": "PER HOUR", "PRO TAG": "PER DAY", "PRO MONAT": "PER MONTH", "PRO JAHR": "PER YEAR", "MONATSVERGLEICH": "MONTHLY COMPARISON", "SKALA 0 BIS": "SCALE 0 TO", "DATEN ERST AB MONAT": "DATA ONLY FROM MONTH", "VOLLST\u00c4NDIG": "COMPLETE", "DATEN KONNTEN NICHT GELADEN WERDEN": "DATA COULD NOT BE LOADED", "ENTFERNEN": "REMOVE", "SALDO": "BALANCE", "AUFTEILUNG DER LAST": "LOAD BREAKDOWN", "TAG ": "DAY", "WOCHE": "WEEK", "PFEILTASTEN": "ARROW KEYS", "GEGEN": "VS", "DATEN": "DATA", "UND": "AND", "SKALA": "SCALE", "MONATSWERTE IN KWH": "MONTHLY VALUES IN kWh", "MOMENTAN KEINE VERBRAUCHER AKTIV": "NO CONSUMERS ACTIVE RIGHT NOW", "KEINE GER\u00c4TE KONFIGURIERT": "NO DEVICES CONFIGURED", "WEITERES GER\u00c4T": "MORE DEVICES", "WEITERE GER\u00c4TE": "MORE DEVICES", "Energiewerte unter Euro-Betr\u00e4gen anzeigen": "Show energy values below euro amounts"};
@@ -1069,16 +1069,23 @@ const c = this._c, n = e => { if (typeof e === 'number') return e; const s = e &
 const ovNum = e => {
 if (typeof e === 'number') return isFinite(e) ? e : null;
 if (Array.isArray(e)) { let t = 0, ok = false; for (const x of e) { const v = ovNum(x); if (v !== null) { t += v; ok = true; } } return ok ? t : null; }
-if (typeof e === 'string' && e) { const s = this._h.states[e]; if (s) { const v = parseFloat(s.state); if (isFinite(v)) return v; } }
+if (typeof e === 'string' && e) { const s = this._h.states[e]; if (s) { const v = parseFloat(s.state); if (isFinite(v)) return v * this._escale(e); } }
 return null;
 };
 const mergeOv = (ov, auto) => {
 const out = {}, keys = ['pv', 'grid', 'feed', 'load', 'batt_charge', 'batt_discharge'];
-if (auto) keys.forEach(k => { if (isFinite(auto[k])) out[k] = auto[k]; });
-if (ov && typeof ov === 'object') keys.forEach(k => { if (ov[k] === undefined || ov[k] === null || ov[k] === '') return; const v = ovNum(ov[k]); if (v !== null) out[k] = v; });
+const autoKeys = keys.concat(['pvDirect', 'gridDirect', 'gridCharge', 'pvCharge']);
+if (auto) autoKeys.forEach(k => { if (isFinite(auto[k])) out[k] = auto[k]; });
+const used = {};
+if (ov && typeof ov === 'object') keys.forEach(k => { if (ov[k] === undefined || ov[k] === null || ov[k] === '') return; const v = ovNum(ov[k]); if (v !== null) { out[k] = v; used[k] = true; } });
+if (used.pv || used.feed || used.batt_charge) { delete out.pvDirect; delete out.gridDirect; delete out.pvCharge; delete out.gridCharge; }
+else if (used.grid) delete out.gridDirect;
 if (!(out.pv > 0) && auto && auto.pv > 0) out.pv = auto.pv;
 const surplus = o => Math.max(0, (o.pv || 0) - (o.feed || 0) - (o.batt_charge || 0));
-if (auto && surplus(out) <= 0.05 && surplus(auto) > 0.05) { out.pv = auto.pv || 0; out.feed = auto.feed || 0; out.batt_charge = auto.batt_charge || 0; }
+if (auto && surplus(out) <= 0.05 && surplus(auto) > 0.05) {
+out.pv = auto.pv || 0; out.feed = auto.feed || 0; out.batt_charge = auto.batt_charge || 0;
+['pvDirect', 'gridDirect', 'gridCharge', 'pvCharge'].forEach(k => { if (isFinite(auto[k])) out[k] = auto[k]; else delete out[k]; });
+}
 return out;
 };
 const d = mergeOv(c.day, this._dmd), m = mergeOv(c.month, this._dmm);
@@ -1099,9 +1106,11 @@ const tw = x => x < 20 ? 0 : x, tk = x => x < 0.05 ? 0 : x;
 const live = [tw(Math.max(0, pv - E - C)), tw(D), tw(B)];
 const Lc = live[0] + live[1] + live[2];
 const Ld = n(d.load), Dd = n(d.batt_discharge), Bd = n(d.grid), Fd = n(d.feed);
-const day = [tk(Math.max(0, n(d.pv) - Fd - (n(c.battery_charge) || n(d.batt_charge)))), tk(Dd), tk(Bd)];
+const dPvSeg = isFinite(d.pvDirect) ? d.pvDirect : Math.max(0, n(d.pv) - Fd - (n(c.battery_charge) || n(d.batt_charge)));
+const day = [tk(dPvSeg), tk(Dd), tk(isFinite(d.gridDirect) ? d.gridDirect : Bd)];
 const mPv = n(m.pv), mG = n(m.grid), mF = n(m.feed), mL = n(m.load), mChg = n(m.batt_charge), mDis = n(m.batt_discharge);
-const month = [tk(Math.max(0, mPv - mF - mChg)), tk(mDis), tk(mG)];
+const mPvSeg = isFinite(m.pvDirect) ? m.pvDirect : Math.max(0, mPv - mF - mChg);
+const month = [tk(mPvSeg), tk(mDis), tk(isFinite(m.gridDirect) ? m.gridDirect : mG)];
 const Yv = this._Y, ytd = k => (Yv && Yv[k] ? Yv[k].ytd : 0);
 const yPv = ytd('pv'), yBuy = ytd('buy'), ySell = ytd('sell'), yLoad = ytd('load'), yChg = Yv ? (Yv.__chg || 0) : 0, yDis = Yv ? (Yv.__dis || 0) : 0;
 const year = [tk(Math.max(0, yPv - ySell - yChg)), tk(yDis), tk(yBuy)];
@@ -1111,8 +1120,13 @@ this._mp = Math.max(1, c.max_power || n(c.pv_capacity_entity) || this._pmax || 1
 const ySum = k => { const Q = this._Y; if (!Q || !Q[k]) return 0; const q = Q[k]; let t = 0; for (let i = 0; i < 12; i++) t += q.m2[i] || 0; Object.keys(q.yr).forEach(y => { const a = q.yr[y].m; for (let i = 0; i < 12; i++) t += a[i] || 0; }); return t; };
 const dChg = n(c.battery_charge) || n(d.batt_charge);
 const dDis = n(d.batt_discharge);
-const svNowW = Math.max(0, pv - E - C + D), svDayE = Math.max(0, n(d.pv) - Fd - dChg + dDis);
-const svMonE = Math.max(0, mPv - mF - mChg + mDis), svYearE = Math.max(0, yPv - ySell - yChg + yDis);
+const savedE = (pvV, feedV, chgV, disV, gcV) => {
+if (!isFinite(gcV)) return Math.max(0, pvV - feedV - chgV + disV);
+const g = Math.min(chgV, Math.max(0, gcV));
+return Math.max(0, pvV - feedV - chgV + g + Math.max(0, disV - g));
+};
+const svNowW = Math.max(0, pv - E - C + D), svDayE = savedE(n(d.pv), Fd, dChg, dDis, d.gridCharge);
+const svMonE = savedE(mPv, mF, mChg, mDis, m.gridCharge), svYearE = Math.max(0, yPv - ySell - yChg + yDis);
 const svTotE = Math.max(0, ySum('pv') - ySum('sell') - ySum('charge') + ySum('discharge'));
 const feTotE = ySum('sell'), buyTotE = ySum('buy');
 const svNow = svNowW / 1000 * pr, svDay = svDayE * pr;
@@ -1379,7 +1393,7 @@ const ids = [c.day && c.day.pv, c.day && c.day.feed, c.battery_charge, c.day && 
 if (ids.length) {
 const res = await this._valsAt(ids, [at]);
 const o = (res && res[0] && res[0].v) || {};
-const gv = id => (id && o[id] !== undefined ? parseFloat(o[id]) || 0 : 0);
+const gv = id => (id && o[id] !== undefined ? (parseFloat(o[id]) || 0) * this._escale(id) : 0);
 if (c.day && (c.day.pv || c.day.feed)) out.saved = Math.max(0, gv(c.day.pv) - gv(c.day.feed) - gv(c.battery_charge) + gv(c.day.batt_discharge)) * price;
 if (c.day && c.day.grid && o[c.day.grid] !== undefined) out.cost = gv(c.day.grid) * price;
 if (c.day && c.day.feed && o[c.day.feed] !== undefined) out.feed = gv(c.day.feed) * fvp;
@@ -1412,7 +1426,7 @@ let r = {};
 try {
 r = await h.callWS({ type: 'recorder/statistics_during_period', start_time: start.toISOString(), end_time: end.toISOString(), statistic_ids: ids, period: 'hour', types: ['change'] });
 } catch (e) { return {}; }
-const sum = id => (id && r[id] ? r[id].reduce((a, x) => a + (isFinite(x.change) ? x.change : 0), 0) : 0);
+const sum = id => (id && r[id] ? r[id].reduce((a, x) => a + (isFinite(x.change) ? x.change : 0), 0) * this._escale(id) : 0);
 const pv = pvIds.reduce((a, id) => a + sum(id), 0);
 const out = {};
 if (c.day && c.day.pv) out.saved = Math.max(0, sum(c.day.pv) - sum(c.day.feed) - sum(c.battery_charge) + sum(c.day.batt_discharge)) * price;
@@ -2134,6 +2148,43 @@ box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
 this._h.callService('select', 'select_option', { entity_id: entId, option: b.dataset.v });
 }));
 }
+_escale(id) {
+const s = this._h && this._h.states && this._h.states[id];
+const u = s && s.attributes && s.attributes.unit_of_measurement;
+const x = typeof u === 'string' ? u.trim().toLowerCase() : '';
+if (x === 'wh') return 0.001;
+if (x === 'mwh') return 1000;
+if (x === 'gwh') return 1e6;
+if (x === 'kj') return 1 / 3600;
+if (x === 'mj') return 1 / 3.6;
+return 1;
+}
+_hourSplits(rh, pvIds, y) {
+const buckets = new Map();
+const add = (id, kind) => {
+if (!id) return;
+const rows = rh && rh[id]; if (!rows || !rows.length) return;
+const sc = this._escale(id);
+for (const x of rows) {
+const t = +new Date(x.start); if (!isFinite(t)) continue;
+let o = buckets.get(t);
+if (!o) { o = { pv: 0, buy: 0, sell: 0, charge: 0, discharge: 0 }; buckets.set(t, o); }
+o[kind] += (x && isFinite(x.change) ? x.change : 0) * sc;
+}
+};
+(pvIds || []).forEach(id => add(id, 'pv'));
+add(y && y.buy, 'buy'); add(y && y.sell, 'sell'); add(y && y.charge, 'charge'); add(y && y.discharge, 'discharge');
+const out = [];
+for (const [t, o] of buckets) {
+const pvAvail = Math.max(0, o.pv - o.sell);
+const pvCharge = Math.min(o.charge, pvAvail);
+const gridCharge = Math.max(0, o.charge - pvCharge);
+const pvDirect = Math.max(0, pvAvail - pvCharge);
+const gridDirect = Math.max(0, o.buy - gridCharge);
+out.push({ t: t, pv: o.pv, buy: o.buy, sell: o.sell, charge: o.charge, discharge: o.discharge, pvCharge: pvCharge, gridCharge: gridCharge, pvDirect: pvDirect, gridDirect: gridDirect });
+}
+return out;
+}
 _dayKey(d) {
 const x = d || new Date();
 return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
@@ -2175,7 +2226,7 @@ const seq = (this._tSeq = (this._tSeq || 0) + 1);
 this._tK = sk;
 const p = Promise.resolve().then(() => h.callWS({ type: 'recorder/statistics_during_period', start_time: new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'day', types: ['change'] })).then(r => {
 if (seq !== this._tSeq || this._c !== c) return;
-const g = id => (r && r[id] ? r[id] : []).reduce((a, x) => a + (x && isFinite(x.change) ? x.change : 0), 0);
+const g = id => (r && r[id] ? r[id] : []).reduce((a, x) => a + (x && isFinite(x.change) ? x.change : 0), 0) * this._escale(id);
 const pv = pvIds.reduce((a, id) => a + g(id), 0), buy = g(y.buy), sell = g(y.sell), charge = g(y.charge), dis = g(y.discharge);
 this._dmd = { pv, grid: buy, feed: sell, batt_charge: charge, batt_discharge: dis, load: Math.max(0, pv + buy + dis - sell - charge) };
 this._tT = Date.now(); this._tDk = dk; this._tP = null;
@@ -2223,7 +2274,7 @@ try { if (st) { st.setItem(sKey, JSON.stringify({ t: Date.now(), r: r })); for (
 }
 const days = {};
 const dmD = { pv: 0, buy: 0, sell: 0, charge: 0, discharge: 0 }, dmM = { pv: 0, buy: 0, sell: 0, charge: 0, discharge: 0 };
-ids.forEach(id => (r[id] || []).forEach(x => { (days[x.start] = days[x.start] || {})[id] = x.change || 0; }));
+ids.forEach(id => (r[id] || []).forEach(x => { (days[x.start] = days[x.start] || {})[id] = (x.change || 0) * this._escale(id); }));
 const Y = now.getFullYear(), md = now.getMonth() * 100 + now.getDate();
 const out = {};
 MET.forEach(m => { out[m.k] = { m2: new Array(12).fill(0), ytd: 0, yr: {} }; });
@@ -2244,6 +2295,26 @@ else { const yy = dt.getFullYear(), Z = q.yr[yy] || (q.yr[yy] = { m: new Array(1
 const dmd0 = { pv: dmD.pv, grid: dmD.buy, feed: dmD.sell, batt_charge: dmD.charge, batt_discharge: dmD.discharge, load: Math.max(0, dmD.pv + dmD.buy + dmD.discharge - dmD.sell - dmD.charge) };
 if (!this._dmd || this._tDk !== dkey) { this._dmd = dmd0; this._tDk = dkey; }
 this._dmm = { pv: dmM.pv, grid: dmM.buy, feed: dmM.sell, batt_charge: dmM.charge, batt_discharge: dmM.discharge, load: Math.max(0, dmM.pv + dmM.buy + dmM.discharge - dmM.sell - dmM.charge) };
+if (dmM.pv > 0.05 && dmM.charge > 0.05) {
+try {
+const rh = await h.callWS({ type: 'recorder/statistics_during_period', start_time: new Date(Y, cm, 1).toISOString(), end_time: now.toISOString(), statistic_ids: ids, period: 'hour', types: ['change'] });
+const hs = this._hourSplits(rh, yPv, y);
+if (hs.length) {
+const sumK = k => hs.reduce((a, x) => a + (x[k] || 0), 0);
+const close = (a, b) => Math.abs(a - b) <= Math.max(0.5, Math.abs(b) * 0.05);
+if (close(sumK('pv'), dmM.pv) && close(sumK('buy'), dmM.buy) && close(sumK('sell'), dmM.sell) && close(sumK('charge'), dmM.charge) && close(sumK('discharge'), dmM.discharge)) {
+const sg = k => sumK(k);
+this._dmm.pvDirect = sg('pvDirect'); this._dmm.gridDirect = sg('gridDirect'); this._dmm.gridCharge = sg('gridCharge'); this._dmm.pvCharge = sg('pvCharge');
+const td = new Date(), ty = td.getFullYear(), tm = td.getMonth(), tday = td.getDate();
+const hsD = hs.filter(x => { const dd = new Date(x.t); return dd.getFullYear() === ty && dd.getMonth() === tm && dd.getDate() === tday; });
+if (hsD.length && this._dmd) {
+const sumD = k => hsD.reduce((a, x) => a + (x[k] || 0), 0);
+this._dmd.pvDirect = sumD('pvDirect'); this._dmd.gridDirect = sumD('gridDirect'); this._dmd.gridCharge = sumD('gridCharge'); this._dmd.pvCharge = sumD('pvCharge');
+}
+}
+}
+} catch (e) {}
+}
 this._refMonth = Math.max(1, ...out.pv.m2, ...Object.keys(out.pv.yr).flatMap(y2 => out.pv.yr[y2].m));
 this._refYear = Math.max(1, out.pv.m2.reduce((a, b) => a + b, 0), ...Object.keys(out.pv.yr).map(y2 => out.pv.yr[y2].m.reduce((a, b) => a + b, 0)));
 let _dmx = 0; Object.keys(days).forEach(k => { const dt = new Date(isNaN(+k) ? k : +k); if (dt.getMonth() !== cm) return; const o = days[k]; const pvD = yPv.reduce((a, id) => a + (o[id] || 0), 0); if (pvD > _dmx) _dmx = pvD; });

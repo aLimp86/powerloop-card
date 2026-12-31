@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.2 – 2026-12-31
+
+### Fixed
+
+- **Grid-charged batteries no longer hide the PV segment:** month (and current-day) ring values now separate PV charging from grid charging using hourly statistics. Battery charging is only subtracted from PV up to the PV energy available in each hour; grid-charged energy is removed from the direct grid share instead. Grid-charged energy also no longer inflates the PV savings calculation.
+- **Automatic energy unit conversion:** statistics and day/month override sensors are normalized from Wh/MWh (and kJ/MJ) to kWh using their `unit_of_measurement`. This fixes e.g. the SMA `Daily Yield` sensor (Wh) showing 173 MWh instead of about 173 kWh.
+- **Fallback when hourly data is unavailable:** if the hourly statistics do not match the day/month totals, the previous calculation is retained.
+
 ## 4.1.1 – 2026-12-31
 
 ### Fixed
