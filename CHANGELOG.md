@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.1 – 2026-12-31
+
+### Fixed
+
+- **Month PV missing with partial manual overrides:** a `month:` block now merges with the automatic long-term statistics field by field instead of replacing them completely. Missing, unavailable or zero PV overrides fall back to the statistics, so the PV segment is no longer hidden while grid and battery remain visible. The same merge applies to `day:` overrides.
+- **PV string lists in day/month overrides:** `day.pv` and `month.pv` now accept a list of sensors and sum them; `year.pv` also accepts a single entity as well as a list.
+- **PV surplus fallback:** if manual feed-in or battery-charge overrides make the PV surplus zero or negative while the statistics show a positive surplus, the automatic PV, feed-in and battery-charge values are used for that period.
+
 ## 4.1.0 – 2026-12-30
 
 ### Added
