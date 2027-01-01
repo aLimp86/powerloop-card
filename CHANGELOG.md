@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 4.1.3-beta.1 – 2027-01-01
+
+Pre-release for testing; stable users remain on v4.1.2.
 
 ### Fixed
 
