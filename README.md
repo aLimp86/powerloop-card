@@ -74,7 +74,7 @@ The editor tells you what is still missing, and every value stays editable.
 
 | Figure | Source |
 |---|---|
-| House consumption | from PV + grid + battery flows |
+| House consumption | measured load sensor, or reconstructed from PV, grid and battery flows |
 | Grid import / export | one signed sensor **or** two separate sensors |
 | PV power | one total sensor **or** the sum of the strings |
 | Costs, savings, feed-in | your power/energy values × your prices |
@@ -166,3 +166,9 @@ Both packages can be installed side by side and use the same design language.
 ## License
 
 MIT – see [LICENSE](LICENSE).
+
+## Development and tests
+
+Run `node --test test/powerloop.test.cjs` (Node.js 18+). The tests exercise the standalone `dist/powerloop-card.js` directly; no build or runtime dependencies are needed. Open `test/preview.html` in a browser to visually inspect the card using synthetic Home Assistant data. An optional browser smoke test is available with Playwright installed: `node scripts/browser-smoke.cjs` (set `CHROMIUM_EXECUTABLE_PATH` if using a system Chromium).
+
+Power source attribution uses the available meters and, where possible, hourly energy statistics. Without time-resolved measurements, the division between direct PV, grid and battery use is an estimate. In particular, stored energy may have been charged from the grid before the selected period, so reported savings should not be treated as an exact accounting ledger. Historical cost estimates use the configured tariff.

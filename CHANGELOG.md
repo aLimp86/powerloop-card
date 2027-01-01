@@ -1,5 +1,21 @@
 # Changelog
 
+## 4.1.3-beta.1 – 2027-01-01
+
+Pre-release for testing; stable users remain on v4.1.2.
+
+### Fixed
+
+- Calculate direct PV, grid and battery-to-home flows consistently across live and historical modes. Grid energy used to charge the battery and battery energy exported to the grid no longer count as household consumption. When a load meter is configured, its measured value takes precedence.
+- Normalize live power units (W, kW, MW, mW) and keep energy counters in kWh. Invalid or unavailable configured sensors are distinct from measured zero; historical data can fall back to valid statistics.
+- Guard the year view when no statistics are configured and refresh year/month statistics periodically while visible. Preserve the time-resolved daily charging split when available.
+- Pause animation when the ring is outside the viewport or the browser is hidden; clean up animation frames, media-query listeners and observers on disconnect.
+- Escape user-defined labels and sensor-derived text before inserting HTML.
+
+### Tests
+
+- Add dependency-free Node regression tests for energy allocation, units, missing data, historical statistics and animation cleanup.
+
 ## 4.1.2 – 2026-12-31
 
 ### Fixed
