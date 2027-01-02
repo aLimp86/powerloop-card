@@ -1,5 +1,27 @@
 # Changelog
 
+## 4.1.3 – 2027-01-02
+
+### Improved
+
+- Redesigned the visual editor with focused live-power sections, Energy Dashboard quick setup, optional history and costs, native selectors and mobile-friendly disclosures.
+- Added fixed tariff input, editable day/month overrides with multiple entity sources, external statistic IDs, configured-source indicators and guarded reset.
+- Audited ring data dependencies and their editor coverage. Exposed the optional PV rating source and removed the unused main-consumer icon from the editor without deleting existing YAML fields.
+
+### Fixed
+
+- Calculate direct PV, grid and battery-to-home flows consistently across live and historical modes. Grid energy used to charge the battery and battery energy exported to the grid no longer count as household consumption. When a load meter is configured, its measured value takes precedence.
+- Normalize live power units (W, kW, MW, mW), energy counters to kWh and PV reference ratings (W/Wp/kW/kWp). Invalid or unavailable configured sensors are distinct from a measured zero; historical data can fall back to valid statistics.
+- Correctly handle legacy string-form consumers, refresh the configured or default sun source, and use the same day battery-charge source for the previous-day comparison.
+- Guard the year view when no statistics are configured and refresh year/month statistics periodically while visible. Preserve the time-resolved daily charging split when available.
+- Pause animation when the ring is outside the viewport or the browser is hidden; clean up animation frames, media-query listeners and observers on disconnect.
+- Escape user-defined labels and sensor-derived text before inserting HTML.
+
+### Compatibility
+
+- Existing YAML remains compatible. Legacy fields that do not affect the main ring are preserved but not presented as active data sources in its editor.
+- Add dependency-free Node regression tests and optional browser regressions for energy allocation, units, historical statistics, editor coverage and rendering.
+
 ## 4.1.2 – 2026-12-31
 
 ### Fixed
