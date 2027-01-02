@@ -20,14 +20,13 @@ views:
         max_power: 6000
         price: input_number.electricity_price
         feed_in_price: input_number.feed_in_price
-        autarky: sensor.autarky_today
-        self_consumption: sensor.self_consumption_today
         battery_capacity: 8.8
         day:
           pv: sensor.pv_today
           load: sensor.load_today
           grid: sensor.grid_import_today
           feed: sensor.grid_export_today
+          batt_charge: sensor.battery_charge_today
           batt_discharge: sensor.battery_discharge_today
         month:
           pv: sensor.pv_month
