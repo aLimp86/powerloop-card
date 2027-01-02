@@ -7,14 +7,14 @@
   <img src="https://img.shields.io/badge/Energy%20dashboard-auto--configured-66bb6a?style=flat-square" alt="Configured from the Energy dashboard">
 </p>
 
-**One click. Done.**
-PowerLoop reads the Energy dashboard you already filled in and configures itself – no entity picking, no YAML, no searching for sensors.
+**Quick setup.**
+PowerLoop can read the Energy Dashboard you already configured and suggest compatible live-power and energy sources. If no suitable inputs are configured, assign the missing sensors in the visual editor.
 
 ```yaml
 type: custom:powerloop-card
 ```
 
-That is the whole setup.
+With compatible Energy Dashboard power sources, that is enough to get started.
 
 <p align="center">
   <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=aLimp86&repository=powerloop-card"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Add to Home Assistant"></a>
@@ -37,7 +37,7 @@ That is the whole setup.
 - **Live · Day · Month · Year** in one card, with smooth transitions between the views.
 - **Costs and feed-in** directly on the ring.
 - **Auto-configured** from the Home Assistant Energy dashboard.
-- **Visual editor** with a status line showing what is set, what is calculated and what is missing.
+- **Visual editor** with mobile-friendly sections, native Home Assistant entity selectors, input status and an optional Energy Dashboard import.
 - **No dependencies**, no build step; follows your Home Assistant theme in light and dark mode.
 - **German and English**, following your Home Assistant language.
 - Values are read-only – the card never writes to entities.
@@ -62,13 +62,13 @@ Or use the **Add to Home Assistant** button above.
 
 ## One-click setup
 
-1. **Add the card.** PV, grid and battery are picked up from your Energy dashboard immediately – the live ring works right away.
-2. **Optional: one more click.** *“Aus Energie-Dashboard übernehmen”* in the editor adds electricity and feed-in prices, the year statistics and your consumers.
-3. **Done.** Costs, savings, self-sufficiency, self-consumption and the day/month/year values are calculated by the card.
+1. **Add the card.** Compatible PV, grid and battery power sources can be picked up from the Energy Dashboard.
+2. **Quick setup (optional).** Open the editor and select **Import from Energy dashboard** (German: *Aus Energie-Dashboard übernehmen*) for available prices, long-term statistics and consumers. Manually assigned sources are preserved; previously imported sources can be refreshed.
+3. **Review the live sources.** Choose PV generation (total or strings), household consumption and/or grid power as appropriate. Battery sources, prices, statistics and appearance are optional.
 
-The editor tells you what is still missing, and every value stays editable.
+The redesigned editor separates live power (solar/house, grid and battery), energy history, costs, consumers, appearance and advanced settings. Optional sections are collapsed initially. Every active data source remains editable, and changing or resetting known source assignments does not remove unrelated YAML or layout settings.
 
-![PowerLoop Card editor](docs/editor.png)
+See the [entity coverage matrix](ENTITY-AUDIT.md) for all supported sources, priorities, and legacy compatibility.
 
 ## What it calculates
 
@@ -80,27 +80,28 @@ The editor tells you what is still missing, and every value stays editable.
 | Costs, savings, feed-in | your power/energy values × your prices |
 | Self-sufficiency, self-consumption | from the energy flows |
 | Day, month and year figures | from long-term statistics |
-| Payback of the plant | from the statistics and the purchase price |
 
-Nothing is invented: without a price the card shows `–` instead of fake costs, and without statistics those views stay empty.
+Missing readings are distinguished from measured zero. Prices are only used when configured; without suitable counters or statistics the corresponding historical values are unavailable. Plant payback is part of the optional companion cards, not the main ring.
 
 ## Configuration
 
-Everything is optional. The card works from the Energy dashboard alone – these fields only override individual values.
+With compatible Energy Dashboard sources, manual assignments are optional. Otherwise, configure the needed live sensors below. You can use the visual editor or YAML.
 
 ### Live power (W)
 
 | Field | Meaning |
 |---|---|
-| `pv` | PV generation (total). If empty, `pv_strings` are summed |
-| `pv_strings` | list of `{ name, entity }` per string |
+| `pv` | PV generation (total). If missing or unavailable, valid `pv_strings` are summed |
+| `pv_strings` | list of `{ name, entity }` per string (the optional name identifies the assignment in the editor) |
 | `load` | house consumption sensor (optional; used to derive grid power when no grid sensor is set) |
 | `grid` | signed grid power (`+` = import, `−` = export) |
 | `grid_import` / `grid_export` | alternative: two separate sensors; ignored when `grid` is set |
 | `battery` | signed battery power (`+` = discharging, `−` = charging) |
 | `battery_in` / `battery_out` | alternative: charging and discharging separately |
 | `soc` | battery level in % |
-| `max_power` | ring scale in W – empty = plant size or observed peak |
+| `max_power` | fixed visual PV arc reference in W; if empty, the rating sensor or observed PV peak is used (not a household consumption limit) |
+| `pv_capacity_entity` | optional PV rating sensor in W, Wp, kW or kWp |
+| `sun` | optional sun entity; defaults to `sun.sun` for sunrise/sunset |
 
 ### Prices
 
@@ -117,16 +118,17 @@ year:
   discharge: sensor.battery_discharge_total
 ```
 
-The import button fills all five from the Energy dashboard. These statistics also supply the day and month views unless you configure separate counters.
+The import button can fill these sources from the Energy Dashboard. The statistics also supply the day and month views unless you configure separate counters. The editor accepts native sensor selectors and external statistic IDs; external statistics must report kWh.
 
 ### Day and month overrides
 
-Only needed if you have your own counters:
+Only needed if you have your own counters. Each input can be a single entity or a list of entities; the editor also supports an explicit fixed kWh value:
 
 ```yaml
 day:
   pv: sensor.pv_today
   grid: sensor.grid_import_today
+  batt_charge: [sensor.battery_a_charged_today, sensor.battery_b_charged_today]
 
 month:
   pv: sensor.pv_this_month
@@ -135,8 +137,8 @@ month:
 
 ### Plant, consumers and scales
 
-- `devices` – list of consumers for the **main consumer** tile
-- `battery_capacity`, `winter_mode`, `winter_reserve` – for the charge-time estimate
+- `devices` – list of consumers for the **main consumer** tile, as entity IDs or objects with optional `name`
+- `battery_capacity` (kWh), `winter_mode` (an entity), and `winter_reserve` (0–1) – for the estimated charge/discharge time; no device settings are changed
 - `ref_day`, `ref_month`, `ref_year` – optional reference values; without them the best day/month/year is used
 
 ### Language
@@ -160,7 +162,7 @@ Both packages can be installed side by side and use the same design language.
 
 - Home Assistant **2024.6 or newer** (sections view).
 - The Energy dashboard is recommended, not required – the card also works with plain sensors.
-- Day/month/year need long-term statistics (recorder). Without them those views stay empty.
+- Day and month can use dedicated counters or long-term recorder statistics; the year view requires long-term statistics.
 - Values are read-only; the card never calls services or writes entity states.
 
 ## License
@@ -169,6 +171,6 @@ MIT – see [LICENSE](LICENSE).
 
 ## Development and tests
 
-Run `node --test test/powerloop.test.cjs` (Node.js 18+). The tests exercise the standalone `dist/powerloop-card.js` directly; no build or runtime dependencies are needed. Open `test/preview.html` in a browser to visually inspect the card using synthetic Home Assistant data. An optional browser smoke test is available with Playwright installed: `node scripts/browser-smoke.cjs` (set `CHROMIUM_EXECUTABLE_PATH` if using a system Chromium).
+Run `node --test test/powerloop.test.cjs` (Node.js 18+). The tests exercise the standalone `dist/powerloop-card.js` directly; no build or runtime dependencies are needed. Open `test/preview.html` in a browser to visually inspect the card using synthetic Home Assistant data. Optional browser tests are available with Playwright installed: `node scripts/browser-smoke.cjs`, `node test/editor-browser.cjs`, and `node test/entity-audit-browser.cjs`. Set `CHROMIUM_EXECUTABLE_PATH` to a system Chromium executable when needed. The editor tests use a native-form interface mock and synthetic Home Assistant data.
 
 Power source attribution uses the available meters and, where possible, hourly energy statistics. Without time-resolved measurements, the division between direct PV, grid and battery use is an estimate. In particular, stored energy may have been charged from the grid before the selected period, so reported savings should not be treated as an exact accounting ledger. Historical cost estimates use the configured tariff.
