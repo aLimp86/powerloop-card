@@ -147,3 +147,27 @@ test('year aggregates battery flows and existing zeros, while empty stats stay u
  const empty = harness().make(c, {}, 'year'); empty._yui=()=>{}; empty._h.callWS=async()=>({});
  await empty._year(true); empty._read(); assert.equal(empty._d.available.year,false); assert.equal(empty._d.available.month,false);
 });
+
+
+test('ring PV scale uses configured rating units and fixed scale wins',()=>{
+ const states={...s(5000,0,0,5000),'sensor.rating':state(8.8,'kWp')};
+ const el=harness().make({...config,pv_capacity_entity:'sensor.rating'},states);
+ assert.equal(el._mp,8800);el._h.states['sensor.rating']=state(9,'kW');el._read();assert.equal(el._mp,9000);
+ el._c.max_power=12300;el._read();assert.equal(el._mp,12300);
+ delete el._c.max_power;el._h.states['sensor.rating']=state('unavailable','W');el._read();assert.equal(el._mp,5000);
+});
+
+test('previous day comparison uses modern charge array before legacy and keeps measured zero',async()=>{
+ const c={...config,price:.3,feed_in_price:.1,battery_charge:'sensor.legacy_charge',day:{pv:'sensor.day_pv',feed:'sensor.day_feed',batt_charge:['sensor.charge_a','sensor.charge_b'],batt_discharge:'sensor.day_discharge',grid:'sensor.day_grid'}};
+ const h={...s(2,0,0,2),'sensor.day_pv':state(20,'kWh'),'sensor.day_feed':state(2,'kWh'),'sensor.charge_a':state(3000,'Wh'),'sensor.charge_b':state(1,'kWh'),'sensor.legacy_charge':state(99,'kWh'),'sensor.day_discharge':state(1,'kWh'),'sensor.day_grid':state(0,'kWh')};
+ const el=harness().make(c,h,'day');el._ui=()=>{};el._h.callWS=async()=>({});let queried;
+ el._valsAt=async ids=>{queried=ids;return [{v:{'sensor.day_pv':20,'sensor.day_feed':2,'sensor.charge_a':3000,'sensor.charge_b':1,'sensor.day_discharge':1,'sensor.day_grid':0}}]};
+ await el._cmpDay();assert.ok(queried.includes('sensor.charge_a'));assert.ok(!queried.includes('sensor.legacy_charge'));assert.equal(el._d24.saved,4.5);assert.equal(el._d24.cost,0);assert.equal(el._d24.feed,.2);
+});
+
+test('external year statistics fallback comparison only queries configured IDs and returns valid feed at zero price',async()=>{
+ const c={...config,price:0,feed_in_price:.5,year:{pv:['integration:pv_a','integration:pv_b'],buy:'integration:grid',sell:'integration:sell'},day:{pv:'sensor.override'}};
+ const el=harness().make(c,s(2,0,0,2),'day');let ids;
+ el._h.callWS=async x=>{ids=x.statistic_ids;return {'integration:pv_a':[{change:3}],'integration:pv_b':[{change:2}],'integration:grid':[{change:1}],'integration:sell':[{change:4}]};};
+ const out=await el._cmpDayStats(0,.5);assert.equal(out.saved,0);assert.equal(out.cost,0);assert.equal(out.feed,2);assert.ok(ids.includes('integration:pv_a'));assert.ok(!ids.includes('sensor.override'));
+});
